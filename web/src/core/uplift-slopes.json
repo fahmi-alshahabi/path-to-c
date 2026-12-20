@@ -1,0 +1,28 @@
+{
+  "source": "Slope of each step's SAP uplift on its starting rating, from RdSAP 10 certificates in the EPB register (docs/DATA_REPORT.md section 3). Written by `pathtoc study`.",
+  "slopes": {
+    "biomass_heating": -0.612,
+    "cavity_wall_insulation": -0.118,
+    "condensing_boiler": -0.544,
+    "double_glazing": -0.044,
+    "draught_proofing": -0.022,
+    "flat_roof_insulation": -0.109,
+    "floor_insulation": -0.058,
+    "flue_gas_heat_recovery": -0.012,
+    "heat_pump": -0.499,
+    "heating_controls": -0.072,
+    "hot_water_cylinder_insulation": -0.078,
+    "hot_water_cylinder_thermostat": -0.039,
+    "insulated_doors": -0.005,
+    "loft_insulation": -0.059,
+    "low_energy_lighting": -0.004,
+    "room_in_roof_insulation": -0.088,
+    "shower_heat_recovery": -0.012,
+    "solar_pv": -0.001,
+    "solar_water_heating": 0.0,
+    "solid_wall_insulation": -0.249,
+    "storage_heaters": -0.517,
+    "warm_air_unit": -0.083,
+    "wind_turbine": 0.0
+  }
+}

@@ -1,10 +1,13 @@
 import { BAND_FLOOR, sapToBand } from "./bands";
 import type { PropertySnapshot, Recommendation } from "./epc";
+import { EVIDENCE } from "./evidence";
 import { getMeasure, type MeasureDef, type MeasureId } from "./measures";
 import { type CostRange, midpoint } from "./money";
 import {
   type Candidate,
+  evaluatePlan,
   type FixedCost,
+  type OptimiseInput,
   type OptimiseResult,
   optimise,
   type PlanOption,
@@ -19,6 +22,9 @@ import {
   type ExemptionInfo,
   RULES,
 } from "./rules";
+import upliftSlopes from "./uplift-slopes.json" with { type: "json" };
+
+const SLOPES: Readonly<Record<string, number>> = upliftSlopes.slopes;
 
 /**
  * Uncertainty settings. The reassessment SD was checked against repeat EPCs of unchanged
@@ -36,6 +42,16 @@ export const UNCERTAINTY = {
   /** Measures used out of the certificate's order: max(min, fraction × uplift). */
   outOfSequenceMinSd: 0.75,
   outOfSequenceFraction: 0.2,
+  /**
+   * Share of each measure's diminishing-returns slope (uplift-slopes.json) applied to
+   * steps used out of the certificate's order. The slopes compare different homes, so they
+   * overstate what skipping a step does within one home. In the backtest on real
+   * before/after EPCs (out-of-order heating upgrades, n = 28; docs/DATA_REPORT.md
+   * section 5), mean error (actual − forecast) was +1.5 with no shift, 0.0 at 0.25 and
+   * −1.4 at 0.5. Over-promising is the costly mistake for a compliance tool, so 0.25:
+   * unbiased, and most of the error reduction (MAE 6.0 → 5.3).
+   */
+  outOfSequenceSlopeFactor: 0.25,
 };
 
 export const DEFAULT_CONFIDENCE = 0.8;
@@ -135,18 +151,22 @@ function toView(option: PlanOption | null): PlanOptionView | null {
   };
 }
 
-export function buildPlan(snapshot: PropertySnapshot, options: PlannerOptions): PlanResult {
-  const confidence = options.confidence ?? DEFAULT_CONFIDENCE;
+function solarPvNote(): string | null {
+  const pv = EVIDENCE.solarPv;
+  if (!pv) return null;
+  return (
+    `In the EPC register, ${pv.homes} homes whose only recorded change was the recommended solar PV gained a median of ` +
+    `${pv.medianActualUplift} points on their next EPC, against ${pv.medianCertificateUplift} on their certificate's step. ` +
+    "This plan still uses your certificate's figure. An installer can give you a predicted rating for the system they quote."
+  );
+}
+
+/** One line per certificate recommendation, with its cost, status and notes. */
+export function measureLines(snapshot: PropertySnapshot, options: PlannerOptions): MeasureLine[] {
   const excluded = new Set(options.excludedSequences ?? []);
   const completed = new Set(options.completedSequences ?? []);
   const useBus = options.useBoilerUpgradeScheme ?? true;
-  const spent = Math.max(0, options.spentSinceOct2025Gbp ?? 0);
-  const cap = costCap(options.propertyValueGbp);
-  const remaining = Math.max(0, cap.capGbp - spent);
-  const compliance = assessCompliance(snapshot, options.today);
-  const warnings: string[] = [];
-
-  const lines: MeasureLine[] = snapshot.recommendations.map((rec) => {
+  return snapshot.recommendations.map((rec) => {
     const measure = getMeasure(rec.measureId);
     const { cost, source } = costFor(rec, measure, options.costOverrides);
     const nonCapGrant =
@@ -165,6 +185,8 @@ export function buildPlan(snapshot: PropertySnapshot, options: PlannerOptions): 
     if (source === "estimate") notes.push("No cost on your certificate; using a typical range.");
     if (uplift !== null && uplift <= 0)
       notes.push("Does not raise the rating on this certificate.");
+    const pvNote = rec.measureId === "solar_pv" ? solarPvNote() : null;
+    if (pvNote) notes.push(pvNote);
     const effectiveMid = Math.max(1, midpoint(cost) - nonCapGrant);
     let status: MeasureLine["status"] = "candidate";
     if (uplift === null) status = "no-rating";
@@ -188,6 +210,103 @@ export function buildPlan(snapshot: PropertySnapshot, options: PlannerOptions): 
       notes,
     };
   });
+}
+
+/** Optimiser candidates: every line with a rating, completed works at no cost. */
+export function planCandidates(
+  snapshot: PropertySnapshot,
+  lines: readonly MeasureLine[],
+): Candidate[] {
+  const bySequence = new Map(snapshot.recommendations.map((r) => [r.sequence, r]));
+  return lines
+    .filter((l) => (l.status === "candidate" || l.status === "completed") && l.uplift !== null)
+    .map((l) => {
+      const isDone = l.status === "completed";
+      const uplift = l.uplift ?? 0;
+      const rec = bySequence.get(l.sequence);
+      const sapBefore =
+        rec?.sapAfter !== null && rec?.sapAfter !== undefined ? rec.sapAfter - uplift : null;
+      return {
+        id: l.id,
+        title: l.title,
+        sequence: l.sequence,
+        uplift,
+        sapBefore,
+        upliftSlope: SLOPES[l.measureId] ?? 0,
+        upliftSdInSequence: UNCERTAINTY.inSequenceSd,
+        upliftSdOutOfSequence: Math.max(
+          UNCERTAINTY.outOfSequenceMinSd,
+          UNCERTAINTY.outOfSequenceFraction * Math.abs(uplift),
+        ),
+        costLow: isDone ? 0 : l.cost.low,
+        costHigh: isDone ? 0 : l.cost.high,
+        capShare: isDone || !l.countsTowardCap ? 0 : 1,
+        nonCapGrant: isDone ? 0 : l.nonCapGrant,
+        exclusiveGroup: getMeasure(l.measureId).exclusiveGroup ?? null,
+      };
+    });
+}
+
+const FIXED_COSTS: readonly FixedCost[] = [
+  {
+    label: "New EPC after the works, to record the new rating",
+    low: RULES.newEpcCostGbp.low,
+    high: RULES.newEpcCostGbp.high,
+    countsTowardCap: true,
+  },
+];
+
+function optimiseInput(
+  snapshot: PropertySnapshot,
+  candidates: readonly Candidate[],
+  confidence: number,
+  capRemaining: number,
+): OptimiseInput {
+  return {
+    currentSap: snapshot.sapCurrent,
+    candidates,
+    confidence,
+    saferConfidence: Math.max(SAFER_CONFIDENCE, confidence),
+    capRemaining,
+    assessmentSd: UNCERTAINTY.assessmentSd,
+    fixedCosts: FIXED_COSTS,
+    slopeFactor: UNCERTAINTY.outOfSequenceSlopeFactor,
+  };
+}
+
+/**
+ * The planner's forecast for doing exactly these certificate steps (by sequence), as used
+ * by the backtest against real before/after EPCs. `slopeFactor` is there for the backtest
+ * to compare settings; the app always uses the default.
+ */
+export function forecastWorks(
+  snapshot: PropertySnapshot,
+  sequences: readonly number[],
+  options: PlannerOptions,
+  slopeFactor: number = UNCERTAINTY.outOfSequenceSlopeFactor,
+): PlanOption {
+  const wanted = new Set(sequences);
+  const candidates = planCandidates(snapshot, measureLines(snapshot, options));
+  const chosen = candidates.filter((c) => c.sequence !== null && wanted.has(c.sequence));
+  const input = optimiseInput(
+    snapshot,
+    candidates,
+    options.confidence ?? DEFAULT_CONFIDENCE,
+    Number.POSITIVE_INFINITY,
+  );
+  return evaluatePlan({ ...input, slopeFactor }, chosen);
+}
+
+export function buildPlan(snapshot: PropertySnapshot, options: PlannerOptions): PlanResult {
+  const confidence = options.confidence ?? DEFAULT_CONFIDENCE;
+  const excluded = new Set(options.excludedSequences ?? []);
+  const completed = new Set(options.completedSequences ?? []);
+  const spent = Math.max(0, options.spentSinceOct2025Gbp ?? 0);
+  const cap = costCap(options.propertyValueGbp);
+  const remaining = Math.max(0, cap.capGbp - spent);
+  const compliance = assessCompliance(snapshot, options.today);
+  const warnings: string[] = [];
+  const lines = measureLines(snapshot, options);
 
   if (lines.some((l) => l.status === "no-rating")) {
     warnings.push(
@@ -203,42 +322,11 @@ export function buildPlan(snapshot: PropertySnapshot, options: PlannerOptions): 
     warnings.push("This EPC is over five years old. Recommendations and costs may be out of date.");
   }
 
-  const candidates: Candidate[] = lines
-    .filter((l) => (l.status === "candidate" || l.status === "completed") && l.uplift !== null)
-    .map((l) => {
-      const isDone = l.status === "completed";
-      const uplift = l.uplift ?? 0;
-      return {
-        id: l.id,
-        title: l.title,
-        sequence: l.sequence,
-        uplift,
-        upliftSdInSequence: UNCERTAINTY.inSequenceSd,
-        upliftSdOutOfSequence: Math.max(
-          UNCERTAINTY.outOfSequenceMinSd,
-          UNCERTAINTY.outOfSequenceFraction * Math.abs(uplift),
-        ),
-        costLow: isDone ? 0 : l.cost.low,
-        costHigh: isDone ? 0 : l.cost.high,
-        capShare: isDone || !l.countsTowardCap ? 0 : 1,
-        nonCapGrant: isDone ? 0 : l.nonCapGrant,
-        exclusiveGroup: getMeasure(l.measureId).exclusiveGroup ?? null,
-      };
-    });
-
-  const completedUplift = candidates
-    .filter((c) => completed.has(c.sequence ?? -1))
-    .reduce((sum, c) => sum + c.uplift, 0);
-  const effectiveSap = snapshot.sapCurrent + completedUplift;
-
-  const fixedCosts: FixedCost[] = [
-    {
-      label: "New EPC after the works, to record the new rating",
-      low: RULES.newEpcCostGbp.low,
-      high: RULES.newEpcCostGbp.high,
-      countsTowardCap: true,
-    },
-  ];
+  const candidates = planCandidates(snapshot, lines);
+  const input = optimiseInput(snapshot, candidates, confidence, remaining);
+  const done = candidates.filter((c) => completed.has(c.sequence ?? -1));
+  // Works already done, rated the same way as a plan (including any out-of-order shift).
+  const effectiveSap = evaluatePlan(input, done).expectedSap;
 
   const alreadyC = snapshot.sapCurrent >= BAND_FLOOR.C;
   let result: OptimiseResult = {
@@ -250,16 +338,7 @@ export function buildPlan(snapshot: PropertySnapshot, options: PlannerOptions): 
     evaluated: 0,
   };
   if (!alreadyC && candidates.length > 0) {
-    result = optimise({
-      currentSap: snapshot.sapCurrent,
-      candidates,
-      confidence,
-      saferConfidence: Math.max(SAFER_CONFIDENCE, confidence),
-      capRemaining: remaining,
-      assessmentSd: UNCERTAINTY.assessmentSd,
-      fixedCosts,
-      required: new Set(candidates.filter((c) => completed.has(c.sequence ?? -1)).map((c) => c.id)),
-    });
+    result = optimise({ ...input, required: new Set(done.map((c) => c.id)) });
   }
 
   let route: Route;
@@ -319,9 +398,15 @@ export function buildPlan(snapshot: PropertySnapshot, options: PlannerOptions): 
     });
   }
 
+  const backtest = EVIDENCE.backtest;
   const assumptions = [
-    `Ratings are modelled on the certificate's own step-by-step figures. Measures used out of the certificate's order get extra uncertainty.`,
+    `Ratings are modelled on the certificate's own step-by-step figures. A measure used out of the certificate's order starts from a lower rating, so it is adjusted for diminishing returns and given extra uncertainty.`,
     `A fresh assessment is assumed to vary by about ±${UNCERTAINTY.assessmentSd} SAP points (one standard deviation), ${UNCERTAINTY.evidence}. In that data, 1 in 6 unchanged homes landed in a different band on their next EPC.`,
+    ...(backtest
+      ? [
+          `Backtested on ${backtest.inSequence.n} real homes that did their certificate's first steps: the median error was ${backtest.inSequence.medianAbsError} point${backtest.inSequence.medianAbsError === 1 ? "" : "s"}, and ${Math.round(backtest.inSequence.within90 * 100)}% of next EPCs fell inside the planner's 90% range.`,
+        ]
+      : []),
     "Costs are the indicative ranges printed on your EPC unless you enter your own quotes. They include installation but not making good, scaffolding or access works.",
     "Energy-saving materials and installation are zero-rated for VAT until March 2027.",
     `Rules as confirmed in the January 2026 government response, last checked ${RULES.lastChecked}. They still need Parliamentary approval.`,
@@ -341,7 +426,7 @@ export function buildPlan(snapshot: PropertySnapshot, options: PlannerOptions): 
     confidence,
     exemptionHints: hints,
     warnings,
-    fixedCosts,
+    fixedCosts: [...FIXED_COSTS],
     assumptions,
     evaluatedPlans: result.evaluated,
   };

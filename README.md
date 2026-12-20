@@ -22,9 +22,11 @@ From 1 October 2030, every private tenancy must meet a higher energy-efficiency 
 From 1,126,300 certificates lodged in 2025–26, and the production planner run over 20,000 real private rentals ([full report](docs/DATA_REPORT.md)):
 
 - **36%** of private rentals assessed under today's method (RdSAP 10) are below band C.
-- **52%** of those can likely reach C within the £10,000 cap; bungalows are hardest at 35%.
+- **53%** of those can likely reach C within the £10,000 cap; bungalows are hardest at 35%.
 - **1 in 6** homes assessed twice with no recorded change landed in a different band. Hence plans aim above the line. Reassessment noise is about 3 SAP points, checked against 404 repeat EPCs.
 - Heating upgrades show clear **diminishing returns**: about −0.5 points of uplift per point the home already scores.
+- **Backtested on real before/after EPCs.** For 143 homes that did their certificate's first steps, the planner's forecast of the next EPC had a median error of **1 point**, and 94% of outcomes fell inside its 90% range. All 25 homes it gave an 80–95% chance of C reached C.
+- **Solar PV beats its certificate estimate:** +14 points (median) on the next EPC against +6 on the certificate's step, across 252 homes where PV was the only recorded change.
 
 ## How it works
 
@@ -39,8 +41,9 @@ From 1,126,300 certificates lodged in 2025–26, and the production planner run 
         ▲ calibration + insights
 ┌───────┴─────────────────────────────────────────────────────────────────────────┐
 │ Python pipeline (offline): range-download a bounded slice of the 20 GB bulk     │
-│ file → stream-inflate → Parquet → repeat-EPC study, measure uplifts → run the   │
-│ production planner over 20,000 rentals                                          │
+│ file → stream-inflate → Parquet → repeat-EPC study, measure uplifts and slopes, │
+│ before/after pairs → run the production planner over 20,000 rentals, and        │
+│ backtest it against 587 real before/after EPCs                                  │
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -48,7 +51,7 @@ From 1,126,300 certificates lodged in 2025–26, and the production planner run 
 
 **Plan.** The TypeScript core runs in the browser:
 - it enumerates all subsets of the recommendations, allowing at most one heating system and one glazing type;
-- it models the final rating as Normal(μ, σ²);
+- it models the final rating as Normal(μ, σ²); steps used out of the certificate's order are shifted by a quarter of their measured diminishing-returns slope, a share chosen by backtest;
 - it returns the cheapest plan with P(rating ≥ 68.5) at or above the target, a safer plan, and the best plan within the cap when C costs more than the cap.
 
 **Rules.** `rules.ts` encodes the January 2026 government response: dates, the cap and property value adjustment, what counts towards the cap, exemptions, and the current EPC's status.

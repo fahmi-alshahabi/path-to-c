@@ -168,6 +168,31 @@ def measure_uplifts(steps: pd.DataFrame, certs: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows).sort_values("n", ascending=False).reset_index(drop=True)
 
 
+SLOPE_MIN_STEPS = 300
+SLOPE_FLOOR = -0.9
+
+
+def uplift_slopes(uplifts: pd.DataFrame) -> dict[str, Any]:
+    """Diminishing-returns slopes for the web planner, by measure.
+
+    Only measures with enough steps to estimate a slope are included. Slopes are clamped to
+    [-0.9, 0]: a positive slope isn't plausible physics here, and the planner relies on
+    |slope| < 1 so an out-of-order step can never overshoot the certificate's own path.
+    """
+    slopes: dict[str, float] = {}
+    for row in uplifts.to_dict("records"):
+        slope = row["slope_per_sap_point"]
+        if row["n"] >= SLOPE_MIN_STEPS and pd.notna(slope):
+            slopes[str(row["measure"])] = round(min(0.0, max(SLOPE_FLOOR, float(slope))), 3)
+    return {
+        "source": (
+            "Slope of each step's SAP uplift on its starting rating, from RdSAP 10 certificates "
+            "in the EPB register (docs/DATA_REPORT.md section 3). Written by `pathtoc study`."
+        ),
+        "slopes": dict(sorted(slopes.items())),
+    }
+
+
 def rental_snapshots(
     certs: pd.DataFrame, steps: pd.DataFrame, limit: int, seed: int = 11
 ) -> list[dict[str, Any]]:
@@ -212,7 +237,11 @@ def _recommendation(r: dict[Any, Any]) -> dict[str, Any]:
 
 
 def run(
-    data_dir: Path, years: list[int], out_dir: Path, snapshot_limit: int = 20000
+    data_dir: Path,
+    years: list[int],
+    out_dir: Path,
+    snapshot_limit: int = 20000,
+    slopes_path: Path | None = None,
 ) -> dict[str, Any]:
     certs, steps = load(data_dir, years)
     current = certs["current_methodology"].astype(bool)
@@ -243,6 +272,8 @@ def run(
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "study-summary.json").write_text(json.dumps(summary, indent=2, default=float))
     uplifts.to_csv(out_dir / "measure-uplifts.csv", index=False)
+    if slopes_path is not None:
+        slopes_path.write_text(json.dumps(uplift_slopes(uplifts), indent=2) + "\n", newline="\n")
     snapshots = rental_snapshots(certs, steps, snapshot_limit)
     (out_dir / "rental-snapshots.json").write_text(json.dumps(snapshots))
     summary["snapshots_exported"] = len(snapshots)

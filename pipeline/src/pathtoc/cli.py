@@ -13,6 +13,7 @@ from pathtoc.bulk import DATA_DIR, build_tables, download_slice
 from pathtoc.epc import parse_certificate
 
 app = typer.Typer(help="Path to C data pipeline.", no_args_is_help=True)
+WEB_CORE_DIR = DATA_DIR.parent / "web" / "src" / "core"
 
 
 @app.command()
@@ -43,8 +44,24 @@ def study(years: str = "2025,2026", snapshots: int = 20000) -> None:
     from pathtoc.study import run  # pandas-heavy: imported only for this command  # noqa: PLC0415
 
     year_list = [int(y) for y in years.split(",") if y.strip()]
-    summary = run(DATA_DIR, year_list, DATA_DIR / "study", snapshot_limit=snapshots)
+    summary = run(
+        DATA_DIR,
+        year_list,
+        DATA_DIR / "study",
+        snapshot_limit=snapshots,
+        slopes_path=WEB_CORE_DIR / "uplift-slopes.json",
+    )
     typer.echo(json.dumps(summary, indent=2, default=str))
+
+
+@app.command()
+def pairs(years: str = "2025,2026") -> None:
+    """Export before/after certificate pairs for the planner backtest (no identifiers)."""
+    from pathtoc.backtest import run  # noqa: PLC0415
+
+    year_list = [int(y) for y in years.split(",") if y.strip()]
+    stats = run(DATA_DIR, year_list, DATA_DIR / "study" / "backtest-pairs.json")
+    typer.echo(json.dumps(stats))
 
 
 @app.command()

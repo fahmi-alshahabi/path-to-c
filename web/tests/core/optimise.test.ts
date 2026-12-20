@@ -13,6 +13,8 @@ function cand(id: string, uplift: number, cost: number, extra: Partial<Candidate
     title: id,
     sequence: null,
     uplift,
+    sapBefore: null,
+    upliftSlope: 0,
     upliftSdInSequence: 0.5,
     upliftSdOutOfSequence: 1,
     costLow: cost,
@@ -119,6 +121,67 @@ describe("optimise", () => {
     const skipped = evaluatePlan(input([]), [b]);
     expect(inOrder.sd).toBeCloseTo(Math.sqrt(2 ** 2 + 0.5 ** 2 + 0.5 ** 2), 9);
     expect(skipped.sd).toBeCloseTo(Math.sqrt(2 ** 2 + 1), 9);
+  });
+
+  describe("out-of-order steps (diminishing returns)", () => {
+    // Certificate: 50 → loft +10 → 60 → boiler +8 → 68.
+    const loft = cand("loft", 10, 500, { sequence: 1, sapBefore: 50 });
+    const boiler = cand("boiler", 8, 3000, { sequence: 2, sapBefore: 60, upliftSlope: -0.5 });
+    const at50 = (slopeFactor: number) => input([], { currentSap: 50, slopeFactor });
+
+    it("adds a share of the slope times the skipped points", () => {
+      // Boiler alone starts 10 points lower: 8 + 0.5 × 0.5 × 10 = 10.5.
+      const plan = evaluatePlan(at50(0.5), [boiler]);
+      expect(plan.expectedSap).toBeCloseTo(60.5, 9);
+      // The shift (2.5) is uncertain too, so it adds its own size as SD.
+      expect(plan.sd).toBeCloseTo(Math.sqrt(2 ** 2 + 1 + 2.5 ** 2), 9);
+    });
+
+    it("leaves in-order plans exactly on the certificate's figures", () => {
+      const plan = evaluatePlan(at50(0.5), [boiler, loft]);
+      expect(plan.expectedSap).toBe(68);
+      expect(plan.sd).toBeCloseTo(Math.sqrt(2 ** 2 + 0.5 ** 2 + 0.5 ** 2), 9);
+    });
+
+    it("is purely additive when the factor is 0", () => {
+      expect(evaluatePlan(at50(0), [boiler]).expectedSap).toBe(58);
+    });
+
+    it("never takes a subset past the certificate's own path (property test)", () => {
+      const arbStep = fc.record({
+        uplift: fc.integer({ min: 1, max: 15 }),
+        slope: fc.double({ min: -0.9, max: 0, noNaN: true }),
+        chosen: fc.boolean(),
+      });
+      fc.assert(
+        fc.property(
+          fc.array(arbStep, { minLength: 1, maxLength: 8 }),
+          fc.double({ min: 0, max: 1, noNaN: true }),
+          (steps, factor) => {
+            let before = 40;
+            const all = steps.map((s, i) => {
+              const c = cand(`s${i}`, s.uplift, 100, {
+                sequence: i + 1,
+                sapBefore: before,
+                upliftSlope: s.slope,
+              });
+              before += s.uplift;
+              return c;
+            });
+            const chosen = all.filter((_, i) => steps[i]?.chosen);
+            const last = chosen.at(-1);
+            if (!last || last.sapBefore === null) return true;
+            const plan = evaluatePlan(input([], { currentSap: 40, slopeFactor: factor }), chosen);
+            const additive = 40 + chosen.reduce((sum, c) => sum + c.uplift, 0);
+            return (
+              plan.expectedSap >= additive - 1e-9 &&
+              plan.expectedSap <= last.sapBefore + last.uplift + 1e-9
+            );
+          },
+        ),
+        { numRuns: 300 },
+      );
+    });
   });
 
   it("returns nothing when no candidate raises the rating", () => {

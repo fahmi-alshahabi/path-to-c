@@ -107,7 +107,7 @@ CERT_COLUMNS = [
     "schema_type", "sap_version", "current_methodology", "dwelling_type", "built_form",
     "construction_age_band", "floor_area_m2", "tenure", "transaction_type", "mains_gas",
     "walls", "roof", "floor", "windows", "main_heating", "heating_controls", "hot_water",
-    "lighting", "secondary_heating", "n_steps",
+    "lighting", "secondary_heating", "n_steps", "pv_kwp", "pv_battery_kwh", "pv_diverter",
 ]  # fmt: skip
 
 

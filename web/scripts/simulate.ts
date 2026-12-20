@@ -6,63 +6,19 @@
  *   node ../.cache/simulate.mjs ../data/study/rental-snapshots.json ../data/study/simulation.json
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { sapToBand } from "../src/core/bands";
-import type { PropertySnapshot, Recommendation } from "../src/core/epc";
-import { MEASURES, type MeasureId } from "../src/core/measures";
 import { buildPlan, type Route } from "../src/core/plan";
+import { type ExportedRecommendation, quantile, toSnapshot } from "./snapshot";
 
 interface ExportedSnapshot {
   sapCurrent: number;
   lodgedOn: string;
   dwellingType: string | null;
-  recommendations: Array<Omit<Recommendation, "title" | "typicalSavingGbpPerYear">>;
+  recommendations: ExportedRecommendation[];
 }
 
 const [inPath, outPath, today = new Date().toISOString().slice(0, 10)] = process.argv.slice(2);
 if (!inPath || !outPath) throw new Error("usage: simulate <snapshots.json> <out.json> [today]");
 const exported = JSON.parse(readFileSync(inPath, "utf8")) as ExportedSnapshot[];
-
-function toSnapshot(e: ExportedSnapshot): PropertySnapshot {
-  return {
-    certificateNumber: null,
-    address: null,
-    postcode: null,
-    uprn: null,
-    lodgedOn: e.lodgedOn,
-    sapCurrent: e.sapCurrent,
-    sapPotential: null,
-    bandCurrent: sapToBand(e.sapCurrent),
-    dwellingType: e.dwellingType,
-    floorAreaM2: null,
-    tenure: "rented-private",
-    mainsGas: null,
-    features: {
-      walls: null,
-      roof: null,
-      floor: null,
-      windows: null,
-      mainHeating: null,
-      heatingControls: null,
-      hotWater: null,
-      lighting: null,
-      secondaryHeating: null,
-    },
-    methodology: { schemaType: null, sapVersion: 10.2, isCurrentMethodology: true },
-    recommendations: e.recommendations.map((r) => ({
-      ...r,
-      title: MEASURES[r.measureId as MeasureId]?.name ?? "Other",
-      typicalSavingGbpPerYear: null,
-    })),
-  };
-}
-
-function quantile(sorted: number[], q: number): number | null {
-  if (sorted.length === 0) return null;
-  const pos = (sorted.length - 1) * q;
-  const lo = Math.floor(pos);
-  const hi = Math.ceil(pos);
-  return sorted[lo]! + (sorted[hi]! - sorted[lo]!) * (pos - lo);
-}
 
 const routes: Record<Route, number> = {
   "already-compliant": 0,
@@ -78,7 +34,13 @@ const byDwelling = new Map<string, { n: number; withinCap: number }>();
 let started = performance.now();
 
 for (const e of exported) {
-  const plan = buildPlan(toSnapshot(e), { today });
+  const plan = buildPlan(
+    toSnapshot(e.sapCurrent, e.recommendations, {
+      lodgedOn: e.lodgedOn,
+      dwellingType: e.dwellingType,
+    }),
+    { today },
+  );
   routes[plan.route] += 1;
   pointsShort.push(69 - Math.round(e.sapCurrent));
   const kind =

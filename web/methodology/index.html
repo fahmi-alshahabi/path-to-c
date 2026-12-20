@@ -71,10 +71,13 @@
           </li>
           <li>
             <strong>Out-of-order measures.</strong> The printed ratings assume the measures are done
-            in the listed order. If a plan skips an earlier step, the later steps' effects are less
-            certain, so we add extra uncertainty (20% of the measure's effect, at least ¾ of a
-            point). Skipping earlier fabric measures usually makes later heating upgrades worth
-            <em>more</em>, so this tends to be cautious.
+            in the listed order. If a plan skips an earlier step, a later step starts from a lower
+            rating. For heating upgrades that makes it worth <em>more</em>: across 45,795 boiler steps
+            on RdSAP 10 certificates, a new boiler added about half a point more for every point
+            lower the home started. Comparing different homes overstates the effect within one home, so we
+            apply a quarter of each measure's measured slope. That share removed the bias when we
+            tested it on real before/after EPCs. We also add extra uncertainty: 20% of the
+            measure's effect (at least ¾ of a point), plus the size of the adjustment.
           </li>
         </ul>
         <p>
@@ -116,12 +119,32 @@
           <li>Building regulations, planning or listed-building constraints beyond simple prompts.</li>
         </ul>
 
-        <h2>What's next</h2>
+        <h2>How accurate is it?</h2>
         <p>
-          We have analysed 1.1 million certificates from the register (see <a href="/insights/">data insights</a>). Next, the model will use the measured diminishing returns to
-          calibrate the uncertainty figures with real repeat assessments, estimate effects for
-          measures used out of order, and show how similar homes reached C. When it ships, this
-          page will report its accuracy on held-out data.
+          We backtested the planner on real homes. In the register we found 587 homes with two
+          RdSAP 10 certificates where some recommended measures disappeared from the second one
+          and nothing else recorded changed. For each, the planner forecast the next rating from
+          the first certificate and the measures done. We then compared that with the real next
+          EPC.
+        </p>
+        <ul>
+          <li>
+            For the certificate's first steps done in order (143 homes), the median error was
+            <strong>1 point</strong>, and 94% of next EPCs fell inside the planner's 90% range.
+          </li>
+          <li>
+            The chance of C is cautious rather than optimistic. All 25 homes the planner gave an
+            80–95% chance reached C.
+          </li>
+          <li>
+            Solar PV did better than certificates predict: a median of +14 points against +6 on
+            the certificate's step (252 homes). We keep the certificate's figure, and say so next
+            to solar PV.
+          </li>
+        </ul>
+        <p>
+          The full method, results and caveats are in our
+          <a href="https://github.com/fahmi-alshahabi/path-to-c/blob/main/docs/DATA_REPORT.md#5-backtest-does-the-planner-predict-the-next-epc" rel="noopener">data report</a>.
         </p>
 
         <h2>Open source</h2>

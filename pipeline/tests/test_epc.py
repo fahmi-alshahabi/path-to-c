@@ -111,6 +111,50 @@ def test_unknown_ratings_propagate() -> None:
     assert [s.uplift for s in cert.steps] == [None, None]
 
 
+@pytest.mark.parametrize(
+    ("energy_source", "root_extra", "expected"),
+    [
+        # Flat list of arrays, battery and diverter alongside.
+        (
+            {
+                "pv_arrays": [{"peak_power": 2.0}, {"peak_power": 1.5}],
+                "pv_batteries": [{"battery_capacity": 5}],
+                "pv_diverter": "true",
+            },
+            {},
+            (3.5, 5.0, True),
+        ),
+        # Arrays nested under photovoltaic_supply.
+        ({"photovoltaic_supply": {"pv_arrays": [{"peak_power": 3.99}]}}, {}, (3.99, None, None)),
+        # A list of lists.
+        ({"photovoltaic_supply": [[{"peak_power": 2.23}]]}, {}, (2.23, None, None)),
+        # Assessor recorded no PV.
+        (
+            {"photovoltaic_supply": {"none_or_no_details": {"percent_roof_area": 0}}},
+            {"battery_capacity": 0},
+            (0.0, 0.0, None),
+        ),
+        # PV recorded only as a share of the roof: size unknown.
+        (
+            {"photovoltaic_supply": {"none_or_no_details": {"percent_roof_area": 40}}},
+            {},
+            (None, None, None),
+        ),
+        # No PV section at all.
+        ({"mains_gas": "Y"}, {}, (None, None, None)),
+    ],
+)
+def test_solar_pv_details(
+    energy_source: dict[str, object],
+    root_extra: dict[str, object],
+    expected: tuple[float | None, float | None, bool | None],
+) -> None:
+    cert = parse_certificate(
+        {"energy_rating_current": 60, "sap_energy_source": energy_source, **root_extra}
+    )
+    assert (cert.pv_kwp, cert.pv_battery_kwh, cert.pv_diverter) == pytest.approx(expected)
+
+
 @pytest.mark.parametrize("payload", [{"data": {"postcode": "BS1 1AA"}}, "nope", None, []])
 def test_rejects_unusable_payloads(payload: object) -> None:
     with pytest.raises(CertificateParseError):

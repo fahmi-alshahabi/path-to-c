@@ -59,6 +59,10 @@ class Certificate:
     construction_age_band: str | None = None
     built_form: str | None = None
     transaction_type: str | None = None
+    # Installed solar PV (pipeline only: the web app doesn't need these).
+    pv_kwp: float | None = None
+    pv_battery_kwh: float | None = None
+    pv_diverter: bool | None = None
 
     def feature_signature(self) -> tuple[str | None, ...]:
         """Everything an assessor records about the fabric and systems, for spotting
@@ -207,6 +211,7 @@ def parse_certificate(payload: Any, certificate_number: str | None = None) -> Ce
     mains_gas_raw = (
         _str(energy_source.get("mains_gas")) if isinstance(energy_source, Mapping) else None
     )
+    pv_kwp, pv_battery_kwh, pv_diverter = _pv(root)
     return Certificate(
         certificate_number=certificate_number
         or _str(_first(root, ["certificate_number", "rrn", "report_reference_number"])),
@@ -237,7 +242,61 @@ def parse_certificate(payload: Any, certificate_number: str | None = None) -> Ce
         construction_age_band=_age_band(root.get("sap_building_parts")),
         built_form=_str(root.get("built_form")),
         transaction_type=_str(root.get("transaction_type")),
+        pv_kwp=pv_kwp,
+        pv_battery_kwh=pv_battery_kwh,
+        pv_diverter=pv_diverter,
     )
+
+
+def _peak_powers(value: Any) -> list[float]:
+    """Every ``peak_power`` below ``value``. Registers nest PV arrays three ways:
+    ``pv_arrays[]``, ``photovoltaic_supply.pv_arrays[]`` and ``photovoltaic_supply[][]``."""
+    if isinstance(value, Mapping):
+        found = [p] if (p := _num(value.get("peak_power"))) is not None else []
+        for key, child in value.items():
+            if key != "peak_power":
+                found.extend(_peak_powers(child))
+        return found
+    if isinstance(value, list):
+        return [p for item in value for p in _peak_powers(item)]
+    return []
+
+
+def _pv(root: Mapping[str, Any]) -> tuple[float | None, float | None, bool | None]:
+    """Installed PV peak power (kWp), battery capacity (kWh) and diverter, where recorded.
+
+    kWp is None when the certificate has no PV section, or records PV only as a share of
+    roof area; 0.0 means the assessor recorded no PV.
+    """
+    source = root.get("sap_energy_source")
+    source = source if isinstance(source, Mapping) else {}
+    peaks = _peak_powers({k: source.get(k) for k in ("pv_arrays", "photovoltaic_supply")})
+    peaks += _peak_powers(root.get("pv_arrays"))
+    kwp: float | None = sum(peaks) if peaks else None
+    supply = source.get("photovoltaic_supply")
+    if kwp is None and isinstance(supply, Mapping):
+        none = supply.get("none_or_no_details")
+        roof_share = _num(none.get("percent_roof_area")) if isinstance(none, Mapping) else None
+        kwp = 0.0 if roof_share == 0 else None
+
+    batteries = source.get("pv_batteries")
+    capacities = [
+        c
+        for b in (batteries if isinstance(batteries, list) else [])
+        if isinstance(b, Mapping) and (c := _num(b.get("battery_capacity"))) is not None
+    ]
+    top_level = _num(root.get("battery_capacity"))
+    if capacities:
+        battery: float | None = sum(capacities)
+    elif top_level is not None:
+        battery = top_level
+    else:
+        count = _num(source.get("pv_battery_count"))
+        battery = 0.0 if count == 0 else None
+
+    diverter_raw = _first(source, ["pv_diverter"]) or root.get("pv_diverter")
+    diverter = None if diverter_raw is None else str(diverter_raw).strip().lower() in ("true", "y")
+    return kwp, battery, diverter
 
 
 def _age_band(parts: Any) -> str | None:

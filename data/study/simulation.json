@@ -1,21 +1,21 @@
 {
   "generatedOn": "2026-12-20",
   "properties": 20000,
-  "msPerPlan": 0.010759665,
+  "msPerPlan": 0.011923594999999999,
   "routes": {
     "already-compliant": 0,
-    "works-within-cap": 10456,
-    "works-exceed-cap": 6105,
+    "works-within-cap": 10581,
+    "works-exceed-cap": 5980,
     "unreachable": 3439,
     "no-recommendations": 0
   },
-  "shareWithinCap": 0.5228,
-  "shareOverCapOrUnreachable": 0.4772,
+  "shareWithinCap": 0.52905,
+  "shareOverCapOrUnreachable": 0.47095,
   "cheapestCost": {
     "n": 16561,
-    "p25": 9090,
+    "p25": 9025,
     "median": 9340,
-    "p75": 13140
+    "p75": 12590
   },
   "pointsShortOfC": {
     "median": 6,
@@ -24,65 +24,65 @@
   "measuresInCheapestPlans": [
     {
       "measure": "solar_pv",
-      "share": 0.42865768975303425
+      "share": 0.42636314232232353
     },
     {
       "measure": "solid_wall_insulation",
-      "share": 0.3618139001268039
+      "share": 0.35468872652617595
     },
     {
       "measure": "floor_insulation",
-      "share": 0.22033693617535172
+      "share": 0.21339291105609565
     },
     {
       "measure": "cavity_wall_insulation",
-      "share": 0.16629430589940222
+      "share": 0.16357707867882373
     },
     {
       "measure": "storage_heaters",
-      "share": 0.15313084958637763
+      "share": 0.15614999094257592
     },
     {
       "measure": "flat_roof_insulation",
-      "share": 0.09739750015095706
+      "share": 0.09552563251011412
     },
     {
       "measure": "heating_controls",
-      "share": 0.08477748928204819
+      "share": 0.08272447315983335
     },
     {
       "measure": "condensing_boiler",
-      "share": 0.06974216532818067
+      "share": 0.07384819757261035
     },
     {
       "measure": "loft_insulation",
-      "share": 0.06642110983636254
+      "share": 0.0641869452327758
     },
     {
       "measure": "double_glazing",
-      "share": 0.04154338506128857
+      "share": 0.041724533542660466
     }
   ],
   "byDwelling": [
     {
       "dwelling": "bungalow",
       "n": 1088,
-      "shareWithinCap": 0.3483455882352941
+      "shareWithinCap": 0.3547794117647059
     },
     {
       "dwelling": "house",
       "n": 11455,
-      "shareWithinCap": 0.5190746398952423
+      "shareWithinCap": 0.5240506329113924
     },
     {
       "dwelling": "flat",
       "n": 6681,
-      "shareWithinCap": 0.5551564137105224
+      "shareWithinCap": 0.563837748839994
     },
     {
       "dwelling": "maisonette",
       "n": 754,
-      "shareWithinCap": 0.5570291777188329
+      "shareWithinCap": 0.5610079575596817
     }
   ]
 }

@@ -83,3 +83,20 @@ Newest last.
 **Decision.** Use CSS custom properties and cascade layers, with no CSS framework.
 
 **Consequences.** About 4 KB of gzipped CSS, full control over accessibility and print styles, and no build-time dependency. Building it takes slightly longer than using a component library.
+
+## ADR-011: Shift out-of-order uplifts by a quarter of the measured slope, chosen by backtest
+
+**Context.** The certificate's step ratings assume its own order (ADR-002). A plan that skips an earlier step starts a later one from a lower rating. The register shows heating upgrades gain about 0.5 points of uplift per point lower the home starts (DATA_REPORT §3), but that slope compares different homes. Applying it fully would assume the within-home effect equals the between-home one.
+
+**Decision.** Shift each out-of-order step by `factor × slope × gap`, where `gap` is how far the plan's running rating is below the certificate's starting point for that step. Add the shift's own size to the step's standard deviation. Set `factor` to 0.25 using a backtest of the production planner on 587 real before/after EPC pairs (DATA_REPORT §5). On out-of-order heating upgrades:
+- factor 0: mean error +1.5 (cautious);
+- factor 0.25: 0.0;
+- factor 0.5: −1.4 (over-promising), though the lowest mean absolute error.
+
+Over-promising is the costly error in a compliance tool, so the unbiased setting wins.
+
+**Consequences.**
+- Heating-first plans are forecast more accurately (MAE 6.0 → 5.3), and 0.6% more rentals in the simulation can reach C within the cap.
+- Slopes are clamped to [−0.9, 0]. A property test checks that a subset never overshoots the certificate's own path.
+- The evidence is thin (28 heating pairs). Re-run the backtest when the register grows (`pathtoc pairs` and `web/scripts/backtest.ts`).
+- Model parameters now flow from the pipeline into the app as reviewed JSON files (`uplift-slopes.json`, `evidence.json`).

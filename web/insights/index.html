@@ -38,7 +38,7 @@
             <p class="fact__text">Among those assessed under today's method in our sample.</p>
           </div>
           <div class="fact">
-            <div class="fact__value">52%</div>
+            <div class="fact__value">53%</div>
             <div class="fact__label">of those can likely reach C within the £10,000 cap</div>
             <p class="fact__text">At least an 80% chance, at the EPCs' own indicative prices.</p>
           </div>
@@ -67,8 +67,8 @@
                 <tr><th scope="col">Outcome</th><th scope="col" class="num">Share</th></tr>
               </thead>
               <tbody>
-                <tr><td>Likely to reach C within the £10,000 cap</td><td class="num">52%</td></tr>
-                <tr><td>Likely to reach C, but only by spending more than the cap</td><td class="num">31%</td></tr>
+                <tr><td>Likely to reach C within the £10,000 cap</td><td class="num">53%</td></tr>
+                <tr><td>Likely to reach C, but only by spending more than the cap</td><td class="num">30%</td></tr>
                 <tr><td>Unlikely to reach C even with every recommended measure</td><td class="num">17%</td></tr>
               </tbody>
             </table>
@@ -108,14 +108,14 @@
               </thead>
               <tbody>
                 <tr><td>Solar PV panels</td><td class="num">43%</td><td class="num">+5 (4–6)</td></tr>
-                <tr><td>Solid wall insulation</td><td class="num">36%</td><td class="num">+6 (4–8)</td></tr>
-                <tr><td>Floor insulation</td><td class="num">22%</td><td class="num">+2 (1–2)</td></tr>
-                <tr><td>Cavity wall insulation</td><td class="num">17%</td><td class="num">+4 (2–5)</td></tr>
-                <tr><td>High heat retention storage heaters</td><td class="num">15%</td><td class="num">+8 (4–12)</td></tr>
+                <tr><td>Solid wall insulation</td><td class="num">35%</td><td class="num">+6 (4–8)</td></tr>
+                <tr><td>Floor insulation</td><td class="num">21%</td><td class="num">+2 (1–2)</td></tr>
+                <tr><td>Cavity wall insulation</td><td class="num">16%</td><td class="num">+4 (2–5)</td></tr>
+                <tr><td>High heat retention storage heaters</td><td class="num">16%</td><td class="num">+8 (4–12)</td></tr>
                 <tr><td>Flat roof insulation</td><td class="num">10%</td><td class="num">+2 (1–4)</td></tr>
                 <tr><td>Heating controls</td><td class="num">8%</td><td class="num">+1 (1–2)</td></tr>
                 <tr><td>New condensing boiler</td><td class="num">7%</td><td class="num">+4 (3–7)</td></tr>
-                <tr><td>Loft insulation</td><td class="num">7%</td><td class="num">+2 (1–2)</td></tr>
+                <tr><td>Loft insulation</td><td class="num">6%</td><td class="num">+2 (1–2)</td></tr>
               </tbody>
             </table>
           </section>
@@ -124,10 +124,63 @@
             It's measured from the step-by-step ratings on RdSAP 10 certificates.
           </p>
           <p>
-            <strong>Diminishing returns are real.</strong> A heating upgrade such as a new boiler,
-            storage heaters or a heat pump adds about half a point less for every point the home
-            already scores. That's why the order of works matters, and why our planner adds extra
-            uncertainty when measures are done out of the order the EPC lists.
+            <strong>Diminishing returns are real.</strong> Comparing homes, a heating upgrade such as
+            a new boiler, storage heaters or a heat pump adds about half a point less for every
+            point the home already scores. So the order of works matters. When a plan skips
+            earlier steps, the planner raises later heating upgrades by a share of this effect,
+            tested against real before/after EPCs (below), and adds extra uncertainty.
+          </p>
+        </section>
+
+        <section class="prose" aria-labelledby="backtest">
+          <h2 id="backtest">Does the planner work? We checked against real before/after EPCs</h2>
+          <p>
+            We found 587 homes with two RdSAP 10 certificates where some recommended measures had
+            disappeared from the second one, and nothing else recorded had changed. We gave the
+            planner each home's first certificate and the measures that were done. Then we
+            compared its forecast with the rating on the next EPC.
+          </p>
+          <section class="table-wrap" tabindex="0" aria-label="Backtest results">
+            <table>
+              <caption class="visually-hidden">How close the planner's forecasts were to the next EPC</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Works done</th>
+                  <th scope="col" class="num">Homes</th>
+                  <th scope="col" class="num">Typical error</th>
+                  <th scope="col" class="num">Inside the planner's 90% range</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>The certificate's first steps, in order</td><td class="num">143</td><td class="num">1 point</td><td class="num">94%</td></tr>
+                <tr><td>Out of order, including a heating upgrade</td><td class="num">28</td><td class="num">2.9 points</td><td class="num">82%</td></tr>
+                <tr><td>Out of order, other measures</td><td class="num">70</td><td class="num">1 point</td><td class="num">87%</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <p class="small muted">
+            "Typical error" is the median gap between the forecast and the next EPC's rating.
+          </p>
+          <ul>
+            <li>
+              <strong>It doesn't over-promise.</strong> All 25 homes that the planner gave an 80–95%
+              chance of C reached C. In every band, at least as many homes reached C as it forecast.
+            </li>
+            <li>
+              <strong>Order matters, a little.</strong> A heating upgrade done before the insulation
+              listed ahead of it adds more than the certificate's step shows. Applying a quarter of
+              the measured diminishing-returns effect removed the planner's bias in this test.
+            </li>
+          </ul>
+          <h3>Solar PV beat its certificate estimate</h3>
+          <p>
+            In 252 homes where the only recorded change was the recommended solar PV, the next EPC
+            rose by a median of <strong>14 points</strong>, against <strong>6</strong> on the
+            certificate's PV step. Size alone doesn't explain it: where recorded, the systems were
+            a median of 2.8 kWp. Batteries (recorded in 26% of these homes) and details of the real
+            installation that the certificate's estimate can't know are likely reasons. The planner
+            keeps the certificate's figure to stay cautious and shows this evidence next to solar
+            PV. Ask installers for a predicted rating.
           </p>
         </section>
 

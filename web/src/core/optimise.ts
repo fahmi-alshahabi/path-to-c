@@ -15,8 +15,15 @@ export interface Candidate {
   title: string;
   /** Position on the certificate (1-based); null for measures not on it. */
   sequence: number | null;
-  /** Expected SAP points this measure adds. */
+  /** Expected SAP points this measure adds when done in the certificate's order. */
   uplift: number;
+  /** The certificate's rating just before this step (in its order); null if unknown. */
+  sapBefore: number | null;
+  /**
+   * Diminishing returns: change in uplift per SAP point of starting rating (≤ 0). A home
+   * that skips earlier steps starts this one lower, so the step adds more.
+   */
+  upliftSlope: number;
   /** Extra uncertainty (SD, SAP points) when used out of the certificate's order. */
   upliftSdOutOfSequence: number;
   /** SD from rounding when used exactly as on the certificate. */
@@ -52,6 +59,11 @@ export interface OptimiseInput {
   fixedCosts: readonly FixedCost[];
   /** Candidate ids that must be in every plan (e.g. already booked). */
   required?: ReadonlySet<string>;
+  /**
+   * Share (0–1) of each candidate's `upliftSlope` applied when it is used out of the
+   * certificate's order. 0 treats uplifts as purely additive.
+   */
+  slopeFactor?: number;
 }
 
 export interface CostTriple {
@@ -90,17 +102,26 @@ function triple(low: number, high: number): CostTriple {
   return { low, mid: (low + high) / 2, high };
 }
 
+/** Certificate order first; measures that aren't on the certificate go last. */
+function byCertificateOrder(a: Candidate, b: Candidate): number {
+  return (a.sequence ?? Number.POSITIVE_INFINITY) - (b.sequence ?? Number.POSITIVE_INFINITY);
+}
+
 export function evaluatePlan(input: OptimiseInput, chosen: readonly Candidate[]): PlanOption {
   const chosenSequences = new Set(chosen.map((c) => c.sequence).filter((s) => s !== null));
-  let uplift = 0;
+  const slopeFactor = input.slopeFactor ?? 0;
+  let rating = input.currentSap;
   let variance = input.assessmentSd ** 2;
   let low = 0;
   let high = 0;
   let capLow = 0;
   let capHigh = 0;
 
-  for (const c of chosen) {
-    uplift += c.uplift;
+  const inOrder = chosen.every((c, i) => {
+    const previous = chosen[i - 1];
+    return previous === undefined || byCertificateOrder(previous, c) <= 0;
+  });
+  for (const c of inOrder ? chosen : [...chosen].sort(byCertificateOrder)) {
     // In sequence = every earlier certificate step is also in the plan, so the
     // certificate's own cumulative figures apply exactly (up to rounding).
     let inSequence = c.sequence !== null;
@@ -112,8 +133,18 @@ export function evaluatePlan(input: OptimiseInput, chosen: readonly Candidate[])
         }
       }
     }
+    // Out of order, this step starts below the certificate's assumed starting rating
+    // (`gap` ≤ 0). With a negative slope it then adds more than the certificate shows.
+    // The shift is uncertain (slopeFactor is a judgement), so it also adds its own size
+    // as extra standard deviation.
+    let shift = 0;
+    if (!inSequence && c.sapBefore !== null && slopeFactor > 0) {
+      const gap = Math.min(0, rating - c.sapBefore);
+      shift = slopeFactor * Math.min(0, c.upliftSlope) * gap;
+    }
+    rating += c.uplift + shift;
     const sd = inSequence ? c.upliftSdInSequence : c.upliftSdOutOfSequence;
-    variance += sd * sd;
+    variance += sd * sd + shift * shift;
     low += Math.max(0, c.costLow - c.nonCapGrant);
     high += Math.max(0, c.costHigh - c.nonCapGrant);
     capLow += Math.max(0, c.costLow - c.nonCapGrant) * c.capShare;
@@ -131,7 +162,7 @@ export function evaluatePlan(input: OptimiseInput, chosen: readonly Candidate[])
     }
   }
 
-  const expectedSap = input.currentSap + uplift;
+  const expectedSap = rating;
   const sd = Math.sqrt(variance);
   const capCounted = triple(capLow, capHigh);
   return {
@@ -154,7 +185,11 @@ function better(a: PlanOption, b: PlanOption | null): boolean {
 }
 
 export function optimise(input: OptimiseInput): OptimiseResult {
-  const candidates = input.candidates.filter((c) => c.uplift > 0).slice(0, MAX_CANDIDATES);
+  // Certificate order, so every subset below is built already sorted for evaluatePlan.
+  const candidates = input.candidates
+    .filter((c) => c.uplift > 0)
+    .slice(0, MAX_CANDIDATES)
+    .sort(byCertificateOrder);
   const n = candidates.length;
   const required = input.required ?? new Set<string>();
   const requiredMask = candidates.reduce(

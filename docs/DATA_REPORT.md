@@ -70,20 +70,20 @@ The step uplift is (rating after this step) − (rating before it), taken from R
 | Double glazing | 37,299 | +2 (1–3) | −0.04 | £5,250 |
 | Heat pump | 3,981 | +13 (9–19) | **−0.50** | £17,500 |
 
-**Diminishing returns.** Heating upgrades lose about half a point of uplift for every point the home already scores. Fabric measures lose much less. This confirms that treating out-of-order steps additively is *conservative* for heating measures: a skipped earlier step means a lower starting rating, so the heating gain is larger.
+**Diminishing returns.** Across homes, heating upgrades add about half a point less for every point the home already scores. Fabric measures lose much less. So treating out-of-order steps additively is *cautious* for heating measures: a skipped earlier step means a lower starting rating, and the heating gain is larger. Comparing different homes overstates the effect within one home, though. Section 5 tests how much of it to apply.
 
-**Next step.** Use these slopes to shift out-of-sequence uplifts, not just widen their uncertainty.
+**Used in the planner.** `pathtoc study` writes these slopes to `web/src/core/uplift-slopes.json`. Measures need at least 300 steps, and slopes are clamped to [−0.9, 0]. A step used out of the certificate's order is shifted by a share of its slope; section 5 sets that share.
 
 **Costs.** RdSAP 10's indicative costs are much higher than older certificates' (solar PV about £9,000; floor insulation about £7,500). Market quotes for PV are often lower. The planner always prefers the landlord's own quotes.
 
 ## 4. Simulation: running the production planner over 20,000 real rentals
 
-Input: 20,000 randomly sampled private rentals below C on RdSAP 10 certificates, with addresses removed. The planner is the exact production TypeScript core (`web/scripts/simulate.ts`, bundled with esbuild), at an 80% confidence target. It took about 0.01 ms per plan.
+Input: 20,000 randomly sampled private rentals below C on RdSAP 10 certificates, with addresses removed. The planner is the exact production TypeScript core (`web/scripts/simulate.ts`, bundled with esbuild), at an 80% confidence target. It took about 0.01 ms per plan. Figures are for the current model, with the diminishing-returns shift from section 5. The previous, purely additive model gave 52.3% within the cap.
 
 | Outcome | Share |
 |---|---|
-| Likely route to C within the £10,000 cap | **52.3%** |
-| Likely route to C, but over the cap | 30.5% |
+| Likely route to C within the £10,000 cap | **52.9%** |
+| Likely route to C, but over the cap | 29.9% |
 | Unlikely even with all recommended measures | 17.2% |
 
 | Property type | n | Within the cap |
@@ -94,20 +94,90 @@ Input: 20,000 randomly sampled private rentals below C on RdSAP 10 certificates,
 | Bungalow | 1,088 | 35% |
 
 - **Shortfall:** the median rental is 6 points short of C; the 75th percentile is 11.
-- **Cheapest plan cost** (where C is reachable at 80%), at EPC indicative prices: median **£9,340**, interquartile range £9,090–£13,140. Many cheapest plans rely on solar PV, priced at about £9,000 on RdSAP 10 certificates, so the real-world median is likely lower. For comparison, the government's impact assessment estimates an average of £5,400 *after* the cap.
+- **Cheapest plan cost** (where C is reachable at 80%), at EPC indicative prices: median **£9,340**, interquartile range £9,025–£12,590. Many cheapest plans rely on solar PV, priced at about £9,000 on RdSAP 10 certificates, so the real-world median is likely lower. For comparison, the government's impact assessment estimates an average of £5,400 *after* the cap.
 - **Measures in the cheapest plans:**
 
 | Measure | Share of cheapest plans |
 |---|---|
 | Solar PV | 43% |
-| Solid wall insulation | 36% |
-| Floor insulation | 22% |
-| Cavity wall insulation | 17% |
-| Storage heaters | 15% |
+| Solid wall insulation | 35% |
+| Floor insulation | 21% |
+| Cavity wall insulation | 16% |
+| Storage heaters | 16% |
 | Flat roof insulation | 10% |
 | Heating controls | 8% |
 | Condensing boiler | 7% |
-| Loft insulation | 7% |
+| Loft insulation | 6% |
+
+## 5. Backtest: does the planner predict the next EPC?
+
+**Question.** If a landlord does exactly the steps the planner chose, does their next EPC land where the planner said?
+
+**Method.** Find homes with two RdSAP 10 certificates where the second one's recommendations are a strict subset of the first one's. The recommendations that disappeared are taken as the works done in between. Both certificates must have the same UPRN and dwelling type, floor areas within ±5%, and lodgement dates at least 14 days apart.
+
+The production planner (`forecastWorks` in `web/src/core/plan.ts`, run by `web/scripts/backtest.ts`) forecasts the second rating from the first certificate and the installed steps. Each forecast is scored against the rating the next EPC actually gave.
+
+| Pairs | Count |
+|---|---|
+| Before/after pairs found | 1,733 |
+| **Strict**: no recorded feature changed except those the works touch | 668 |
+| … and each installed measure that has a recorded feature changed it (for example, the walls description after cavity wall insulation) | **587** |
+
+**Results on the 587 strict pairs.** Error means actual minus forecast, so a positive error means the planner was cautious.
+
+| Works done | Homes | Mean error | Median absolute error | Inside the planner's 90% range |
+|---|---|---|---|---|
+| The certificate's first steps, in order | 143 | +0.5 | **1 point** | **94%** |
+| Out of order, including a heating upgrade | 28 | 0.0 | 2.9 | 82% |
+| Out of order, other measures (no heating, no solar PV) | 70 | +1.4 | 1 | 87% |
+| Solar PV only | 252 | **+7.8** | 8 | 35% |
+
+**Calibration of the chance of reaching C** (in-order pairs, n = 143):
+
+| Planner's chance of C | Homes | Average forecast | Actually reached C |
+|---|---|---|---|
+| Under 20% | 29 | 3% | 17% |
+| 20–50% | 13 | 35% | 46% |
+| 50–80% | 33 | 67% | 79% |
+| 80–95% | 25 | 89% | **100%** |
+| 95% or more | 43 | 99% | 100% |
+
+- The Brier score is 0.096, against 0.195 for always forecasting the base rate (a skill score of 0.51).
+- The planner never over-promised. In every band, at least as many homes reached C as it forecast.
+- Its default plans target an 80% chance, and all 25 homes in the 80–95% band reached C.
+- The errors are heavy-tailed: 65% were within 1 point, but a few homes gained far more than forecast (probably unrecorded extra works). A normal distribution with σ = 3 is therefore too wide in the middle and too narrow in the upper tail. It is kept because it errs on the cautious side where it matters, below the forecast.
+
+**Diminishing returns, tested.** Section 3's slopes compare different homes, so they may overstate what skipping a step does within one home. The backtest compared shares of the slope on out-of-order heating upgrades:
+
+| Share of slope applied | Mean error | Mean absolute error |
+|---|---|---|
+| 0 (purely additive, the old model) | +1.5 | 6.0 |
+| **0.25 (adopted)** | **0.0** | **5.3** |
+| 0.5 | −1.4 | 5.1 |
+| 1 (full slope) | −4.1 | 6.7 |
+
+- 0.5 has the lowest absolute error, but it over-promises on average.
+- For a compliance tool, a forecast that is too high is the costly mistake, so the planner uses 0.25. That share is unbiased and gets most of the improvement.
+- The shift is uncertain, so its own size is added as extra standard deviation.
+- The heating group is small (28 homes), so treat this as a modest, evidence-checked correction, not a precise estimate.
+
+**Solar PV gains more than the certificate says.** Take the 252 homes where the only recorded change was the recommended solar PV:
+- the certificate's PV step gave a median of **+6** points;
+- the next EPC gave a median of **+14**.
+
+The cause isn't size alone:
+- the 131 second certificates that record the system's peak power show a median of just **2.8 kWp**;
+- 26% recorded a battery;
+- a straight line through those 131 homes gives about 3.7 points per kWp *plus* 5 points not explained by size.
+
+Likely contributors are batteries, the real system's orientation and pitch (the certificate's estimate uses defaults) and unrecorded changes.
+
+The planner keeps the certificate's figure, which is the cautious choice. Each PV line now shows this evidence, so landlords know to ask installers for a predicted rating.
+
+**Caveats.**
+- **Selection.** Homes that get a new EPC soon after works are often grant-scheme jobs with pre- and post-install assessments, sometimes by the same assessor. Same-assessor re-lodgements make errors look smaller than a fresh assessment would.
+- **What was installed** is inferred from recommendations disappearing. A boiler swap or a PV system's size isn't visible in the feature descriptions.
+- **Out-of-order groups are small** (28 heating pairs).
 
 ## Limitations
 
@@ -124,10 +194,16 @@ Input: 20,000 randomly sampled private rentals below C on RdSAP 10 certificates,
 node pipeline\scripts\zip_index.mjs | Out-File -Encoding utf8 data\raw\bulk-index.json
 pathtoc sample 2026 --megabytes 400; pathtoc sample 2025 --megabytes 400
 pathtoc build 2026; pathtoc build 2025
-pathtoc study
+pathtoc study      # also writes web/src/core/uplift-slopes.json
+pathtoc pairs      # before/after pairs for the backtest
 python -m pathtoc.pairs_detail
-cd web; npx esbuild scripts/simulate.ts --bundle --platform=node --format=esm --outfile=../.cache/simulate.mjs
+cd web
+npx esbuild scripts/simulate.ts --bundle --platform=node --format=esm --outfile=../.cache/simulate.mjs
 node ../.cache/simulate.mjs ../data/study/rental-snapshots.json ../data/study/simulation.json
+npx esbuild scripts/backtest.ts --bundle --platform=node --format=esm --outfile=../.cache/backtest.mjs
+node ../.cache/backtest.mjs ../data/study/backtest-pairs.json ../data/study/backtest.json src/core/evidence.json
 ```
+
+The backtest also rewrites `web/src/core/evidence.json`, the numbers the app quotes. Review its diff before committing.
 
 This needs an EPC API token in `.secrets/epc_api_token.txt`. The downloads total about 800 MB, and the build and study steps take about 8 minutes on a laptop.

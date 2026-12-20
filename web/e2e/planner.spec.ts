@@ -41,12 +41,12 @@ test.describe("planner", () => {
   test("re-plans when a measure is marked done, and keeps state in the URL", async ({ page }) => {
     await page.goto("/plan/?example=terrace");
     const plan = page.locator(".card--brand").first();
-    await expect(plan).toContainText("£3,590–£5,240");
+    await expect(plan).toContainText("£3,510–£5,120");
 
     await page.locator("#m-1").getByLabel("Already done since this EPC").check();
     await expect(page).toHaveURL(/done=1/);
     await expect(plan).toContainText("Already done: Loft insulation");
-    await expect(plan).not.toContainText("£3,590–£5,240");
+    await expect(plan).not.toContainText("£3,510–£5,120");
 
     await page.reload();
     await expect(page.locator("#m-1").getByLabel("Already done since this EPC")).toBeChecked();

@@ -1,0 +1,25 @@
+{
+  "generatedOn": "2026-12-20",
+  "source": "Written by web/scripts/backtest.ts (docs/DATA_REPORT.md section 5).",
+  "backtest": {
+    "pairs": 587,
+    "inSequence": {
+      "n": 143,
+      "meanError": 0.54,
+      "medianAbsError": 1,
+      "within90": 0.94
+    },
+    "outOfOrderHeating": {
+      "n": 28,
+      "meanError": 0.05,
+      "medianAbsError": 2.9,
+      "within90": 0.82
+    }
+  },
+  "solarPv": {
+    "homes": 252,
+    "medianCertificateUplift": 6,
+    "medianActualUplift": 14,
+    "medianInstalledKwp": 2.8
+  }
+}

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { normaliseCertificate } from "../../src/core/epc";
-import { buildPlan } from "../../src/core/plan";
+import { EVIDENCE } from "../../src/core/evidence";
+import { buildPlan, forecastWorks, UNCERTAINTY } from "../../src/core/plan";
+import upliftSlopes from "../../src/core/uplift-slopes.json";
 import terrace from "../fixtures/terrace-d58.json";
 
 const today = "2026-12-20";
@@ -103,6 +105,19 @@ describe("buildPlan options", () => {
     expect(already.compliance.status).toBe("locked-in");
   });
 
+  it("quotes the register's solar PV evidence on PV lines", () => {
+    const plan = buildPlan(snapshot, { today });
+    const pv = plan.measures.find((m) => m.measureId === "solar_pv");
+    expect(pv?.notes.join(" ")).toMatch(
+      /homes whose only recorded change was the recommended solar PV/,
+    );
+  });
+
+  it("states the backtest result in the assumptions", () => {
+    const plan = buildPlan(snapshot, { today });
+    expect(plan.assumptions.join(" ")).toMatch(/Backtested on \d+ real homes/);
+  });
+
   it("warns about old methodology and old certificates", () => {
     const old = buildPlan(
       {
@@ -118,5 +133,36 @@ describe("buildPlan options", () => {
     );
     expect(old.warnings.join(" ")).toMatch(/older methodology/);
     expect(old.warnings.join(" ")).toMatch(/over five years old/);
+  });
+});
+
+describe("forecastWorks (used by the backtest)", () => {
+  // Certificate path: 58 → loft 61 → walls 68 → floor 70 → cylinder 71 → controls 73 → boiler 79 → PV 85.
+  it("follows the certificate exactly for its first steps", () => {
+    const forecast = forecastWorks(snapshot, [1, 2], { today });
+    expect(forecast.expectedSap).toBe(68);
+    expect(forecast.sd).toBeCloseTo(Math.sqrt(3 ** 2 + 2 * 0.5 ** 2), 9);
+  });
+
+  it("adds a share of the boiler's diminishing-returns slope when earlier steps are skipped", () => {
+    // The boiler alone starts 15 points below the certificate's assumed 73.
+    const slope = upliftSlopes.slopes.condensing_boiler;
+    const shift = UNCERTAINTY.outOfSequenceSlopeFactor * -slope * 15;
+    expect(shift).toBeGreaterThan(0);
+    expect(forecastWorks(snapshot, [6], { today }).expectedSap).toBeCloseTo(58 + 6 + shift, 9);
+    expect(forecastWorks(snapshot, [6], { today }, 0).expectedSap).toBe(64);
+  });
+});
+
+describe("published evidence", () => {
+  it("is filled in by the backtest and internally consistent", () => {
+    const backtest = EVIDENCE.backtest;
+    const pv = EVIDENCE.solarPv;
+    expect(EVIDENCE.generatedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(backtest?.inSequence.n).toBeGreaterThan(30);
+    expect(backtest?.inSequence.within90).toBeGreaterThan(0);
+    expect(backtest?.inSequence.within90).toBeLessThanOrEqual(1);
+    expect(pv?.homes).toBeGreaterThan(30);
+    expect(pv?.medianActualUplift).toBeGreaterThan(pv?.medianCertificateUplift ?? 0);
   });
 });
