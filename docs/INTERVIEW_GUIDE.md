@@ -1,0 +1,110 @@
+# Interview guide: talking about Path to C
+
+How to discuss this project credibly in software engineering and data science interviews. Read [WALKTHROUGH.md](WALKTHROUGH.md) first, so every answer is grounded in code you've actually read.
+
+## Be honest about how it was built
+
+This project was built with an AI coding agent (Claude). Say so up front; interviewers respect it. Then show what you own: the product decisions, the constraints, and a deep understanding of *why* each part works. Suggested framing:
+
+> "I set the brief: a real product on a £0 budget that I could defend technically. I used an AI coding agent as an engineering partner. My job was product direction, constraints and review, and I've since worked through the whole codebase and made changes myself. Happy to go deep on any part."
+
+Only claim the hands-on changes you've actually made (see the exercises in the walkthrough).
+
+## The 60-second pitch
+
+> "From October 2030, privately rented homes in England and Wales must reach EPC band C. Homes rated C on today's EPC by September 2029 are compliant until the EPC expires. Path to C reads a property's real certificate from the government API. It treats the assessor's step-by-step ratings as data, enumerates every combination of recommended measures, and returns the cheapest plan with at least an 80% chance of a reassessment rating it C. It's a TypeScript core shared between a Cloudflare Worker and a Preact front end, with a Python pipeline that calibrates the uncertainty from repeat certificates of unchanged homes. It runs for £0, with 200+ automated tests including property-based and accessibility checks."
+
+## Likely questions, with strong answers
+
+### Product and design
+
+**Why this problem?**
+There's a dated legal deadline, around 2.5 million homes affected and an average spend of about £5,400. The free tools were either generic (bedrooms plus band) or gated behind a membership. The data is open, so the product could rest on real data science rather than rules of thumb.
+
+**Why Cloudflare Workers?**
+It has hard free-plan limits, so there are no surprise bills (ADR-005). Static pages don't count against the request quota. The API is an I/O-bound proxy, so the 10 ms CPU limit doesn't bite. I rejected Vercel Hobby (non-commercial terms) and Cloud Run (a card-backed billing account that could bill for egress).
+
+**Why is there no database?**
+The planner runs in the browser, and the URL holds the state (ADR-006). We store nothing about users, which shrinks the security and GDPR surface to almost nothing. The trade-off is no cross-device saved portfolios.
+
+**Why does the plan run client-side?**
+Privacy (quotes and property value never leave the browser), zero server CPU, and instant re-planning when a checkbox changes.
+
+### Algorithms
+
+**How does the optimiser work, and what's its complexity?**
+It enumerates all 2ⁿ subsets of the certificate's recommendations. Exclusive groups mean one heating system and one glazing type. For each subset it computes the cost, cap-counted cost and P(rating ≥ 68.5), then picks the cheapest subset meeting the confidence target. With n ≤ 15 in practice, that's at most 32k subsets, well under 100 ms.
+
+**Why not ILP or a greedy algorithm?**
+- Greedy (best points per pound) fails with exclusive groups and with the probability constraint.
+- ILP would need a linearised probability constraint and a solver dependency.
+- Exhaustive search is exact, easy to test and fast at this n.
+
+A property-based test (fast-check) compares it with brute force on 300 random cases.
+
+**What is the probability model?**
+The final rating is modelled as Normal(μ, σ²):
+- μ is the current rating plus the sum of each measure's uplift;
+- σ² is reassessment variance plus rounding for in-order measures, plus a larger term for measures used out of the certificate's order.
+
+We report 1 − Φ((68.5 − μ)/σ). The threshold 68.5 is used because ratings are rounded to integers.
+
+**Tell me about a bug you found.**
+Real data exposed one. For the "best within the cap" plan I'd maximised P(C). When C is far out of reach, P(C) *rewards uncertainty*: a wider spread puts more probability above the line. So the optimiser dropped a cheap, certain loft-insulation step because it made the outcome more predictable. The fix was to maximise the expected rating within the cap. A regression test reproduces the case. It's a nice example of an objective function encoding the wrong incentive.
+
+### Statistics and data science
+
+**How did you calibrate the uncertainty?**
+From repeat certificates of the *same unchanged home*: same UPRN, identical recorded features, at least 14 days apart, both under RdSAP 10.
+
+If each rating is the truth plus independent noise of SD σ, the difference between two ratings has SD σ√2. So σ = SD(diff)/√2. I used a robust SD (1.4826 × MAD) because a few certificates have data-entry errors, and bootstrapped a 95% confidence interval. See [DATA_REPORT.md](DATA_REPORT.md) for the numbers.
+
+**What are the assumptions, and where could they break?**
+- Noise independent of the true rating. It may be larger for unusual homes.
+- Identical descriptions meaning an unchanged home. Assessors may describe the same wall differently, which *inflates* σ, so the estimate is conservative.
+- Normality. Tails could be heavier, so we use a robust estimator.
+- Selection bias. Homes reassessed within a year aren't a random sample.
+
+**How did you handle the data volume?**
+The bulk file is a 20 GB zip. I read its central directory with an HTTP range request on the last 256 KB, then range-downloaded only the first 400 MB of each recent year. I inflated the deflate stream incrementally and stopped cleanly at the cut. That gave about 0.5 million certificates per year, stored as about 35 MB of Parquet with no addresses.
+
+**How do you know the Python and TypeScript agree?**
+Contract tests: both test suites parse the same fixture files and assert the same step uplifts. The measure-code table is a single JSON file that both languages read.
+
+### Quality, security and operations
+
+**How is it tested?**
+- About 160 Vitest unit, worker and page tests;
+- 32 Playwright tests on desktop and mobile;
+- axe WCAG 2.1 AA checks on every page;
+- 24+ pytest tests, plus strict mypy;
+- a post-deploy smoke test.
+
+**What did CI catch?**
+- A missing import attribute that Node's native ESM loader needs for JSON imports.
+- A 33 px horizontal overflow on 360 px screens that only appeared with Linux fonts. I made the test font-independent by forcing a wide font.
+
+**What are the security measures?**
+- The token is a Worker secret and never sent to the browser.
+- Strict CSP with no inline scripts or styles, enforced by a test.
+- Input validation on both client and server.
+- A per-IP rate limit.
+- An 8-second upstream timeout, with upstream errors mapped to safe messages.
+- A test proving that logs contain only the outward postcode ("BS1"), never the full postcode or the token.
+- The Cloudflare OAuth grant excludes billing scopes.
+
+**How do you monitor it?**
+Structured JSON logs with request IDs, Workers Observability, `/api/health`, and the smoke test after deploys.
+
+**What would you do next?**
+1. A custom domain, so the Cache API works and the site looks more trustworthy.
+2. Use the measure-uplift slopes to adjust out-of-sequence uplifts rather than only widening uncertainty.
+3. Portfolio mode and the paid report.
+4. Model the new Home Energy Model metrics once reformed EPCs exist.
+
+## STAR stories to prepare
+
+1. **Ambiguity:** choosing a product from 12 ideas with a weighted scorecard, and killing the first favourite (visa sponsors) when research showed more than ten competitors.
+2. **Data-driven correction:** the P(C) objective bug found with real certificates.
+3. **Engineering under constraints:** a 20 GB dataset handled with range requests and streaming on a laptop, at £0.
+4. **Quality:** CI catching platform-dependent failures, and making tests deterministic.

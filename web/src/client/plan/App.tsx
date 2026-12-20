@@ -407,8 +407,9 @@ export function App() {
           ))}
         </ul>
         <p class="small muted mt-2">
-          Uncertainty settings are {UNCERTAINTY.provenance}. Rules last checked{" "}
-          {formatDate(RULES.lastChecked)}. <a href="/methodology/">How the estimates work</a>.
+          Reassessment spread {UNCERTAINTY.evidence}. Rules last checked{" "}
+          {formatDate(RULES.lastChecked)}. <a href="/methodology/">How the estimates work</a> ·{" "}
+          <a href="/insights/">What the data shows</a>.
         </p>
       </section>
     </div>

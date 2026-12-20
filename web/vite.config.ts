@@ -25,6 +25,7 @@ const pages = {
   plan: "plan/index.html",
   rules: "rules/index.html",
   methodology: "methodology/index.html",
+  insights: "insights/index.html",
   privacy: "privacy/index.html",
   terms: "terms/index.html",
   dataLicence: "data-licence/index.html",

@@ -70,10 +70,32 @@ class PairStudy:
     share_band_changed: float
 
 
-def repeat_pairs(certs: pd.DataFrame, *, old_then_new: bool = False) -> pd.DataFrame:
-    """Consecutive certificates of the same UPRN with identical features, >= 14 days apart."""
+def recommendation_signatures(steps: pd.DataFrame) -> pd.Series:
+    """Per certificate, the sorted list of recommended improvement numbers.
+
+    Feature descriptions miss some changes: a new condensing boiler is still "Boiler and
+    radiators, mains gas", and solar PV isn't described at all. If either was installed
+    between two assessments, its recommendation disappears from the second certificate,
+    so identical recommendation lists are a much stronger test of "unchanged home".
+    """
+    numbers = steps.dropna(subset=["improvement_number"]).astype({"improvement_number": int})
+    return numbers.groupby("certificate_number")["improvement_number"].agg(
+        lambda s: ",".join(str(n) for n in sorted(s))
+    )
+
+
+def repeat_pairs(
+    certs: pd.DataFrame, *, old_then_new: bool = False, recs: pd.Series | None = None
+) -> pd.DataFrame:
+    """Consecutive certificates of the same UPRN with identical features (and, when given,
+    identical recommendations), >= 14 days apart."""
     df = certs.dropna(subset=["uprn", "lodged_on"]).sort_values(["uprn", "lodged_on"])
-    df = df.assign(signature=df[FEATURES].astype(str).agg("|".join, axis=1))
+    signature = df[FEATURES[0]].astype(str)
+    for column in FEATURES[1:]:
+        signature = signature + "|" + df[column].astype(str)
+    if recs is not None:
+        signature = signature + "|recs:" + df["certificate_number"].map(recs).fillna("").astype(str)
+    df = df.assign(signature=signature)
     nxt = df.groupby("uprn").shift(-1)
     pairs = pd.DataFrame(
         {
@@ -197,8 +219,10 @@ def run(
     rentals = certs[certs["tenure"] == "rented-private"]
     rentals_current = rentals[rentals["current_methodology"].astype(bool)]
 
-    same = summarise_pairs(repeat_pairs(certs))
-    shift = summarise_pairs(repeat_pairs(certs, old_then_new=True))
+    recs = recommendation_signatures(steps)
+    loose = summarise_pairs(repeat_pairs(certs))
+    same = summarise_pairs(repeat_pairs(certs, recs=recs))
+    shift = summarise_pairs(repeat_pairs(certs, old_then_new=True, recs=recs))
     uplifts = measure_uplifts(steps, certs)
 
     summary: dict[str, Any] = {
@@ -212,6 +236,7 @@ def run(
         if len(rentals_current)
         else None,
         "reassessment": None if same is None else same.__dict__,
+        "reassessment_features_only": None if loose is None else loose.__dict__,
         "methodology_shift": None if shift is None else shift.__dict__,
         "calibrated": same is not None and same.n_pairs >= MIN_PAIRS_TO_CALIBRATE,
     }

@@ -1,0 +1,11 @@
+{
+  "n_pairs": 404,
+  "share_identical_rating": 0.6163366336633663,
+  "estimated_share_exact_relodgements": 0.5783515300107863,
+  "sd_diff_all": 4.4189734096990065,
+  "sigma_all_pairs": 3.124686063881207,
+  "sd_diff_nonzero": 6.75727974062696,
+  "mean_diff_nonzero": 2.9612903225806453,
+  "p90_abs_diff": 6.0,
+  "share_abs_diff_ge_3": 0.1782178217821782
+}

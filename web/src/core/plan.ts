@@ -21,11 +21,14 @@ import {
 } from "./rules";
 
 /**
- * Uncertainty settings. Provisional values until the repeat-EPC study in the data
- * pipeline calibrates them (see docs/METHODOLOGY.md#uncertainty).
+ * Uncertainty settings. The reassessment SD was checked against repeat EPCs of unchanged
+ * homes in the register (docs/DATA_REPORT.md): all 404 strict pairs give SD(diff)/√2 = 3.1,
+ * consistent with 3. The register can't isolate pure assessor noise (about 58% of repeats
+ * are exact re-lodgements), so 3 is kept as a round, slightly cautious value.
  */
 export const UNCERTAINTY = {
-  provenance: "provisional" as "provisional" | "calibrated",
+  provenance: "register-checked" as "provisional" | "register-checked",
+  evidence: "checked against 404 repeat EPCs of unchanged homes (2025–26)",
   /** SD of a fresh assessment around the modelled rating (SAP points). */
   assessmentSd: 3,
   /** Rounding of the cumulative ratings printed on the certificate. */
@@ -318,7 +321,7 @@ export function buildPlan(snapshot: PropertySnapshot, options: PlannerOptions): 
 
   const assumptions = [
     `Ratings are modelled on the certificate's own step-by-step figures. Measures used out of the certificate's order get extra uncertainty.`,
-    `A fresh assessment is assumed to vary by about ±${UNCERTAINTY.assessmentSd} SAP points (one standard deviation)${UNCERTAINTY.provenance === "provisional" ? " (a provisional figure pending our analysis of repeat EPCs)" : ""}.`,
+    `A fresh assessment is assumed to vary by about ±${UNCERTAINTY.assessmentSd} SAP points (one standard deviation), ${UNCERTAINTY.evidence}. In that data, 1 in 6 unchanged homes landed in a different band on their next EPC.`,
     "Costs are the indicative ranges printed on your EPC unless you enter your own quotes. They include installation but not making good, scaffolding or access works.",
     "Energy-saving materials and installation are zero-rated for VAT until March 2027.",
     `Rules as confirmed in the January 2026 government response, last checked ${RULES.lastChecked}. They still need Parliamentary approval.`,

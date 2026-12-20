@@ -24,6 +24,7 @@ describe("static pages", () => {
       "404.html",
       "data-licence/index.html",
       "index.html",
+      "insights/index.html",
       "methodology/index.html",
       "plan/index.html",
       "privacy/index.html",

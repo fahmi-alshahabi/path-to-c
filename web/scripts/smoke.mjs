@@ -42,6 +42,7 @@ await check("static pages", async () => {
   for (const path of [
     "/plan/",
     "/rules/",
+    "/insights/",
     "/methodology/",
     "/privacy/",
     "/terms/",
@@ -52,7 +53,7 @@ await check("static pages", async () => {
   }
   const missing = await fetch(`${base}/definitely-not-a-page`);
   assert(missing.status === 404, `404 page returned ${missing.status}`);
-  return "6 pages 200, unknown path 404";
+  return "7 pages 200, unknown path 404";
 });
 
 await check("api health", async () => {

@@ -1,0 +1,38 @@
+{
+  "generated_on": "2026-12-20",
+  "years": [
+    2025,
+    2026
+  ],
+  "certificates": 1126300,
+  "current_methodology_share": 0.7265932699991121,
+  "private_rentals": 212579,
+  "private_rentals_current_methodology": 161499,
+  "private_rentals_below_c_share": 0.36085672357104376,
+  "reassessment": {
+    "n_pairs": 404,
+    "mean_diff": 1.136138613861386,
+    "sd_diff": 4.4189734096990065,
+    "robust_sd_diff": 0.0,
+    "sigma": 0.0,
+    "sigma_ci": [
+      0.0,
+      0.0
+    ],
+    "share_band_changed": 0.16336633663366337
+  },
+  "reassessment_features_only": {
+    "n_pairs": 799,
+    "mean_diff": 6.598247809762203,
+    "sd_diff": 8.188110883057838,
+    "robust_sd_diff": 4.4478,
+    "sigma": 3.1450695413615257,
+    "sigma_ci": [
+      3.1450695413615257,
+      5.241782568935876
+    ],
+    "share_band_changed": 0.5118898623279099
+  },
+  "methodology_shift": null,
+  "calibrated": true
+}

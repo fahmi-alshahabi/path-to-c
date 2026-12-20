@@ -1,0 +1,105 @@
+# Growth and monetisation
+
+*An honest plan for a zero-budget product. Building it doesn't create demand; these are the steps that might.*
+
+## Who it's for
+
+| Segment | Size | Pain | Will they pay? |
+|---|---|---|---|
+| Small private landlords (1–4 homes), England and Wales | About 2.3 million landlords; about 2.5–2.9 million rentals below C | Confusing rules, a hard deadline, and fear of wasting thousands on the wrong works | Yes, modestly. A £9 report is trivial next to a £5,400 average spend. |
+| Portfolio landlords (5–50 homes) | Tens of thousands | Need to prioritise spend across properties | Yes. Portfolio tools sell for £100s a year. |
+| Letting agents | About 20,000 branches | Advising landlord clients on compliance | Possibly, as a white-label version (needs sales effort) |
+| Tenants | Millions | Curious whether their home will be upgraded | No, but they bring traffic and word of mouth |
+
+## Why someone would choose Path to C
+
+The competitors and their gaps are researched in [IDEA_EVALUATION.md](IDEA_EVALUATION.md).
+
+- **August's calculator** is generic: you enter bedrooms and a band. Path to C uses *your* certificate's own figures.
+- **Kamma's Retrofit Explorer** is free only for NRLA members and refers you to installers. Path to C is free for everyone and earns nothing from installers.
+- **Cotality and Domna** are enterprise tools sold through sales calls. Path to C needs no sign-up.
+- **Unique:** Path to C gives the *probability* of reaching C, the 30 September 2029 lock-in route, and cap accounting that excludes new gas boilers.
+
+## Monetisation, in order
+
+1. **Keep the core free, forever.** The free core builds trust, wins search traffic and spreads by word of mouth.
+2. **Landlord report, £9 per property.** A one-off, printable, evidence-ready pack containing:
+   - the chosen plan, measure-by-measure costs and the consents to ask for;
+   - a grant checklist;
+   - an evidence checklist for cost cap or solid wall insulation exemptions, with space for quotes and invoices.
+
+   Sell it through a **merchant of record** (Lemon Squeezy or Polar). They handle VAT and receipts, and issue a licence key that the Worker validates. There are no accounts, and no card data touches us.
+   🧑 Needs the owner to open the account. Card verification is fine; payouts go to a UK bank account.
+3. **Portfolio mode, £29 for up to 10 properties.** Paste a list of certificate numbers and get one table of routes, costs and priorities.
+4. **Later:** letting-agent white label at £/month, only if inbound demand appears.
+
+Installer lead generation is deliberately excluded. It would undermine the "independent" promise that differentiates the product.
+
+### Realistic revenue
+
+| Scenario | Monthly visitors | Plans viewed | Paid (1.5% of plans) | Revenue a month |
+|---|---|---|---|---|
+| No distribution | under 50 | under 20 | 0 | £0 |
+| Weekly posting, months 1–3 | 300–1,500 | 100–500 | 1–7 | £9–£60 |
+| Posting plus SEO plus one community "hit", months 4–12 | 2,000–10,000 | 700–3,500 | 10–50 | £90–£450 |
+
+The success bar of **£10** is plausible within the first two months, *if* the posting happens. Without distribution, expect £0.
+
+## Getting customers for free
+
+1. **Data posts on LinkedIn, weekly, about 20 minutes each.** Each one shares a real number from the study ("X% of private rentals below C could reach it within the cap"), a chart or screenshot, and the link. This also builds your profile with UK employers.
+2. **r/uklandlords and r/HousingUK.** Post value first: the insight, how it was worked out, and a request for feedback. Read each subreddit's self-promotion rules first.
+3. **Property118 forum and landlord Facebook groups.** These are the same people, slightly older. Answer existing "how do I get to EPC C?" threads with a genuinely useful reply and the link.
+4. **SEO.** The rules page targets "EPC C 2030 rules", "EPC C by 2029" and "does a new boiler count towards the £10,000 cap". Next, add property-type guides such as "Getting a 1930s semi to EPC C", built from the study's numbers.
+5. **Local press and newsletters.** "X% of rentals in Bristol are below C" is a local story. Pitch it to the Bristol Post or Bristol24/7, and to landlord association newsletters. A pitch costs only an email.
+6. **Letting agents.** Email ten local agents with an offer: a free tool their landlords can use, with no catch.
+
+## 90-day plan (owner time: about 1 hour a week)
+
+| Week | Action |
+|---|---|
+| 1 | Make the repo public. Post the LinkedIn launch post and the Reddit feedback post (drafts below). |
+| 2–4 | One data post a week. Reply to every comment. Note every feature request in GitHub Issues. |
+| 5 | Decide on the paid report: build it if there are 100 or more plans a week (Cloudflare metrics). Otherwise, improve SEO pages first. |
+| 6–12 | Keep the weekly posts going. Do one press pitch and one letting-agent outreach batch. |
+| 12 | Review against the pivot triggers in IDEA_EVALUATION.md. |
+
+## Metrics to watch
+
+| Metric | Where | Target |
+|---|---|---|
+| Lookups (search API calls) | Cloudflare → Workers → path-to-c → Metrics | 100+ a week by week 6 |
+| Plans viewed (certificate API calls) | Same | 40%+ of lookups |
+| Paid reports | Merchant of record dashboard | At least one (the £10 goal) |
+
+## Ready-to-post drafts (for the owner to post; Claude doesn't post as you)
+
+### LinkedIn, launch
+
+> From 1 October 2030, every privately rented home in England and Wales must meet a higher energy standard. Fines go up to £30,000.
+>
+> One detail most landlords haven't spotted: if your rental reaches **band C on today's EPC rating, on an EPC lodged by 30 September 2029**, it counts as compliant until that EPC expires. That can be up to 10 years.
+>
+> I've launched **Path to C**, a free, independent planner. It reads a property's real EPC and finds the cheapest combination of upgrades that is *likely* to reach C. It shows the odds, the £10,000 cost cap, and which spending doesn't count towards it (a new gas boiler doesn't).
+>
+> No sign-up, no installer commissions, and the code is open source. It's built with an AI coding agent as my engineering partner; the methodology and tests are public.
+>
+> 👉 https://path-to-c.path-to-c-web.workers.dev
+>
+> If you're a landlord or letting agent, I'd love your feedback. #EPC #Landlords #NetZero #PropTech
+
+### Reddit, r/uklandlords (feedback post)
+
+> **Title:** I built a free tool that finds the cheapest route to EPC C from your actual certificate. Looking for feedback.
+>
+> The 2030 rules confirmed in January say a rental rated C on today's EPC, lodged by 30 Sept 2029, stays compliant until the EPC expires. So I built a planner that reads your existing EPC's recommendations, including the rating after each step that your assessor's software calculated. It checks every combination and shows the cheapest one with at least an 80% chance of a new assessment giving C.
+>
+> It also handles the £10k cap rules: a new gas boiler doesn't count, the Boiler Upgrade Scheme grant doesn't count, and homes under £100k have a lower cap. It flags when the cost-cap exemption is the realistic route.
+>
+> It's free, with no sign-up and no installer referrals. Example plan: https://path-to-c.path-to-c-web.workers.dev/plan/?example=terrace
+>
+> Honest limits: it's an estimate, not an assessment, so always get a new EPC before spending. What would make it more useful to you?
+
+### Property118 or Facebook group reply (to "how do I get to C cheaply?" threads)
+
+> One thing worth knowing: under the confirmed 2030 rules, if your EPC shows C on today's rating and was lodged before 1 Oct 2029, you're compliant until it expires. So it's worth getting there before the cut-off. Your existing EPC already lists the rating after each recommended step. I made a free tool that works out the cheapest combination from those figures, if it helps: https://path-to-c.path-to-c-web.workers.dev (no sign-up).

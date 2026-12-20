@@ -1,0 +1,42 @@
+# Maintenance
+
+Path to C is built to need very little attention. Expect about **1 hour a month**, plus your weekly posting if you're growing it (see [GROWTH.md](GROWTH.md)).
+
+## Monthly (about 30 minutes)
+
+| Task | How |
+|---|---|
+| Check the rules haven't changed | Search GOV.UK for "minimum energy efficiency standard private rented" and "MEES regulations 2030". If the regulations have been laid or changed, update `docs/REGULATIONS.md`, then `web/src/core/rules.ts` and its tests, and the "last checked" date. |
+| Merge dependency updates | Dependabot opens pull requests. Merge them when CI is green. |
+| Glance at usage | Cloudflare dashboard → Workers & Pages → path-to-c → Metrics: requests, errors and CPU. |
+| Answer issues | GitHub Issues is the public contact route on the privacy page. |
+
+## Quarterly (about 1 hour)
+
+| Task | How |
+|---|---|
+| Refresh the data study | `pathtoc sample 2026 --megabytes 400`, then `pathtoc build 2026`, then `pathtoc study`. See the pipeline README. |
+| Re-run the smoke test | `node web/scripts/smoke.mjs https://path-to-c.path-to-c-web.workers.dev` |
+
+## When the EPC token changes or leaks
+
+1. Regenerate it on the "Get energy performance of buildings data" site under "My account".
+2. Save it in `.secrets/epc_api_token.txt`.
+3. Push it to Cloudflare: `(Get-Content -Raw ..\.secrets\epc_api_token.txt).Trim() | npx wrangler secret put EPC_API_TOKEN`.
+4. Run the smoke test.
+
+> The token was pasted into a chat during setup. Regenerating it once is a sensible precaution.
+
+## If something breaks
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Search says "isn't switched on yet" | The Worker secret is missing | Re-run `wrangler secret put EPC_API_TOKEN` |
+| Search says "temporarily unavailable" (`upstream_auth`) | The token expired or was revoked | Regenerate it and update the secret |
+| Search says "busy" (`upstream_busy`) | The register is rate-limiting | It clears by itself. Our own limit is 30 lookups per IP per minute. |
+| The register changed its JSON shape | Schema change | Add a fixture to `web/tests/fixtures`, adjust `core/epc.ts`, and mirror the change in `pipeline/src/pathtoc/epc.py`. The contract tests keep the two in step. |
+| A bad deploy | — | `npx wrangler rollback` |
+
+## Costs
+
+£0. Nothing is on a trial or a card. The Cloudflare login was granted without billing access, so tooling can't change the plan.
