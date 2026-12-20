@@ -40,6 +40,11 @@ describe("static pages", () => {
     ]);
   });
 
+  it("keeps the Google Search Console verification tag on the home page", () => {
+    const home = readFileSync(join(webRoot, "index.html"), "utf8");
+    expect(home).toMatch(/<meta name="google-site-verification" content="[\w-]{20,}" \/>/);
+  });
+
   describe.each(pages.map((p) => [relative(webRoot, p), p]))("%s", (_name, file) => {
     const html = readFileSync(file, "utf8");
 
