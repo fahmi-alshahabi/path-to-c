@@ -33,6 +33,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 | **Solar PV evidence** | ✅ Median +14 points real against +6 on the certificate; shown on PV lines (the model is unchanged on purpose) |
 | **Guides** (6 property types) and `sitemap.xml` | ✅ Generated from the study by `web/scripts/build-guides.ts`; a test guards drift |
 | **Google Search Console** | ✅ Verified (HTML tag in `web/index.html`), sitemap submitted, live test passes. "Request indexing" pending (daily quota) |
+| **Link previews** | ✅ Branded 1200×630 images per page type (`web/public/og/`, made by `web/scripts/og-images.mjs` from the study data). A build step adds og:image, og:url and Twitter card tags to every page (`web/scripts/social-meta.ts`). |
 | **Ko-fi tips** | ✅ Live: <https://ko-fi.com/fahmi_alshahabi>, linked from the footer and each plan; Sponsor button on the repo (`.github/FUNDING.yml`). Ko-fi account: Stripe connected, location confirmed (UK), currency GBP, **Standard off (0% fee on one-off tips)**, About text, website and thank-you message set |
 | Docs | ✅ README, ARCHITECTURE, DECISIONS (12 ADRs), REGULATIONS, DATA_REPORT, DEPLOYMENT, MAINTENANCE, GROWTH, INTERVIEW_GUIDE, WALKTHROUGH, CV |
 | Public repo | ✅ Public since 2026-12-20, with the live site as its homepage and topics set |

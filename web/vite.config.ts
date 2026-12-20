@@ -2,10 +2,10 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import preact from "@preact/preset-vite";
 import { defineConfig, type Plugin } from "vite";
-import { SUPPORT_URL } from "./src/site-config.ts";
+import { addSocialMeta, pagePath } from "./scripts/social-meta.ts";
+import { SITE_URL, SUPPORT_URL } from "./src/site-config.ts";
 
 const root = import.meta.dirname;
-const SITE_URL = "https://path-to-c.path-to-c-web.workers.dev";
 
 const partial = (name: string) =>
   readFileSync(resolve(root, "src/partials", `${name}.html`), "utf8");
@@ -55,6 +55,21 @@ const pages: Record<string, string> = {
   notFound: "404.html",
 };
 
+/** Link-preview tags on every page (see scripts/social-meta.ts). */
+function socialMeta(): Plugin {
+  return {
+    name: "social-meta",
+    transformIndexHtml: {
+      order: "post",
+      handler(html, ctx) {
+        return addSocialMeta(html, pagePath(ctx.path), SITE_URL, (name) =>
+          existsSync(resolve(root, "public", "og", `${name}.png`)),
+        );
+      },
+    },
+  };
+}
+
 /** Emits sitemap.xml listing every page except the 404. */
 function sitemap(): Plugin {
   return {
@@ -76,7 +91,7 @@ function sitemap(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [htmlPartials(), preact(), sitemap()],
+  plugins: [htmlPartials(), preact(), socialMeta(), sitemap()],
   build: {
     outDir: "dist",
     emptyOutDir: true,

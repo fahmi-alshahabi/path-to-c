@@ -38,6 +38,13 @@ describe("property-type guides", () => {
     },
   );
 
+  it("has a link-preview image for every guide (run scripts/og-images.mjs)", () => {
+    const og = join(import.meta.dirname, "..", "public", "og");
+    for (const name of ["home", "guides", ...profiles.map((p) => `guide-${p.group}`)]) {
+      expect(existsSync(join(og, `${name}.png`)), name).toBe(true);
+    }
+  });
+
   it("the committed guides index matches the data", () => {
     expect(read("index.html")).toBe(renderIndex(profiles, sims));
   });
