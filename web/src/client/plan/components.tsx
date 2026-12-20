@@ -354,7 +354,7 @@ export function ExemptionList({ hints }: { hints: ExemptionHint[] }) {
   return (
     <section class="card card--flat">
       <h2>Exemptions to know about</h2>
-      <ul class="stack mt-1" role="list">
+      <ul class="plain-list stack mt-1">
         {hints.map((h) => (
           <li key={h.exemption.id} class="notice notice--accent">
             <strong>

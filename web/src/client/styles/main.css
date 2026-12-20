@@ -26,8 +26,7 @@
     display: block;
     max-width: 100%;
   }
-  ul[role="list"],
-  ol[role="list"] {
+  .plain-list {
     list-style: none;
     padding: 0;
   }
@@ -933,6 +932,7 @@
 
 @layer utilities {
   .visually-hidden {
+    /* biome-ignore lint/complexity/noImportantStyles: must win over any component style */
     position: absolute !important;
     width: 1px;
     height: 1px;
@@ -973,8 +973,6 @@
   .nowrap {
     white-space: nowrap;
   }
-  .no-print {
-  }
 }
 
 @layer print {
@@ -988,6 +986,7 @@
     .no-print,
     .measure-card__controls,
     .skip-link {
+      /* biome-ignore lint/complexity/noImportantStyles: print must hide interactive controls */
       display: none !important;
     }
     .card,

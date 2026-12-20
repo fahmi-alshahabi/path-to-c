@@ -52,15 +52,17 @@ Legend: ✅ done · 🔄 in progress · ⏳ next · ⬜ later · 🧑 needs owne
 - ✅ Research and idea evaluation (12 ideas), decision recorded
 - ✅ Regulations extracted from the January 2026 government response
 - ✅ Project folder, git (repo-local identity), portable Node and gh, Python venv
-- 🔄 Docs skeleton (README, ARCHITECTURE, DECISIONS)
+- ✅ Docs: README, ARCHITECTURE, DECISIONS (10 ADRs), REGULATIONS, LICENSE (MIT)
 
 ### Phase 1: planner core and web app (works without EPC data access)
-- ⏳ TypeScript core: bands, rules (cap, PVA, exemptions, dates), measure catalogue, cost model
-- ⏳ Optimiser: cheapest subset reaching SAP ≥ 69 with probability, exclusions and cap logic
-- ⏳ Manual-entry mode (no API needed), using prior uplift tables
-- ⏳ Worker API: `/api/epc/search`, `/api/epc/certificate/:id` with caching, validation and errors
-- ⏳ UI: home, planner, plan result, printable report, guides, privacy, terms
-- ⏳ Tests: Vitest unit tests, worker tests, Playwright E2E with axe accessibility checks
+- ✅ TypeScript core: bands, rules (cap, PVA, exemptions, dates), measure catalogue (RdSAP codes 1–70), cost parsing
+- ✅ Optimiser: exhaustive subset search with probability, exclusive groups, cap and BUS logic (property-tested against brute force)
+- ✅ Worker API: `/api/health`, `/api/epc/search`, `/api/epc/certificate/:n` with validation, rate limiting, error mapping, privacy-safe logs
+- ✅ UI: home search, Preact planner (URL state, quotes, done/ruled-out, settings, print), rules, methodology, privacy, terms, data licence, 404
+- ✅ 141 Vitest tests passing; `tsc` clean (client and worker); Biome clean apart from 3 CSS-ordering warnings
+- ✅ Verified in a browser via `scripts/dev.ps1` (Wrangler on 127.0.0.1:8787): example plan, re-planning, search error path, no console errors
+- ⏳ Playwright E2E with axe accessibility checks (CI already expects `npx playwright test`; add `web/playwright.config.ts` and `web/e2e/`)
+- ⬜ Manual-entry mode (no EPC), once trained priors exist
 
 ### Phase 2: data and models (needs EPC API token 🧑)
 - ⏳ Normaliser for certificate JSON → property features + improvement steps (fixture-tested)
@@ -79,12 +81,41 @@ Legend: ✅ done · 🔄 in progress · ⏳ next · ⬜ later · 🧑 needs owne
 ### Phase 4: handover
 - ⬜ WALKTHROUGH.md (learning path), INTERVIEW_GUIDE.md, CV bullets, GROWTH.md, MAINTENANCE.md
 
-## Owner actions pending 🧑
+## Owner actions pending 🧑 (requested 2026-12-20)
 
-1. Create a GOV.UK One Login account, then get an EPC API token at <https://get-energy-performance-data.communities.gov.uk/>. Save it to `.secrets/epc_api_token.txt`.
-2. Authenticate the GitHub CLI so the private repo can be created.
-3. Create a free Cloudflare account and an API token (for deployment).
+1. **EPC API token.** Sign in with GOV.UK One Login at <https://get-energy-performance-data.communities.gov.uk/>. Copy the bearer token from "My account" and save it to `.secrets/epc_api_token.txt`.
+2. **GitHub CLI login**, run with `scripts/env.ps1` loaded: `gh auth login --hostname github.com --git-protocol https --web --scopes workflow --insecure-storage`. The token is stored in git-ignored `.secrets/gh/`.
+3. **Cloudflare.** Sign up for free at <https://dash.cloudflare.com/sign-up>, then run `npx wrangler login` in `web/` with `scripts/env.ps1` loaded. Pick a workers.dev subdomain if asked.
+
+## Next steps (in order)
+
+1. When the GitHub login exists:
+   - create a private repo `path-to-c`;
+   - set the repo-local credential helper: `git config credential.https://github.com.helper "!'<root>/tools/gh/bin/gh.exe' auth git-credential"`;
+   - push, and check CI is green.
+2. Before the first push: add the Playwright E2E and axe tests, and the pipeline package tests that CI expects.
+3. When the Cloudflare login exists: run `wrangler secret put EPC_API_TOKEN`, `npm run deploy`, then smoke-test the live search.
+4. With the EPC token: build `pipeline/`:
+   - fetch sample certificates;
+   - build the step table from bulk data;
+   - run the repeat-EPC study (calibrate σ);
+   - train and evaluate the uplift models;
+   - export artefacts;
+   - write data-insight content pages.
+5. Launch kit: screenshots, README polish, LinkedIn and Reddit drafts for the owner, SEO pages, then make the repo public.
+6. Handover docs: WALKTHROUGH, INTERVIEW_GUIDE, GROWTH, MAINTENANCE, CV bullets.
+
+## Gotchas learned
+
+- Windows PowerShell 5.1 `Get-Content` without `-Encoding UTF8` corrupts `£` and en dashes. Always read and write UTF-8 explicitly. `web/tests/content.test.ts` guards against this.
+- After a rebuild, the browser may hold a cached 404 for a hashed asset. Use `fetch(url, {cache: 'reload'})` or a fresh tab.
+- The preview tool reads `C:\claudes_project\.claude\launch.json`, which points at `scripts/dev.ps1`.
 
 ## Session log
 
-- **2026-12-20, session 1:** researched 12 ideas and chose Path to C. Extracted the rules. Set up tools and venv. Wrote the evaluation, regulations and status docs.
+- **2026-12-20, session 1:**
+  - Researched 12 ideas and chose Path to C.
+  - Extracted the rules and set up tools and the venv.
+  - Built and tested the planner core, API worker and full UI (141 tests).
+  - Wrote the README, architecture, ADR and regulations docs.
+  - Made 4 commits on `main`, not yet pushed.

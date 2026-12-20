@@ -1,0 +1,85 @@
+# Architecture decision records
+
+Short records of the decisions that shape Path to C: the context, the choice, and what it costs.
+Newest last.
+
+---
+
+## ADR-001: Plan for the "legacy EER" route first
+
+**Context.** The January 2026 government response sets out two compliance routes. Route 1: an EPC showing band C on today's Energy Efficiency Rating (EER), lodged by 30 September 2029, counts until it expires. Route 2: the new Home Energy Model (HEM) metrics. HEM-based EPCs don't exist yet.
+
+**Decision.** Optimise for EER ≥ 69 by 30 September 2029, and explain Route 2 without modelling it.
+
+**Consequences.** The product works with today's data and targets the cheapest lock-in for landlords, with a clear deadline that motivates action. It needs revisiting once HEM-based EPCs are lodged.
+
+## ADR-002: Use the certificate's own step ratings as the primary signal
+
+**Context.** Each recommendation on an EPC prints the cumulative rating after that step. The assessor's software calculates these figures for the specific home.
+
+**Decision.** Derive each measure's uplift from consecutive printed ratings. Use data-driven models later, to calibrate uncertainty and handle measures used out of order.
+
+**Consequences.** The plans are as property-specific as the data allows from day one. Additivity is an approximation when steps are skipped, so out-of-sequence measures carry extra uncertainty (ADR-004).
+
+## ADR-003: Exhaustive subset search, not heuristics or an ILP solver
+
+**Context.** We need the cheapest subset of measures meeting a probability target, with exclusive groups (one heating system, one glazing type) and a cost cap. Certificates list 3–8 measures, at most about 15.
+
+**Decision.** Enumerate every subset (2ⁿ, capped at n = 20).
+
+**Consequences.** The result is exact and easy to explain and test: a property test checks it against brute force. It runs in well under a second in the browser. The cost grows exponentially, but n is small by nature.
+
+## ADR-004: Report probability, not a single predicted rating
+
+**Context.** Two assessments of the same home often differ by a few points, and the rating threshold (69) is sharp.
+
+**Decision.** Model the final rating as Normal(μ, σ²), where σ² combines reassessment variance (provisional σ = 3), rounding (0.5 in sequence) and an out-of-sequence term of max(0.75, 0.2 × uplift). Show P(rating ≥ 68.5), and let the user choose the target probability (70–95%).
+
+**Consequences.** Plans aim a few points above the line, which is honest and protects landlords from a near-miss. The σ values are flagged as provisional until the repeat-EPC study calibrates them.
+
+## ADR-005: Cloudflare Workers with static assets for hosting
+
+**Context.** The budget is £0, and the owner wants minimal ongoing involvement. Alternatives considered:
+
+- **Vercel Hobby:** non-commercial use only.
+- **Render free tier:** sleeps and cold-starts.
+- **Google Cloud Run:** a card-backed billing account that can bill for egress.
+- **Oracle Cloud Always Free:** a VM to administer.
+
+**Decision.** Cloudflare Workers on the free plan: static assets plus one Worker for `/api/*`.
+
+**Consequences.** Hard free-plan limits mean no surprise bills. Requests are served at the edge, and static asset requests are free. The trade-offs are 10 ms of CPU per request (fine, because the API is I/O-bound) and the Cache API not working on `*.workers.dev`, so we rely on `Cache-Control` and browser caching until a custom domain exists.
+
+## ADR-006: Compute plans in the browser; keep state in the URL; no database
+
+**Context.** Plans depend on private inputs such as property value, quotes and completed work.
+
+**Decision.** The Worker only proxies public EPC data. The planner core runs client-side. User inputs live in the query string, so plans are shareable links.
+
+**Consequences.** We hold no personal data and have no database to secure, back up or pay for, which keeps GDPR obligations minimal. The trade-off is that saved portfolios across devices would need a future storage design.
+
+## ADR-007: TypeScript core shared by browser and Worker; Python for offline data work
+
+**Decision.** One TypeScript domain core (`web/src/core`) with no DOM or Worker dependencies, used by both runtimes. Python (`pipeline/`) does bulk ingestion and modelling, and exports small JSON artefacts that the core reads.
+
+**Consequences.** The core has a single implementation, tested once. The language boundary is a versioned JSON contract.
+
+## ADR-008: Strict Content Security Policy; no third-party scripts or fonts
+
+**Decision.** `default-src 'self'`, with no inline scripts or styles (enforced by a test over every page). The EPC chart is SVG with attributes rather than inline styles. Analytics, if added, must be cookieless and explicitly allow-listed.
+
+**Consequences.** A strong XSS posture and fast pages. Visual features must avoid inline styles.
+
+## ADR-009: No accounts; monetise through merchant-of-record licence keys (planned)
+
+**Context.** The revenue goal is modest (any income), and support time is limited.
+
+**Decision.** Keep the planner free. If a paid tier is added (printable detailed report or portfolio mode), sell it through a merchant of record that issues licence keys (e.g. Lemon Squeezy or Polar), validated by the Worker.
+
+**Consequences.** We don't handle payment data or user accounts, and VAT and receipts are handled by the merchant of record. The trade-off is a fee per sale of roughly 4–5% plus a fixed amount.
+
+## ADR-010: Hand-written CSS design system
+
+**Decision.** Use CSS custom properties and cascade layers, with no CSS framework.
+
+**Consequences.** About 4 KB of gzipped CSS, full control over accessibility and print styles, and no build-time dependency. Building it takes slightly longer than using a component library.

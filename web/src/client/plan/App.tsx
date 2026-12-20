@@ -330,7 +330,7 @@ export function App() {
             In the order your assessor listed them. Mark anything already done, rule out what isn't
             possible, and add your own quotes. The plan updates instantly.
           </p>
-          <ul class="stack mt-2" role="list">
+          <ul class="plain-list stack mt-2">
             {plan.measures.map((line) => (
               <MeasureCard
                 key={line.id}
