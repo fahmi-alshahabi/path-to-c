@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+# Share pages only. The real site is https://path-to-c.path-to-c-web.workers.dev/
