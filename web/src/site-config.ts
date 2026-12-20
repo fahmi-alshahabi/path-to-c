@@ -7,4 +7,4 @@
  * The owner's Ko-fi page for voluntary one-off tips, e.g. "https://ko-fi.com/yourname".
  * null hides every support link on the site. tests/site-config.test.ts checks the format.
  */
-export const SUPPORT_URL: string | null = null;
+export const SUPPORT_URL: string | null = "https://ko-fi.com/fahmi_alshahabi";

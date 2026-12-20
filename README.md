@@ -4,7 +4,7 @@
 
 **The cheapest realistic route to EPC band C for a rental home in England or Wales.** Free and independent, with no sign-up.
 
-**Live: <https://path-to-c.path-to-c-web.workers.dev>** · [Example plan](https://path-to-c.path-to-c-web.workers.dev/plan/?example=terrace) · [Data insights](https://path-to-c.path-to-c-web.workers.dev/insights/) · [Guides by property type](https://path-to-c.path-to-c-web.workers.dev/guides/)
+**Live: <https://path-to-c.path-to-c-web.workers.dev>** · [Example plan](https://path-to-c.path-to-c-web.workers.dev/plan/?example=terrace) · [Data insights](https://path-to-c.path-to-c-web.workers.dev/insights/) · [Guides by property type](https://path-to-c.path-to-c-web.workers.dev/guides/) · [Support it on Ko-fi](https://ko-fi.com/fahmi_alshahabi)
 
 From 1 October 2030, every private tenancy must meet a higher energy-efficiency standard. A home rated **C on today's EPC rating, on an EPC lodged by 30 September 2029,** counts as compliant until that EPC expires. Path to C reads the property's own EPC from the government register, tests every combination of the measures the assessor recommended, and shows the **cheapest plan that is likely to reach C**. It also covers:
 

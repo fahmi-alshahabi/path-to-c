@@ -23,9 +23,9 @@ The competitors and their gaps are researched in [IDEA_EVALUATION.md](IDEA_EVALU
 ## Monetisation, in order
 
 1. **Keep the core free, forever.** The free core builds trust, wins search traffic and spreads by word of mouth.
-2. **Voluntary tips through Ko-fi.** This is the first income source and needs no build: the code is ready. A plain "Support Path to C" link sits in the footer, and a "Was this plan useful?" box follows each plan's next steps (ADR-012). Both stay hidden until `SUPPORT_URL` is set in `web/src/site-config.ts`.
+2. **Voluntary tips through Ko-fi.** This is the first income source and is **live since 20 December 2026** at <https://ko-fi.com/fahmi_alshahabi>. A plain "Support Path to C" link sits in the footer, and a "Was this plan useful?" box follows each plan's next steps (ADR-012). Both are controlled by `SUPPORT_URL` in `web/src/site-config.ts`. The GitHub repo shows a Sponsor button.
    - **Fees** (Ko-fi's help page, checked 20 December 2026). Ko-fi takes 0% of one-off tips on its free option. New creators start in "Standard" mode, which takes 5% of tips as well, so switch it off. PayPal or Stripe then take their usual fee, about 3% + 30¢. Tips go straight to your PayPal or Stripe account.
-   - 🧑 **Owner setup, about 10 minutes:**
+   - ✅ **Owner setup, done 20 December 2026.** The steps are kept here in case the page is ever recreated:
      1. Sign up at ko-fi.com with your own email and password. Ko-fi's terms are yours to accept.
      2. Choose your page name. Your address becomes `ko-fi.com/<name>`.
      3. In **Settings → Payment**, connect PayPal or Stripe and set the currency to GBP.
