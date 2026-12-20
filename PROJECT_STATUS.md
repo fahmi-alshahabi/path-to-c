@@ -30,7 +30,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 | Data study (1.1M certificates) | ✅ docs/DATA_REPORT.md, /insights/ page |
 | Docs | ✅ README, ARCHITECTURE, DECISIONS, REGULATIONS, DATA_REPORT, DEPLOYMENT, MAINTENANCE, GROWTH, INTERVIEW_GUIDE, WALKTHROUGH, CV |
 | CI on final commit | ✅ Both jobs green (52ebe9e) |
-| Public repo | ⏳ Still private. Making it public needs the owner's go-ahead in the app. Then run: `gh repo edit fahmi-alshahabi/path-to-c --visibility public --accept-visibility-change-consequences` |
+| Public repo | ✅ Public since 2026-12-20, with the live site as its homepage and topics set |
 
 ## Environment
 
