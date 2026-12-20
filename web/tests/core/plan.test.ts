@@ -75,7 +75,11 @@ describe("buildPlan options", () => {
   });
 
   it("applies the property value adjustment", () => {
-    const plan = buildPlan(snapshot, { today, propertyValueGbp: 60000, spentSinceOct2025Gbp: 1000 });
+    const plan = buildPlan(snapshot, {
+      today,
+      propertyValueGbp: 60000,
+      spentSinceOct2025Gbp: 1000,
+    });
     expect(plan.cap.capGbp).toBe(6000);
     expect(plan.cap.remaining).toBe(5000);
     expect(plan.exemptionHints.map((h) => h.exemption.id)).toContain("property-value-adjustment");
@@ -104,7 +108,11 @@ describe("buildPlan options", () => {
       {
         ...snapshot,
         lodgedOn: "2016-01-01",
-        methodology: { schemaType: "RdSAP-Schema-17.0", sapVersion: 9.92, isCurrentMethodology: false },
+        methodology: {
+          schemaType: "RdSAP-Schema-17.0",
+          sapVersion: 9.92,
+          isCurrentMethodology: false,
+        },
       },
       { today },
     );

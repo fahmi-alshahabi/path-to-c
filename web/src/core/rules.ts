@@ -9,7 +9,8 @@ import type { PropertySnapshot } from "./epc";
 export const RULES = {
   lastChecked: "2026-12-20",
   source: {
-    title: "Improving the energy performance of privately rented homes: government response (Jan 2026)",
+    title:
+      "Improving the energy performance of privately rented homes: government response (Jan 2026)",
     url: "https://assets.publishing.service.gov.uk/media/69722b193f2908a349040547/prs-homes-energy-performance-government-response.pdf",
   },
   /** EER C must be shown on an EPC before 1 Oct 2029 (i.e. by 30 Sep 2029 inclusive). */
@@ -158,7 +159,8 @@ export function assessCompliance(snapshot: PropertySnapshot, today: string): Com
   }
 
   if (sap >= RULES.targetSap) {
-    const lodgedInTime = snapshot.lodgedOn !== null && snapshot.lodgedOn <= RULES.legacyRouteLastDay;
+    const lodgedInTime =
+      snapshot.lodgedOn !== null && snapshot.lodgedOn <= RULES.legacyRouteLastDay;
     if (lodgedInTime && expires !== null && expires > RULES.legacyRouteLastDay) {
       return {
         ...base,

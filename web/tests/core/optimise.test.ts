@@ -1,6 +1,11 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { type Candidate, evaluatePlan, type OptimiseInput, optimise } from "../../src/core/optimise";
+import {
+  type Candidate,
+  evaluatePlan,
+  type OptimiseInput,
+  optimise,
+} from "../../src/core/optimise";
 
 function cand(id: string, uplift: number, cost: number, extra: Partial<Candidate> = {}): Candidate {
   return {
@@ -35,7 +40,12 @@ function input(candidates: Candidate[], extra: Partial<OptimiseInput> = {}): Opt
 describe("optimise", () => {
   it("picks the cheapest combination that is likely to reach C", () => {
     const r = optimise(
-      input([cand("loft", 4, 300), cand("walls", 12, 9000), cand("controls", 3, 400), cand("pv", 8, 5000)]),
+      input([
+        cand("loft", 4, 300),
+        cand("walls", 12, 9000),
+        cand("controls", 3, 400),
+        cand("pv", 8, 5000),
+      ]),
     );
     // loft + pv = +12 → 72 (P ≈ 0.92) for £5,300 beats walls alone (£9,000)
     expect(r.cheapest?.candidateIds.sort()).toEqual(["loft", "pv"]);
@@ -65,7 +75,9 @@ describe("optimise", () => {
   });
 
   it("offers the best plan within the cap when C costs more than the cap", () => {
-    const r = optimise(input([cand("walls", 12, 12000), cand("loft", 3, 300)], { capRemaining: 10000 }));
+    const r = optimise(
+      input([cand("walls", 12, 12000), cand("loft", 3, 300)], { capRemaining: 10000 }),
+    );
     expect(r.cheapest?.withinCap).toBe(false);
     expect(r.bestWithinCap?.candidateIds).toEqual(["loft"]);
   });

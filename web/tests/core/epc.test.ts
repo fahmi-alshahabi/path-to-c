@@ -50,9 +50,15 @@ describe("normaliseCertificate", () => {
         {
           sequence: 2,
           energy_performance_rating: 66,
-          improvement_details: { improvement_texts: { improvement_summary: "Cavity wall insulation" } },
+          improvement_details: {
+            improvement_texts: { improvement_summary: "Cavity wall insulation" },
+          },
         },
-        { sequence: 1, energy_performance_rating: 62, improvement_details: { improvement_number: 5 } },
+        {
+          sequence: 1,
+          energy_performance_rating: 62,
+          improvement_details: { improvement_number: 5 },
+        },
       ],
     });
     expect(s.sapCurrent).toBe(60);
@@ -70,7 +76,11 @@ describe("normaliseCertificate", () => {
       energy_rating_current: 50,
       suggested_improvements: [
         { sequence: 1, improvement_details: { improvement_number: 5 } },
-        { sequence: 2, energy_performance_rating: 60, improvement_details: { improvement_number: 6 } },
+        {
+          sequence: 2,
+          energy_performance_rating: 60,
+          improvement_details: { improvement_number: 6 },
+        },
       ],
     });
     expect(s.recommendations.map((r) => r.upliftInSequence)).toEqual([null, null]);

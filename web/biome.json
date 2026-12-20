@@ -1,7 +1,15 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
-    "includes": ["**", "!**/dist", "!**/coverage", "!**/playwright-report", "!**/test-results", "!**/.wrangler", "!**/public/model"]
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/coverage",
+      "!**/playwright-report",
+      "!**/test-results",
+      "!**/.wrangler",
+      "!**/public/model"
+    ]
   },
   "formatter": {
     "enabled": true,

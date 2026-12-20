@@ -1,5 +1,5 @@
 import { type Band, isBand, sapToBand } from "./bands";
-import { measureForImprovementNumber, measureForText, type MeasureId, MEASURES } from "./measures";
+import { MEASURES, type MeasureId, measureForImprovementNumber, measureForText } from "./measures";
 import { type CostRange, parseIndicativeCost } from "./money";
 
 /**
@@ -137,7 +137,13 @@ function parseRecommendations(raw: unknown, sapCurrent: number): Recommendation[
       );
       const freeText =
         str(first(texts, ["improvement_summary", "improvement_description"])) ??
-        str(first(item, ["improvement_summary_text", "improvement_summary", "improvement_descr_text"]));
+        str(
+          first(item, [
+            "improvement_summary_text",
+            "improvement_summary",
+            "improvement_descr_text",
+          ]),
+        );
       let measureId = measureForImprovementNumber(improvementNumber);
       if (measureId === "other") measureId = measureForText(freeText);
       return {
@@ -145,7 +151,9 @@ function parseRecommendations(raw: unknown, sapCurrent: number): Recommendation[
         improvementNumber,
         measureId,
         title: measureId === "other" && freeText ? freeText : MEASURES[measureId].name,
-        indicativeCost: parseIndicativeCost(first(item, ["indicative_cost", "indicative_cost_text"])),
+        indicativeCost: parseIndicativeCost(
+          first(item, ["indicative_cost", "indicative_cost_text"]),
+        ),
         typicalSavingGbpPerYear: num(item.typical_saving),
         sapAfter: num(first(item, ["energy_performance_rating", "energy_rating_after"])),
         upliftInSequence: null as number | null,
@@ -163,7 +171,13 @@ function parseRecommendations(raw: unknown, sapCurrent: number): Recommendation[
 }
 
 function formatAddress(obj: Json): string | null {
-  const parts = ["address_line_1", "address_line_2", "address_line_3", "address_line_4", "post_town"]
+  const parts = [
+    "address_line_1",
+    "address_line_2",
+    "address_line_3",
+    "address_line_4",
+    "post_town",
+  ]
     .map((key) => str(obj[key]))
     .filter((part): part is string => part !== null);
   return parts.length > 0 ? parts.join(", ") : null;
@@ -184,18 +198,24 @@ export function normaliseCertificate(input: unknown, certificateNumber?: string)
   const schemaType = str(root.schema_type);
   const isCurrentMethodology =
     (sapVersion !== null && sapVersion >= 10) || /RdSAP-Schema-2[01]/.test(schemaType ?? "");
-  const mainsGasRaw = isObject(root.sap_energy_source) ? str(root.sap_energy_source.mains_gas) : null;
+  const mainsGasRaw = isObject(root.sap_energy_source)
+    ? str(root.sap_energy_source.mains_gas)
+    : null;
 
   return {
     certificateNumber:
-      certificateNumber ?? str(first(root, ["certificate_number", "rrn", "report_reference_number"])),
+      certificateNumber ??
+      str(first(root, ["certificate_number", "rrn", "report_reference_number"])),
     address: formatAddress(root),
     postcode: str(root.postcode),
     uprn: str(root.uprn),
     lodgedOn: isoDate(first(root, ["registration_date", "lodgement_date", "inspection_date"])),
     sapCurrent,
     sapPotential: num(first(root, ["energy_rating_potential", "potential_energy_efficiency"])),
-    bandCurrent: bandRaw && isBand(bandRaw.toUpperCase()) ? (bandRaw.toUpperCase() as Band) : sapToBand(sapCurrent),
+    bandCurrent:
+      bandRaw && isBand(bandRaw.toUpperCase())
+        ? (bandRaw.toUpperCase() as Band)
+        : sapToBand(sapCurrent),
     dwellingType: str(first(root, ["dwelling_type", "property_type_description"])),
     floorAreaM2: num(root.total_floor_area),
     tenure: tenureFrom(root.tenure),

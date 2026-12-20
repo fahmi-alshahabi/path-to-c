@@ -38,12 +38,7 @@ export type MeasureId =
   | "other";
 
 export type MeasureCategory =
-  | "insulation"
-  | "windows_doors"
-  | "heating"
-  | "hot_water"
-  | "renewables"
-  | "lighting";
+  "insulation" | "windows_doors" | "heating" | "hot_water" | "renewables" | "lighting";
 
 export type Consent = "tenant" | "freeholder" | "planning";
 

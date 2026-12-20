@@ -25,13 +25,55 @@
     "hot_water": { "description": { "value": "From main system" } },
     "lighting": { "description": { "value": "Low energy lighting in 80% of fixed outlets" } },
     "suggested_improvements": [
-      { "sequence": 1, "indicative_cost": "£100 - £350", "typical_saving": 61, "improvement_details": { "improvement_number": 5 }, "energy_performance_rating": 61 },
-      { "sequence": 2, "indicative_cost": "£4,000 - £14,000", "typical_saving": 320, "improvement_details": { "improvement_number": 7 }, "energy_performance_rating": 68 },
-      { "sequence": 3, "indicative_cost": "£800 - £1,200", "typical_saving": 74, "improvement_details": { "improvement_number": 57 }, "energy_performance_rating": 70 },
-      { "sequence": 4, "indicative_cost": "£80 - £120", "typical_saving": 22, "improvement_details": { "improvement_number": 10 }, "energy_performance_rating": 71 },
-      { "sequence": 5, "indicative_cost": "£350 - £450", "typical_saving": 58, "improvement_details": { "improvement_number": 12 }, "energy_performance_rating": 73 },
-      { "sequence": 6, "indicative_cost": "£2,200 - £3,000", "typical_saving": 190, "improvement_details": { "improvement_number": 20 }, "energy_performance_rating": 79 },
-      { "sequence": 7, "indicative_cost": "£3,500 - £5,500", "typical_saving": 330, "improvement_details": { "improvement_number": 34 }, "energy_performance_rating": 85 }
+      {
+        "sequence": 1,
+        "indicative_cost": "£100 - £350",
+        "typical_saving": 61,
+        "improvement_details": { "improvement_number": 5 },
+        "energy_performance_rating": 61
+      },
+      {
+        "sequence": 2,
+        "indicative_cost": "£4,000 - £14,000",
+        "typical_saving": 320,
+        "improvement_details": { "improvement_number": 7 },
+        "energy_performance_rating": 68
+      },
+      {
+        "sequence": 3,
+        "indicative_cost": "£800 - £1,200",
+        "typical_saving": 74,
+        "improvement_details": { "improvement_number": 57 },
+        "energy_performance_rating": 70
+      },
+      {
+        "sequence": 4,
+        "indicative_cost": "£80 - £120",
+        "typical_saving": 22,
+        "improvement_details": { "improvement_number": 10 },
+        "energy_performance_rating": 71
+      },
+      {
+        "sequence": 5,
+        "indicative_cost": "£350 - £450",
+        "typical_saving": 58,
+        "improvement_details": { "improvement_number": 12 },
+        "energy_performance_rating": 73
+      },
+      {
+        "sequence": 6,
+        "indicative_cost": "£2,200 - £3,000",
+        "typical_saving": 190,
+        "improvement_details": { "improvement_number": 20 },
+        "energy_performance_rating": 79
+      },
+      {
+        "sequence": 7,
+        "indicative_cost": "£3,500 - £5,500",
+        "typical_saving": 330,
+        "improvement_details": { "improvement_number": 34 },
+        "energy_performance_rating": 85
+      }
     ]
   }
 }

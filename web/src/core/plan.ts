@@ -5,8 +5,8 @@ import { type CostRange, midpoint } from "./money";
 import {
   type Candidate,
   type FixedCost,
-  optimise,
   type OptimiseResult,
+  optimise,
   type PlanOption,
 } from "./optimise";
 import {
@@ -125,7 +125,11 @@ function costFor(
 
 function toView(option: PlanOption | null): PlanOptionView | null {
   if (!option) return null;
-  return { ...option, bandExpected: sapToBand(option.expectedSap), measureIds: option.candidateIds };
+  return {
+    ...option,
+    bandExpected: sapToBand(option.expectedSap),
+    measureIds: option.candidateIds,
+  };
 }
 
 export function buildPlan(snapshot: PropertySnapshot, options: PlannerOptions): PlanResult {
@@ -148,14 +152,16 @@ export function buildPlan(snapshot: PropertySnapshot, options: PlannerOptions): 
         : 0;
     const uplift = rec.upliftInSequence;
     const notes: string[] = [];
-    if (measure.fossilFuelHeating) notes.push("Fossil-fuel heating: spend does not count towards the cap.");
+    if (measure.fossilFuelHeating)
+      notes.push("Fossil-fuel heating: spend does not count towards the cap.");
     if (nonCapGrant > 0) {
       notes.push(
         "Assumes the £7,500 Boiler Upgrade Scheme grant, which needs a valid EPC with no outstanding loft or cavity wall insulation recommendations.",
       );
     }
     if (source === "estimate") notes.push("No cost on your certificate; using a typical range.");
-    if (uplift !== null && uplift <= 0) notes.push("Does not raise the rating on this certificate.");
+    if (uplift !== null && uplift <= 0)
+      notes.push("Does not raise the rating on this certificate.");
     const effectiveMid = Math.max(1, midpoint(cost) - nonCapGrant);
     let status: MeasureLine["status"] = "candidate";
     if (uplift === null) status = "no-rating";
@@ -181,7 +187,9 @@ export function buildPlan(snapshot: PropertySnapshot, options: PlannerOptions): 
   });
 
   if (lines.some((l) => l.status === "no-rating")) {
-    warnings.push("Some recommendations on this certificate have no rating figures, so they are left out of the plan.");
+    warnings.push(
+      "Some recommendations on this certificate have no rating figures, so they are left out of the plan.",
+    );
   }
   if (!snapshot.methodology.isCurrentMethodology) {
     warnings.push(
@@ -289,7 +297,9 @@ export function buildPlan(snapshot: PropertySnapshot, options: PlannerOptions): 
       reason: "Even the cheapest recommended measure costs more than your remaining cap.",
     });
   }
-  const planIds = new Set(result.cheapest?.candidateIds ?? result.bestWithinCap?.candidateIds ?? []);
+  const planIds = new Set(
+    result.cheapest?.candidateIds ?? result.bestWithinCap?.candidateIds ?? [],
+  );
   const planLines = lines.filter((l) => planIds.has(l.id) && l.status !== "completed");
   if (planLines.some((l) => getMeasure(l.measureId).solidWallInsulation)) {
     hints.push({

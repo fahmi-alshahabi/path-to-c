@@ -67,10 +67,7 @@
   "addendum": {
     "stone_walls": "true",
     "system_build": "true",
-    "addendum_numbers": [
-      1,
-      13
-    ]
+    "addendum_numbers": [1, 13]
   },
   "lighting": {
     "description": {
@@ -256,11 +253,7 @@
     "energy_efficiency_rating": 0,
     "environmental_efficiency_rating": 0
   },
-  "lzc_energy_sources": [
-    4,
-    11,
-    1
-  ],
+  "lzc_energy_sources": [4, 11, 1],
   "sap_building_parts": [
     {
       "identifier": "Main Dwelling",

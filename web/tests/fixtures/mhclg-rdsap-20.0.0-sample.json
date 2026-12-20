@@ -46,10 +46,7 @@
   "addendum": {
     "stone_walls": "true",
     "system_build": "true",
-    "addendum_numbers": [
-      1,
-      8
-    ]
+    "addendum_numbers": [1, 8]
   },
   "lighting": {
     "description": "Low energy lighting in 50% of fixed outlets",
@@ -171,9 +168,7 @@
     "energy_efficiency_rating": 0,
     "environmental_efficiency_rating": 0
   },
-  "lzc_energy_sources": [
-    11
-  ],
+  "lzc_energy_sources": [11],
   "sap_building_parts": [
     {
       "identifier": "Main Dwelling",
