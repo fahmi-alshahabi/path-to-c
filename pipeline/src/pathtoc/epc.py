@@ -49,6 +49,32 @@ class Certificate:
     walls: str | None
     main_heating: str | None
     steps: tuple[Step, ...]
+    roof: str | None = None
+    floor: str | None = None
+    windows: str | None = None
+    heating_controls: str | None = None
+    hot_water: str | None = None
+    lighting: str | None = None
+    secondary_heating: str | None = None
+    construction_age_band: str | None = None
+    built_form: str | None = None
+    transaction_type: str | None = None
+
+    def feature_signature(self) -> tuple[str | None, ...]:
+        """Everything an assessor records about the fabric and systems, for spotting
+        repeat certificates of an unchanged home."""
+        return (
+            self.dwelling_type,
+            self.walls,
+            self.roof,
+            self.floor,
+            self.windows,
+            self.main_heating,
+            self.heating_controls,
+            self.hot_water,
+            self.lighting,
+            self.secondary_heating,
+        )
 
     @property
     def outward_code(self) -> str | None:
@@ -201,4 +227,20 @@ def parse_certificate(payload: Any, certificate_number: str | None = None) -> Ce
         walls=_describe(root.get("walls")),
         main_heating=_describe(root.get("main_heating")),
         steps=_steps(root.get("suggested_improvements"), sap_current),
+        roof=_describe(root.get("roofs", root.get("roof"))),
+        floor=_describe(root.get("floors", root.get("floor"))),
+        windows=_describe(root.get("windows", root.get("window"))),
+        heating_controls=_describe(root.get("main_heating_controls")),
+        hot_water=_describe(root.get("hot_water")),
+        lighting=_describe(root.get("lighting")),
+        secondary_heating=_describe(root.get("secondary_heating")),
+        construction_age_band=_age_band(root.get("sap_building_parts")),
+        built_form=_str(root.get("built_form")),
+        transaction_type=_str(root.get("transaction_type")),
     )
+
+
+def _age_band(parts: Any) -> str | None:
+    if isinstance(parts, list) and parts and isinstance(parts[0], Mapping):
+        return _str(parts[0].get("construction_age_band"))
+    return None

@@ -1,4 +1,4 @@
-import measureCodes from "./measure-codes.json";
+import measureCodes from "./measure-codes.json" with { type: "json" };
 import type { CostRange } from "./money";
 
 /**
