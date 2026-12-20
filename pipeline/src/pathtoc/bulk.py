@@ -47,7 +47,8 @@ def signed_url(client: httpx.Client) -> str:
 
 def entry_offsets(index_path: Path, name: str, client: httpx.Client, url: str) -> tuple[int, int]:
     """(data_start, compressed_size) for one zip entry, using the cached central directory."""
-    index = json.loads(index_path.read_text(encoding="utf-8"))
+    # utf-8-sig: tolerate a BOM (Windows PowerShell 5.1 adds one when redirecting output).
+    index = json.loads(index_path.read_text(encoding="utf-8-sig"))
     entry = next((e for e in index["entries"] if e["name"] == name), None)
     if entry is None:
         raise KeyError(f"{name} not in bulk index")

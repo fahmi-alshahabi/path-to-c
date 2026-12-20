@@ -787,7 +787,9 @@
     background: var(--bg);
     border: 1px solid var(--border);
     color: var(--ink-soft);
-    white-space: nowrap;
+    /* Short pills stay on one line; long ones may wrap rather than overflow narrow screens. */
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
   .pill--ok {
     background: var(--ok-soft);

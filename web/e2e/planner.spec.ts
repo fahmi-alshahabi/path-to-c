@@ -87,6 +87,12 @@ test.describe("planner", () => {
     await page.setViewportSize({ width: 360, height: 740 });
     for (const path of ["/", "/plan/?example=terrace", "/rules/"]) {
       await page.goto(path);
+      // Stress with a deliberately wide font so the result doesn't depend on the OS's fonts
+      // (CI on Linux caught a 33px overflow that Windows fonts hid).
+      await page.addStyleTag({
+        content:
+          "body,input,select,button{font-family:Verdana,'DejaVu Sans',sans-serif !important}",
+      });
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
