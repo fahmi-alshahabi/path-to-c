@@ -1,3 +1,4 @@
+import measureCodes from "./measure-codes.json";
 import type { CostRange } from "./money";
 
 /**
@@ -381,48 +382,13 @@ export const MEASURES: Readonly<Record<MeasureId, MeasureDef>> = {
   }),
 };
 
-/** RdSAP improvement number → measure family. */
-const BY_IMPROVEMENT_NUMBER: ReadonlyMap<number, MeasureId> = new Map<number, MeasureId>([
-  [1, "hot_water_cylinder_insulation"],
-  [2, "hot_water_cylinder_insulation"],
-  [3, "hot_water_cylinder_insulation"],
-  [4, "hot_water_cylinder_thermostat"],
-  [5, "loft_insulation"],
-  [6, "cavity_wall_insulation"],
-  [7, "solid_wall_insulation"],
-  [8, "double_glazing"],
-  [9, "secondary_glazing"],
-  [10, "draught_proofing"],
-  ...[11, 12, 13, 14, 15, 16, 17, 18].map((n): [number, MeasureId] => [n, "heating_controls"]),
-  [19, "solar_water_heating"],
-  ...[20, 21, 27, 28, 29, 32, 36, 37, 38, 40, 41, 42].map((n): [number, MeasureId] => [
-    n,
-    "condensing_boiler",
-  ]),
-  ...[22, 23, 39, 54].map((n): [number, MeasureId] => [n, "biomass_heating"]),
-  ...[24, 25, 30, 31, 59, 60, 61, 62].map((n): [number, MeasureId] => [n, "storage_heaters"]),
-  [26, "warm_air_unit"],
-  [34, "solar_pv"],
-  [35, "low_energy_lighting"],
-  [44, "wind_turbine"],
-  [45, "flat_roof_insulation"],
-  [46, "room_in_roof_insulation"],
-  [47, "floor_insulation"],
-  [48, "insulated_doors"],
-  [49, "shower_heat_recovery"],
-  [50, "flue_gas_heat_recovery"],
-  [51, "heat_pump"],
-  [52, "heat_pump"],
-  [53, "micro_chp"],
-  [55, "solid_wall_insulation"],
-  [56, "double_glazing"],
-  [57, "floor_insulation"],
-  [58, "floor_insulation"],
-  [63, "party_wall_insulation"],
-  [65, "solid_wall_insulation"],
-  [66, "solid_wall_insulation"],
-  [70, "hot_water_cylinder_thermostat"],
-]);
+/**
+ * RdSAP improvement number → measure family. Kept in measure-codes.json so the Python
+ * pipeline reads exactly the same table (single source of truth, checked by tests).
+ */
+const BY_IMPROVEMENT_NUMBER: ReadonlyMap<number, MeasureId> = new Map(
+  Object.entries(measureCodes as Record<string, MeasureId>).map(([n, id]) => [Number(n), id]),
+);
 
 /**
  * Keyword fallbacks for older certificates that carry free-text recommendations.

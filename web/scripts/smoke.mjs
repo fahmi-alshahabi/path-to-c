@@ -1,0 +1,102 @@
+#!/usr/bin/env node
+/**
+ * Post-deploy smoke test.
+ *   node scripts/smoke.mjs https://path-to-c.path-to-c-web.workers.dev [POSTCODE]
+ * Exits non-zero if any check fails. Prints no personal data beyond the test postcode's outward code.
+ */
+const base = (process.argv[2] ?? "http://127.0.0.1:8787").replace(/\/$/, "");
+const postcode = process.argv[3] ?? "BS6 5BH";
+const results = [];
+
+async function check(name, fn) {
+  const started = performance.now();
+  try {
+    const detail = await fn();
+    results.push({ name, ok: true, ms: Math.round(performance.now() - started), detail });
+  } catch (error) {
+    results.push({
+      name,
+      ok: false,
+      ms: Math.round(performance.now() - started),
+      detail: String(error.message ?? error),
+    });
+  }
+}
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+let firstCertificate = null;
+
+await check("home page + security headers", async () => {
+  const res = await fetch(`${base}/`);
+  assert(res.status === 200, `status ${res.status}`);
+  const csp = res.headers.get("content-security-policy") ?? "";
+  assert(csp.includes("default-src 'self'"), "missing CSP");
+  assert(res.headers.get("x-frame-options") === "DENY", "missing X-Frame-Options");
+  return `CSP ok, ${res.headers.get("content-type")}`;
+});
+
+await check("static pages", async () => {
+  for (const path of [
+    "/plan/",
+    "/rules/",
+    "/methodology/",
+    "/privacy/",
+    "/terms/",
+    "/data-licence/",
+  ]) {
+    const res = await fetch(`${base}${path}`);
+    assert(res.status === 200, `${path} → ${res.status}`);
+  }
+  const missing = await fetch(`${base}/definitely-not-a-page`);
+  assert(missing.status === 404, `404 page returned ${missing.status}`);
+  return "6 pages 200, unknown path 404";
+});
+
+await check("api health", async () => {
+  const body = await (await fetch(`${base}/api/health`)).json();
+  assert(body.status === "ok", "not ok");
+  assert(body.epcLookup === "configured", `epcLookup=${body.epcLookup}`);
+  return `version ${body.version}`;
+});
+
+await check("postcode search", async () => {
+  const res = await fetch(`${base}/api/epc/search?postcode=${encodeURIComponent(postcode)}`);
+  assert(res.status === 200, `status ${res.status}`);
+  const body = await res.json();
+  assert(Array.isArray(body.results) && body.results.length > 0, "no results");
+  firstCertificate = body.results[0].certificateNumber;
+  return `${body.results.length} properties for ${postcode.split(" ")[0]}…`;
+});
+
+await check("certificate → snapshot", async () => {
+  assert(firstCertificate, "no certificate from search");
+  const res = await fetch(`${base}/api/epc/certificate/${firstCertificate}`);
+  assert(res.status === 200, `status ${res.status}`);
+  const s = await res.json();
+  assert(typeof s.sapCurrent === "number", "no rating");
+  return `SAP ${s.sapCurrent} (${s.bandCurrent}), ${s.recommendations.length} recommendations`;
+});
+
+await check("validation", async () => {
+  const bad = await fetch(`${base}/api/epc/search?postcode=nope`);
+  assert(bad.status === 400, `bad postcode → ${bad.status}`);
+  const badCert = await fetch(`${base}/api/epc/certificate/123`);
+  assert(badCert.status === 400, `bad certificate → ${badCert.status}`);
+  return "400s as expected";
+});
+
+for (const r of results) {
+  console.log(
+    `${r.ok ? "PASS" : "FAIL"}  ${r.name.padEnd(30)} ${String(r.ms).padStart(5)} ms  ${r.detail}`,
+  );
+}
+const failed = results.filter((r) => !r.ok).length;
+console.log(
+  failed === 0
+    ? `\nAll ${results.length} checks passed for ${base}`
+    : `\n${failed} check(s) failed`,
+);
+process.exit(failed === 0 ? 0 : 1);

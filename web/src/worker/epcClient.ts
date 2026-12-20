@@ -24,7 +24,8 @@ export interface SearchHit {
 const TIMEOUT_MS = 8000;
 
 async function call(env: Env, path: string): Promise<unknown> {
-  if (!env.EPC_API_TOKEN) {
+  const token = env.EPC_API_TOKEN?.trim();
+  if (!token) {
     throw new UpstreamError("EPC lookup is not configured", 503, null, "not_configured");
   }
   const url = `${env.EPC_API_BASE ?? DEFAULT_EPC_API_BASE}${path}`;
@@ -32,7 +33,7 @@ async function call(env: Env, path: string): Promise<unknown> {
   try {
     response = await fetch(url, {
       headers: {
-        Authorization: `Bearer ${env.EPC_API_TOKEN}`,
+        Authorization: `Bearer ${token}`,
         Accept: "application/json",
         "User-Agent": "PathToC/1.0",
       },

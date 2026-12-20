@@ -72,6 +72,19 @@ describe("parseIndicativeCost", () => {
 });
 
 describe("measure mapping", () => {
+  it("maps every code in the shared table to a known measure", async () => {
+    const codes = (await import("../../src/core/measure-codes.json")).default as Record<
+      string,
+      string
+    >;
+    const { MEASURES } = await import("../../src/core/measures");
+    expect(Object.keys(codes)).toHaveLength(64);
+    for (const [n, id] of Object.entries(codes)) {
+      expect(MEASURES, `code ${n}`).toHaveProperty(id);
+      expect(measureForImprovementNumber(Number(n))).toBe(id);
+    }
+  });
+
   it("maps RdSAP improvement numbers to measure families", () => {
     expect(measureForImprovementNumber(5)).toBe("loft_insulation");
     expect(measureForImprovementNumber(6)).toBe("cavity_wall_insulation");
