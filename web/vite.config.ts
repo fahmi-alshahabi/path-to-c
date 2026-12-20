@@ -2,20 +2,32 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import preact from "@preact/preset-vite";
 import { defineConfig, type Plugin } from "vite";
+import { SUPPORT_URL } from "./src/site-config.ts";
 
 const root = import.meta.dirname;
 const SITE_URL = "https://path-to-c.path-to-c-web.workers.dev";
 
-/** Replaces <!-- include:name --> with src/partials/name.html so pages share a header and footer. */
+const partial = (name: string) =>
+  readFileSync(resolve(root, "src/partials", `${name}.html`), "utf8");
+
+/**
+ * Replaces <!-- include:name --> with src/partials/name.html so pages share a header and
+ * footer. Then replaces <!-- support:name --> with src/partials/support-name.html, but only
+ * once the owner has set SUPPORT_URL; until then support links are left out entirely.
+ */
 function htmlPartials(): Plugin {
   return {
     name: "html-partials",
     transformIndexHtml: {
       order: "pre",
       handler(html) {
-        return html.replace(/<!--\s*include:([\w-]+)\s*-->/g, (_match, name: string) =>
-          readFileSync(resolve(root, "src/partials", `${name}.html`), "utf8"),
-        );
+        return html
+          .replace(/<!--\s*include:([\w-]+)\s*-->/g, (_match, name: string) => partial(name))
+          .replace(/<!--\s*support:([\w-]+)\s*-->/g, (_match, name: string) =>
+            SUPPORT_URL
+              ? partial(`support-${name}`).replaceAll("{{SUPPORT_URL}}", SUPPORT_URL)
+              : "",
+          );
       },
     },
   };

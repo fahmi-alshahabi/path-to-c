@@ -23,15 +23,25 @@ The competitors and their gaps are researched in [IDEA_EVALUATION.md](IDEA_EVALU
 ## Monetisation, in order
 
 1. **Keep the core free, forever.** The free core builds trust, wins search traffic and spreads by word of mouth.
-2. **Landlord report, £9 per property.** A one-off, printable, evidence-ready pack containing:
+2. **Voluntary tips through Ko-fi.** This is the first income source and needs no build: the code is ready. A plain "Support Path to C" link sits in the footer, and a "Was this plan useful?" box follows each plan's next steps (ADR-012). Both stay hidden until `SUPPORT_URL` is set in `web/src/site-config.ts`.
+   - **Fees** (Ko-fi's help page, checked 20 December 2026). Ko-fi takes 0% of one-off tips on its free option. New creators start in "Standard" mode, which takes 5% of tips as well, so switch it off. PayPal or Stripe then take their usual fee, about 3% + 30¢. Tips go straight to your PayPal or Stripe account.
+   - 🧑 **Owner setup, about 10 minutes:**
+     1. Sign up at ko-fi.com with your own email and password. Ko-fi's terms are yours to accept.
+     2. Choose your page name. Your address becomes `ko-fi.com/<name>`.
+     3. In **Settings → Payment**, connect PayPal or Stripe and set the currency to GBP.
+     4. In **Settings → Payment**, turn **off** "Get all of Ko-fi" (Standard mode), so tips stay at a 0% Ko-fi fee.
+     5. Optionally, add a description, for example: "I build Path to C, a free, independent planner that helps landlords reach EPC band C."
+     6. Send Claude the page address. Claude sets `SUPPORT_URL`, adds `.github/FUNDING.yml` (a Sponsor button on the repo), deploys, and checks the live link.
+   - **Tax.** Tips are paid to you, and any tax is your responsibility. If they add up, check GOV.UK's guidance on the £1,000 trading allowance.
+3. **Landlord report, £9 per property.** A one-off, printable, evidence-ready pack containing:
    - the chosen plan, measure-by-measure costs and the consents to ask for;
    - a grant checklist;
    - an evidence checklist for cost cap or solid wall insulation exemptions, with space for quotes and invoices.
 
    Sell it through a **merchant of record** (Lemon Squeezy or Polar). They handle VAT and receipts, and issue a licence key that the Worker validates. There are no accounts, and no card data touches us.
    🧑 Needs the owner to open the account. Card verification is fine; payouts go to a UK bank account.
-3. **Portfolio mode, £29 for up to 10 properties.** Paste a list of certificate numbers and get one table of routes, costs and priorities.
-4. **Later:** letting-agent white label at £/month, only if inbound demand appears.
+4. **Portfolio mode, £29 for up to 10 properties.** Paste a list of certificate numbers and get one table of routes, costs and priorities.
+5. **Later:** letting-agent white label at £/month, only if inbound demand appears.
 
 Installer lead generation is deliberately excluded. It would undermine the "independent" promise that differentiates the product.
 
@@ -44,6 +54,8 @@ Installer lead generation is deliberately excluded. It would undermine the "inde
 | Posting plus SEO plus one community "hit", months 4–12 | 2,000–10,000 | 700–3,500 | 10–50 | £90–£450 |
 
 The success bar of **£10** is plausible within the first two months, *if* the posting happens. Without distribution, expect £0.
+
+Tips usually convert worse than a paid product, but they cost nothing to build and can start as soon as the Ko-fi page exists. Two or three tips reach the £10 goal.
 
 ## Getting customers for free
 
@@ -72,7 +84,8 @@ The success bar of **£10** is plausible within the first two months, *if* the p
 |---|---|---|
 | Lookups (search API calls) | Cloudflare → Workers → path-to-c → Metrics | 100+ a week by week 6 |
 | Plans viewed (certificate API calls) | Same | 40%+ of lookups |
-| Paid reports | Merchant of record dashboard | At least one (the £10 goal) |
+| Tips | Ko-fi dashboard | £10 in total (the goal) |
+| Paid reports (if built) | Merchant of record dashboard | At least one |
 
 ## Ready-to-post drafts (for the owner to post; Claude doesn't post as you)
 

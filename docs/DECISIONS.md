@@ -100,3 +100,15 @@ Over-promising is the costly error in a compliance tool, so the unbiased setting
 - Slopes are clamped to [−0.9, 0]. A property test checks that a subset never overshoots the certificate's own path.
 - The evidence is thin (28 heating pairs). Re-run the backtest when the register grows (`pathtoc pairs` and `web/scripts/backtest.ts`).
 - Model parameters now flow from the pipeline into the app as reviewed JSON files (`uplift-slopes.json`, `evidence.json`).
+
+## ADR-012: Voluntary tips through a plain Ko-fi link
+
+**Context.** The goal is any income (even £10) at zero cost. A paid report needs a payment integration, and enough users to justify it (ADR-009). The site has no accounts and a strict CSP with no third-party scripts (ADR-008).
+
+**Decision.** Ask for voluntary one-off tips on Ko-fi through plain outbound links: one in the footer, and one box after each plan's next steps, hidden when printing. There is no Ko-fi widget, script, iframe or hosted button image. One setting, `SUPPORT_URL` in `web/src/site-config.ts`, turns on every link plus the privacy and terms notes; while it's `null`, nothing is rendered. The owner uses Ko-fi's free option (0% fee on one-off tips).
+
+**Consequences.**
+- Ko-fi receives nothing until a visitor clicks. Then `Referrer-Policy: strict-origin-when-cross-origin` and `rel="noreferrer"` keep the plan's URL, which contains a certificate number, away from Ko-fi.
+- A plain link converts worse than a floating widget. That's the price of the CSP and the privacy promise.
+- Tips go straight to the owner's PayPal or Stripe account, so Path to C never handles payment data. Processor fees (about 3% + 30¢) apply.
+- The paid report (ADR-009) remains the next step if usage grows.

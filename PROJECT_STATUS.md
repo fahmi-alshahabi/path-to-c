@@ -32,7 +32,8 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 | **Out-of-order correction** | ✅ 0.25 × measured slope, chosen by backtest (ADR-011) |
 | **Solar PV evidence** | ✅ Median +14 points real against +6 on the certificate; shown on PV lines (the model is unchanged on purpose) |
 | **Guides** (6 property types) and `sitemap.xml` | ✅ Generated from the study by `web/scripts/build-guides.ts`; a test guards drift |
-| Docs | ✅ README, ARCHITECTURE, DECISIONS (11 ADRs), REGULATIONS, DATA_REPORT, DEPLOYMENT, MAINTENANCE, GROWTH, INTERVIEW_GUIDE, WALKTHROUGH, CV |
+| **Ko-fi tips** | 🟡 Built, tested with the link on and off, but hidden until the owner's Ko-fi address is set (`web/src/site-config.ts`) |
+| Docs | ✅ README, ARCHITECTURE, DECISIONS (12 ADRs), REGULATIONS, DATA_REPORT, DEPLOYMENT, MAINTENANCE, GROWTH, INTERVIEW_GUIDE, WALKTHROUGH, CV |
 | Public repo | ✅ Public since 2026-12-20, with the live site as its homepage and topics set |
 
 ## Environment
@@ -50,7 +51,11 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 
 1. **Owner:** post the launch drafts in [docs/GROWTH.md](docs/GROWTH.md): LinkedIn, then r/uklandlords. Then post the new "I tested my planner against reality" data post, the strongest CV story.
 2. **Owner, 10 minutes:** add the site to Google Search Console and Bing Webmaster Tools, and submit `/sitemap.xml`. Paste the HTML-tag verification value to Claude to add (GROWTH.md, SEO item).
-3. **Owner, the fastest route to the £10 goal:** a "support this free tool" link, either Ko-fi (free, 0% platform fee on donations) or GitHub Sponsors (0% fee; needs bank and tax details). You create the page, and Claude adds the link and `.github/FUNDING.yml`. 🧑 Your account and terms.
+3. **Owner, the fastest route to the £10 goal: create the Ko-fi page** (chosen 2026-12-20). The code is ready but hidden: `SUPPORT_URL = null` in `web/src/site-config.ts` (ADR-012). Follow the setup steps in GROWTH.md: sign up, connect PayPal or Stripe, set GBP, and **turn off "Get all of Ko-fi"** so tips stay at a 0% Ko-fi fee. Then send Claude the page address. Claude will then:
+   - set `SUPPORT_URL`;
+   - add `.github/FUNDING.yml` (`ko_fi: <name>`);
+   - run the support e2e tests (which switch to "links present" once it's set);
+   - deploy, and open the live link to confirm it reaches your page. 🧑 Your account and terms.
 4. **Owner:** do the two guided changes in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md), so the CV claims include hands-on work.
 5. **Owner, optional:** regenerate the EPC API token, because it was pasted in chat. Update `.secrets/epc_api_token.txt` and run `wrangler secret put EPC_API_TOKEN`.
 6. **Paid landlord report (£9).** Build once usage shows 100 or more plans a week. Needs a Lemon Squeezy or Polar account 🧑.
@@ -87,3 +92,4 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
   - Surfaced the solar PV finding.
   - Built six data-generated property-type guides, a sitemap and a "Guides" nav item.
   - Refreshed the README screenshots (`web/scripts/screenshots.mjs`) and updated all docs.
+  - The owner chose Ko-fi for tips. Built the support links behind `SUPPORT_URL` (ADR-012), checked Ko-fi's fee rules on its help page, and wrote the owner's setup steps.

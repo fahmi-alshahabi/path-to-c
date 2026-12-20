@@ -3,6 +3,7 @@ import { normaliseCertificate, type PropertySnapshot } from "../../core/epc";
 import { formatGbp } from "../../core/money";
 import { buildPlan, type PlanResult, UNCERTAINTY } from "../../core/plan";
 import { RULES } from "../../core/rules";
+import { SUPPORT_URL } from "../../site-config";
 import { ApiError, fetchCertificate } from "../api";
 import { formatDate, formatPercent, todayIso } from "../format";
 import { BandBadge, Deadlines, EpcChart, ExemptionList, MeasureCard, PlanCard } from "./components";
@@ -398,6 +399,25 @@ export function App() {
           Print or save as PDF
         </button>
       </section>
+
+      {SUPPORT_URL ? (
+        <section class="card card--flat no-print" aria-labelledby="support-title">
+          <h2 id="support-title">Was this plan useful?</h2>
+          <p class="mt-1">
+            Path to C is free and independent, with no adverts, sign-ups or installer commissions.
+            If it saved you time or money, you can say thanks with a one-off tip.
+          </p>
+          <a
+            class="button button--secondary mt-2"
+            href={SUPPORT_URL}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Support Path to C on Ko-fi
+            <span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </section>
+      ) : null}
 
       <section class="card card--flat">
         <h2>Assumptions and limits</h2>

@@ -15,11 +15,13 @@
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "types": ["vite/client"]
   },
   "include": [
     "src/core",
     "src/client",
+    "src/site-config.ts",
     "tests",
     "e2e",
     "scripts",

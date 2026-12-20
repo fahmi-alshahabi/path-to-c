@@ -61,7 +61,7 @@ From 1,126,300 certificates lodged in 2025–26, and the production planner run 
 | Document | What it covers |
 |---|---|
 | [Architecture](docs/ARCHITECTURE.md) | How the system fits together |
-| [Decision records](docs/DECISIONS.md) | 11 design decisions and their trade-offs |
+| [Decision records](docs/DECISIONS.md) | 12 design decisions and their trade-offs |
 | [Regulations](docs/REGULATIONS.md) | The rules the planner implements |
 | [Data report](docs/DATA_REPORT.md) | The study's method, numbers and limitations |
 | [Deployment](docs/DEPLOYMENT.md) | Deploying, rolling back and free-plan limits |

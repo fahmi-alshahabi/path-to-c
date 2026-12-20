@@ -10,6 +10,7 @@ Path to C is built to need very little attention. Expect about **1 hour a month*
 | Merge dependency updates | Dependabot opens pull requests. Merge them when CI is green. |
 | Glance at usage | Cloudflare dashboard → Workers & Pages → path-to-c → Metrics: requests, errors and CPU. |
 | Answer issues | GitHub Issues is the public contact route on the privacy page. |
+| Check tips (once Ko-fi is live) | Ko-fi dashboard. Confirm "Get all of Ko-fi" is still off under Settings → Payment, so one-off tips stay at a 0% Ko-fi fee. If the page address ever changes, update `SUPPORT_URL` in `web/src/site-config.ts` and `.github/FUNDING.yml`, then redeploy. |
 
 ## Quarterly (about 1 hour)
 
