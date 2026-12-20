@@ -3,6 +3,9 @@ import { isBand } from "../core/bands";
 import { normalisePostcode } from "../core/postcode";
 import { ApiError, type SearchHit, searchPostcode } from "./api";
 import { formatDate } from "./format";
+import { searchErrorMessage } from "./search-errors";
+
+const errorText = (error: unknown) => (error instanceof ApiError ? error.message : null);
 
 const form = document.querySelector<HTMLFormElement>("#search-form");
 const input = document.querySelector<HTMLInputElement>("#postcode");
@@ -114,11 +117,10 @@ async function search(raw: string): Promise<void> {
     renderResults(response.results, response.postcode);
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") return;
-    const message =
-      error instanceof ApiError && error.code === "not_configured"
-        ? "Live EPC lookup isn't switched on yet. "
-        : `${error instanceof ApiError ? error.message : "Something went wrong."} `;
-    const p = paragraph(message, "error-text");
+    const p = paragraph(
+      searchErrorMessage(error instanceof ApiError ? error.code : null, postcode, errorText(error)),
+      "error-text",
+    );
     p.append(link("See an example plan instead", "/plan/?example=terrace"), ".");
     setStatus([p]);
   } finally {
