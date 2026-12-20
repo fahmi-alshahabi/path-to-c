@@ -41,3 +41,6 @@ blob-report/
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# Large study intermediates (aggregate results in data/study are committed as evidence)
+/data/study/rental-snapshots.json
