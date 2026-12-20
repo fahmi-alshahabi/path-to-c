@@ -29,7 +29,8 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 | Tests | ✅ 162 Vitest, 34 Playwright (desktop and mobile, axe WCAG 2.1 AA), 24 pytest |
 | Data study (1.1M certificates) | ✅ docs/DATA_REPORT.md, /insights/ page |
 | Docs | ✅ README, ARCHITECTURE, DECISIONS, REGULATIONS, DATA_REPORT, DEPLOYMENT, MAINTENANCE, GROWTH, INTERVIEW_GUIDE, WALKTHROUGH, CV |
-| Public repo | ⏳ Make public once CI is green on the final commit (approved) |
+| CI on final commit | ✅ Both jobs green (52ebe9e) |
+| Public repo | ⏳ Still private. Making it public needs the owner's go-ahead in the app. Then run: `gh repo edit fahmi-alshahabi/path-to-c --visibility public --accept-visibility-change-consequences` |
 
 ## Environment
 
