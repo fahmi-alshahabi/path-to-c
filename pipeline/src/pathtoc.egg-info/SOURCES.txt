@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+src/pathtoc/__init__.py
+src/pathtoc.egg-info/PKG-INFO
+src/pathtoc.egg-info/SOURCES.txt
+src/pathtoc.egg-info/dependency_links.txt
+src/pathtoc.egg-info/entry_points.txt
+src/pathtoc.egg-info/requires.txt
+src/pathtoc.egg-info/top_level.txt

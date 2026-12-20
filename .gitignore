@@ -1,0 +1,42 @@
+# Project-local tooling, caches and secrets (never committed)
+/tools/
+/.cache/
+/.secrets/
+/research/
+/.venv/
+
+# Large or derived data
+/data/raw/
+/data/interim/
+/data/processed/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / Cloudflare
+node_modules/
+dist/
+.wrangler/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Environment files (examples are allowed)
+.env
+.env.*
+!.env.example
+.dev.vars
+!.dev.vars.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

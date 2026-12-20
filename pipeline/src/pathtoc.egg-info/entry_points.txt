@@ -1,0 +1,2 @@
+[console_scripts]
+pathtoc = pathtoc.cli:app
