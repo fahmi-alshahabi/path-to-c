@@ -20,6 +20,8 @@ $env:PIP_CACHE_DIR             = Join-Path $ProjectRoot '.cache\pip'
 $env:PLAYWRIGHT_BROWSERS_PATH  = Join-Path $ProjectRoot '.cache\ms-playwright'
 $env:GH_CONFIG_DIR             = Join-Path $ProjectRoot '.secrets\gh'
 $env:XDG_CONFIG_HOME           = Join-Path $ProjectRoot '.cache\xdg'
+$env:WRANGLER_LOG_PATH         = Join-Path $ProjectRoot '.cache\wrangler-logs'
+$env:WRANGLER_REGISTRY_PATH    = Join-Path $ProjectRoot '.cache\wrangler-registry'
 $env:WRANGLER_SEND_METRICS     = 'false'
 
 # Optional secrets, one value per file, never printed.

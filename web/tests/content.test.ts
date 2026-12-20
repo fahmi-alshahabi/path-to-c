@@ -1,0 +1,58 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const webRoot = join(import.meta.dirname, "..");
+const SKIP = new Set(["node_modules", "dist", "coverage", "tests", "e2e", ".wrangler", "public"]);
+
+function htmlPages(dir: string): string[] {
+  const out: string[] = [];
+  for (const name of readdirSync(dir)) {
+    if (SKIP.has(name)) continue;
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) out.push(...htmlPages(full));
+    else if (name.endsWith(".html") && !full.includes(`${join("src", "partials")}`)) out.push(full);
+  }
+  return out;
+}
+
+const pages = htmlPages(webRoot);
+
+describe("static pages", () => {
+  it("finds every page", () => {
+    expect(pages.map((p) => relative(webRoot, p).replaceAll("\\", "/")).sort()).toEqual([
+      "404.html",
+      "data-licence/index.html",
+      "index.html",
+      "methodology/index.html",
+      "plan/index.html",
+      "privacy/index.html",
+      "rules/index.html",
+      "terms/index.html",
+    ]);
+  });
+
+  describe.each(pages.map((p) => [relative(webRoot, p), p]))("%s", (_name, file) => {
+    const html = readFileSync(file, "utf8");
+
+    it("has no mis-encoded characters", () => {
+      expect(html).not.toMatch(/Â|â€|Ã/);
+    });
+
+    it("declares British English, a title and a description", () => {
+      expect(html).toContain('<html lang="en-GB">');
+      expect(html).toMatch(/<title>[^<]{10,}<\/title>/);
+      if (!file.endsWith("404.html")) expect(html).toMatch(/<meta\s+name="description"/);
+    });
+
+    it("has no inline styles or inline scripts (strict CSP)", () => {
+      expect(html).not.toMatch(/\sstyle="/);
+      expect(html).not.toMatch(/<script(?![^>]*\bsrc=)[^>]*>/);
+    });
+
+    it("uses the shared header and footer", () => {
+      expect(html).toContain("<!-- include:header -->");
+      expect(html).toContain("<!-- include:footer -->");
+    });
+  });
+});

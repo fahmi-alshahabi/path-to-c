@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How Path to C estimates your route to EPC C</title>
+    <meta
+      name="description"
+      content="The data, maths and assumptions behind Path to C's EPC C plans: certificate step ratings, exhaustive search, uncertainty and costs, and what we do not model."
+    />
+    <meta name="theme-color" content="#0d5c3c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/client/site.ts"></script>
+  </head>
+  <body>
+    <!-- include:header -->
+    <main id="main" class="section">
+      <article class="container container--narrow prose">
+        <span class="eyebrow">Methodology</span>
+        <h1>How the estimates work</h1>
+        <p class="lead">
+          Path to C turns your EPC into a plan you can act on, and it is honest about how sure it
+          can be. Here is exactly how.
+        </p>
+
+        <h2>1. Your certificate is the starting point</h2>
+        <p>
+          We fetch your EPC from the government's Energy Performance of Buildings Register. Every
+          domestic EPC lists recommended improvements in a fixed order. For each step it prints the
+          rating the home would reach <em>after that step and all earlier ones</em>. Those figures
+          are calculated by accredited assessment software for your specific home, so they are the
+          most property-specific numbers available.
+        </p>
+        <p>
+          From the step-by-step ratings we work out how many points each measure adds in the
+          certificate's order. A step from 61 to 68, for example, adds 7 points.
+        </p>
+
+        <h2>2. We test every combination</h2>
+        <p>
+          A certificate usually recommends between three and eight measures. With so few, we can
+          check every combination rather than guess. That's up to a million for the largest
+          certificates, in a fraction of a second in your browser. For each combination we
+          estimate the final rating, the cost, how much counts towards the cap, and the chance of
+          reaching C. We show you:
+        </p>
+        <ul>
+          <li>the <strong>cheapest</strong> combination that meets your chosen chance of C (80% by default);</li>
+          <li>a <strong>safer</strong> combination with at least a 95% chance, if it is different;</li>
+          <li>
+            when reaching C costs more than your cap, the combination <strong>within the cap</strong>
+            with the best chance.
+          </li>
+        </ul>
+        <p>Only one main heating system can be in a plan, and only one type of glazing.</p>
+
+        <h2>3. We are honest about uncertainty</h2>
+        <p>
+          A plan is an estimate. Two things can make the real rating differ from it:
+        </p>
+        <ul>
+          <li>
+            <strong>Reassessment variation.</strong> A new EPC uses a fresh survey, and assessors can
+            record the same home differently. We assume a new assessment varies around the modelled
+            rating with a standard deviation of 3 points. This figure is provisional until we finish
+            measuring it from homes with repeat EPCs.
+          </li>
+          <li>
+            <strong>Out-of-order measures.</strong> The printed ratings assume the measures are done
+            in the listed order. If a plan skips an earlier step, the later steps' effects are less
+            certain, so we add extra uncertainty (20% of the measure's effect, at least ¾ of a
+            point). Skipping earlier fabric measures usually makes later heating upgrades worth
+            <em>more</em>, so this tends to be cautious.
+          </li>
+        </ul>
+        <p>
+          We model the final rating as a normal distribution and report the chance it is 68.5 or
+          more, which rounds to 69, the bottom of band C. That's why plans aim a few points above
+          the line.
+        </p>
+
+        <h2>4. Costs</h2>
+        <ul>
+          <li><strong>Your quotes</strong> always win. Enter them against each measure.</li>
+          <li>
+            Otherwise we use the <strong>indicative cost range on your EPC</strong>. These are typical
+            installed costs, before grants and excluding extras such as scaffolding or redecorating.
+          </li>
+          <li>
+            If the EPC gives no cost, we use a typical range. These draw on the government's 2026
+            impact assessment (2020 prices) and the ranges commonly shown on EPCs, and the plan
+            labels them as "typical cost".
+          </li>
+          <li>
+            Every works plan includes a new EPC afterwards (£60–£120). You need it to record the new
+            rating, and it counts towards the cap.
+          </li>
+          <li>
+            Spend on fossil-fuel heating (e.g. a new gas boiler) is excluded from the cap. The Boiler
+            Upgrade Scheme grant is netted off heat pump costs and is not counted towards the cap.
+          </li>
+        </ul>
+
+        <h2>What we do not model</h2>
+        <ul>
+          <li>
+            The new Home Energy Model metrics, which aren't on EPCs yet. Plans target today's rating
+            and the route that locks in compliance by 30 September 2029.
+          </li>
+          <li>Your eligibility for grants other than the Boiler Upgrade Scheme, which depends on your tenant's circumstances.</li>
+          <li>Measures your assessor did not recommend.</li>
+          <li>Building regulations, planning or listed-building constraints beyond simple prompts.</li>
+        </ul>
+
+        <h2>What's next</h2>
+        <p>
+          We are building a data model from the register's millions of certificates. It will
+          calibrate the uncertainty figures with real repeat assessments, estimate effects for
+          measures used out of order, and show how similar homes reached C. When it ships, this
+          page will report its accuracy on held-out data.
+        </p>
+
+        <h2>Open source</h2>
+        <p>
+          All the planning logic is public and covered by automated tests. You can read it, check
+          it, and tell us if something looks wrong:
+          <a href="https://github.com/fahmi-alshahabi/path-to-c" rel="noopener">source code on GitHub</a>.
+        </p>
+      </article>
+    </main>
+    <!-- include:footer -->
+  </body>
+</html>

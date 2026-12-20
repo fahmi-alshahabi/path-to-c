@@ -1,0 +1,138 @@
+import "./site";
+import { isBand } from "../core/bands";
+import { normalisePostcode } from "../core/postcode";
+import { ApiError, type SearchHit, searchPostcode } from "./api";
+import { formatDate } from "./format";
+
+const form = document.querySelector<HTMLFormElement>("#search-form");
+const input = document.querySelector<HTMLInputElement>("#postcode");
+const button = document.querySelector<HTMLButtonElement>("#search-button");
+const errorEl = document.querySelector<HTMLParagraphElement>("#postcode-error");
+const statusEl = document.querySelector<HTMLDivElement>("#search-status");
+const resultsEl = document.querySelector<HTMLUListElement>("#search-results");
+
+let controller: AbortController | null = null;
+
+function showError(message: string | null): void {
+  if (!errorEl || !input) return;
+  errorEl.textContent = message ?? "";
+  errorEl.hidden = message === null;
+  input.setAttribute("aria-invalid", message === null ? "false" : "true");
+}
+
+function setStatus(nodes: Array<Node | string>): void {
+  statusEl?.replaceChildren(...nodes);
+}
+
+function paragraph(text: string, className = "hint"): HTMLParagraphElement {
+  const p = document.createElement("p");
+  p.className = className;
+  p.textContent = text;
+  return p;
+}
+
+function link(text: string, href: string): HTMLAnchorElement {
+  const a = document.createElement("a");
+  a.href = href;
+  a.textContent = text;
+  return a;
+}
+
+function renderResults(hits: SearchHit[], postcode: string): void {
+  if (!resultsEl) return;
+  resultsEl.replaceChildren();
+  if (hits.length === 0) {
+    resultsEl.hidden = true;
+    const p = paragraph(
+      `No certificates found for ${postcode}. Check the postcode, or the property may never have had an EPC. `,
+    );
+    p.append(link("Try the example plan", "/plan/?example=terrace"), ".");
+    setStatus([p]);
+    return;
+  }
+  setStatus([
+    paragraph(
+      `${hits.length} ${hits.length === 1 ? "property" : "properties"} with an EPC at ${postcode}. Choose yours:`,
+    ),
+  ]);
+  for (const hit of hits) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.className = "result";
+    a.href = `/plan/?cert=${encodeURIComponent(hit.certificateNumber)}`;
+
+    const band = document.createElement("span");
+    band.className = "band";
+    band.dataset.band = hit.band && isBand(hit.band) ? hit.band : "unknown";
+    band.textContent = hit.band ?? "?";
+    band.setAttribute("aria-label", `Band ${hit.band ?? "unknown"}`);
+
+    const text = document.createElement("span");
+    text.className = "result__address";
+    text.textContent = hit.address;
+    const meta = document.createElement("span");
+    meta.className = "result__meta";
+    meta.textContent = ` EPC lodged ${formatDate(hit.lodgedOn)}`;
+    text.append(document.createElement("br"), meta);
+
+    a.append(band, text);
+    li.append(a);
+    resultsEl.append(li);
+  }
+  const notice = document.createElement("li");
+  notice.className = "hint small";
+  notice.append(
+    "Addresses © Ordnance Survey and Royal Mail. ",
+    link("Copyright notice", "/data-licence/"),
+    ".",
+  );
+  resultsEl.append(notice);
+  resultsEl.hidden = false;
+}
+
+async function search(raw: string): Promise<void> {
+  const postcode = normalisePostcode(raw);
+  if (!postcode) {
+    showError("Enter a full UK postcode, like BS1 4DJ.");
+    input?.focus();
+    return;
+  }
+  showError(null);
+  if (input) input.value = postcode;
+  controller?.abort();
+  controller = new AbortController();
+  if (button) button.disabled = true;
+  if (resultsEl) resultsEl.hidden = true;
+  setStatus([paragraph("Searching the EPC register…")]);
+
+  const url = new URL(window.location.href);
+  url.searchParams.set("postcode", postcode);
+  window.history.replaceState(null, "", url);
+
+  try {
+    const response = await searchPostcode(postcode, controller.signal);
+    renderResults(response.results, response.postcode);
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") return;
+    const message =
+      error instanceof ApiError && error.code === "not_configured"
+        ? "Live EPC lookup isn't switched on yet. "
+        : `${error instanceof ApiError ? error.message : "Something went wrong."} `;
+    const p = paragraph(message, "error-text");
+    p.append(link("See an example plan instead", "/plan/?example=terrace"), ".");
+    setStatus([p]);
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+form?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  void search(input?.value ?? "");
+});
+
+const initial = new URL(window.location.href).searchParams.get("postcode");
+if (initial && input) {
+  input.value = initial;
+  void search(initial);
+}

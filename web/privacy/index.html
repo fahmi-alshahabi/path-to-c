@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy | Path to C</title>
+    <meta name="description" content="Path to C collects as little as possible: no accounts, no tracking cookies, no stored searches." />
+    <meta name="theme-color" content="#0d5c3c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/client/site.ts"></script>
+  </head>
+  <body>
+    <!-- include:header -->
+    <main id="main" class="section">
+      <article class="container container--narrow prose">
+        <span class="eyebrow">Last updated 20 December 2026</span>
+        <h1>Privacy</h1>
+        <p class="lead">
+          Path to C is designed to work without knowing who you are. There are no accounts, no
+          tracking cookies and no advertising.
+        </p>
+
+        <h2>What happens when you search</h2>
+        <ul>
+          <li>
+            Your postcode or certificate number is sent to our server and passed to the government's
+            Energy Performance of Buildings Register to fetch public EPC data. We don't store your
+            searches.
+          </li>
+          <li>
+            EPC data is public. Responses may be cached for up to a week to reduce load on the
+            register. A cache entry holds the public certificate, not who asked for it.
+          </li>
+          <li>
+            Your plan is worked out in your browser. Settings such as your property value, quotes
+            and completed measures stay in your browser's address bar. They are never sent to us.
+          </li>
+        </ul>
+
+        <h2>Technical logs</h2>
+        <p>
+          To keep the service reliable we log basic request details: the time, the API route, the
+          response status, how long it took, and the first half of the postcode (for example
+          "BS1"). We never log full postcodes, addresses or certificate details. Our host,
+          Cloudflare, processes IP addresses to deliver the site, apply rate limits and block
+          abuse. Logs are kept for a short period.
+        </p>
+
+        <h2>Cookies</h2>
+        <p>Path to C sets no cookies.</p>
+
+        <h2>Your rights</h2>
+        <p>
+          Because we don't keep personal data about you, there is normally nothing to access or
+          delete. If you have a question, please open an issue on our
+          <a href="https://github.com/fahmi-alshahabi/path-to-c/issues" rel="noopener">GitHub page</a>.
+          You can also complain to the Information Commissioner's Office (ico.org.uk).
+        </p>
+      </article>
+    </main>
+    <!-- include:footer -->
+  </body>
+</html>

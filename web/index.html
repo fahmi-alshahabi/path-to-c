@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Path to C: the cheapest realistic route to EPC C for your rental</title>
+    <meta
+      name="description"
+      content="Free, independent planner for landlords in England and Wales. Uses your property's own EPC to find the cheapest set of upgrades likely to reach band C, so you can lock in compliance by 30 September 2029."
+    />
+    <meta property="og:title" content="Path to C: the cheapest realistic route to EPC C" />
+    <meta
+      property="og:description"
+      content="Free, independent EPC C planner for landlords. Honest odds, the £10,000 cap and exemptions worked out for you."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0d5c3c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/client/home.ts"></script>
+  </head>
+  <body>
+    <!-- include:header -->
+    <main id="main">
+      <section class="hero">
+        <div class="container hero__inner">
+          <div>
+            <span class="eyebrow">For landlords in England and Wales</span>
+            <h1>The cheapest realistic route to EPC&nbsp;C for your rental</h1>
+            <p class="lead">
+              Path to C reads your property's own energy certificate and finds the lowest-cost set
+              of upgrades that is likely to reach band C. It shows honest odds, and works out the
+              £10,000 cap and exemptions for you.
+            </p>
+          </div>
+
+          <div class="card stack stack--sm">
+            <h2 class="mt-0">Find your certificate</h2>
+            <form class="search-form" id="search-form" novalidate>
+              <div class="field">
+                <label class="label" for="postcode">Your rental's postcode</label>
+                <input
+                  class="input"
+                  id="postcode"
+                  name="postcode"
+                  type="text"
+                  inputmode="text"
+                  autocomplete="postal-code"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  placeholder="e.g. BS1 4DJ"
+                  aria-describedby="postcode-hint postcode-error"
+                  required
+                />
+              </div>
+              <button class="button" type="submit" id="search-button">Find my EPC</button>
+            </form>
+            <p class="hint" id="postcode-hint">
+              Free, no sign-up. We don't keep your search.
+              <a href="/plan/?example=terrace">See an example plan</a>.
+            </p>
+            <p class="error-text" id="postcode-error" role="alert" hidden></p>
+            <div id="search-status" aria-live="polite"></div>
+            <ul class="results" id="search-results" hidden></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container stack stack--lg">
+          <h2>Why 30 September 2029 matters</h2>
+          <div class="facts">
+            <div class="fact">
+              <div class="fact__value">30 Sep 2029</div>
+              <div class="fact__label">Last day to lock in C on today's rating</div>
+              <p class="fact__text">
+                An EPC showing band C, lodged by this date, counts as compliant until it expires.
+                That can be up to 10 years.
+              </p>
+            </div>
+            <div class="fact">
+              <div class="fact__value">1 Oct 2030</div>
+              <div class="fact__label">Every private tenancy must comply</div>
+              <p class="fact__text">
+                After that, homes below the standard can't be let without a registered exemption.
+                Fines go up to £30,000 per property.
+              </p>
+            </div>
+            <div class="fact">
+              <div class="fact__value">£10,000</div>
+              <div class="fact__label">Maximum you're required to spend</div>
+              <p class="fact__text">
+                Per property, including VAT. Homes worth less than £100,000 have a lower cap. Spend
+                since 1 October 2025 counts.
+              </p>
+            </div>
+          </div>
+          <p class="muted small">
+            Based on the government's January 2026 response. The regulations still need
+            Parliamentary approval. <a href="/rules/">Read the rules in plain English</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="container stack stack--lg">
+          <h2>How it works</h2>
+          <ol class="steps">
+            <li>
+              <h3>Find your certificate</h3>
+              <p class="muted">
+                Enter the postcode and pick the address. We fetch the EPC from the official
+                register.
+              </p>
+            </li>
+            <li>
+              <h3>See your cheapest likely route</h3>
+              <p class="muted">
+                We test every combination of the measures your EPC recommends, then show the
+                cheapest one that is likely to reach C, and a safer option too.
+              </p>
+            </li>
+            <li>
+              <h3>Act with confidence</h3>
+              <p class="muted">
+                Tick off work you've already done, add your quotes, check grants, and book a new EPC
+                before the deadline.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container split">
+          <div class="stack">
+            <h2>Built to be trusted</h2>
+            <ul class="checklist">
+              <li>
+                <strong>Independent.</strong> No installer referrals and no commission, so there's
+                no reason to oversell you work.
+              </li>
+              <li>
+                <strong>Honest about uncertainty.</strong> Two assessments of the same home rarely
+                agree exactly, so every plan shows its chance of reaching C.
+              </li>
+              <li>
+                <strong>Private.</strong> No accounts, no tracking cookies, and we don't store what
+                you look up.
+              </li>
+              <li>
+                <strong>Open.</strong> The methodology is published and the source code is public.
+              </li>
+            </ul>
+          </div>
+          <div class="faq">
+            <h2 class="visually-hidden">Common questions</h2>
+            <details>
+              <summary>Is this an official government tool?</summary>
+              <p>
+                No. Path to C is independent. It uses the official EPC register's open data and
+                follows the rules the government published in January 2026.
+              </p>
+            </details>
+            <details>
+              <summary>Does a plan guarantee my property will reach C?</summary>
+              <p>
+                No. Only a new assessment by an accredited energy assessor can confirm the rating.
+                That's why each plan shows a probability, and why we suggest aiming a few points
+                above the line.
+              </p>
+            </details>
+            <details>
+              <summary>What if reaching C costs more than £10,000?</summary>
+              <p>
+                You're not required to spend more than the cap. Path to C shows the best-value
+                measures within your cap and explains the cost cap exemption, which lasts 10 years.
+              </p>
+            </details>
+            <details>
+              <summary>Does a new gas boiler count towards the cap?</summary>
+              <p>
+                No. Spend on fossil-fuel heating doesn't count towards the £10,000, even though it
+                can raise the rating. Path to C tracks this for you.
+              </p>
+            </details>
+            <details>
+              <summary>What about the new EPC metrics?</summary>
+              <p>
+                Reformed EPCs will add new metrics. If your home reaches C on today's rating by 30
+                September 2029, you're covered until that EPC expires. After the cut-off, the new
+                metrics apply. <a href="/rules/">More on the two routes</a>.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- include:footer -->
+  </body>
+</html>

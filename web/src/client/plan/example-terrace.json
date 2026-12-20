@@ -1,0 +1,79 @@
+{
+  "data": {
+    "certificate_number": "0000-1111-2222-3333-4444",
+    "address_line_1": "12 Example Terrace",
+    "post_town": "Bristol",
+    "postcode": "BS0 0XX",
+    "uprn": 100000000001,
+    "registration_date": "2024-03-14",
+    "energy_rating_current": 58,
+    "energy_rating_potential": 85,
+    "current_energy_efficiency_band": "D",
+    "potential_energy_efficiency_band": "B",
+    "dwelling_type": "Mid-terrace house",
+    "total_floor_area": 82,
+    "tenure": 3,
+    "sap_version": 10.2,
+    "schema_type": "RdSAP-Schema-21.0.1",
+    "sap_energy_source": { "mains_gas": "Y" },
+    "walls": [{ "description": { "value": "Solid brick, as built, no insulation (assumed)" } }],
+    "roofs": [{ "description": { "value": "Pitched, 50 mm loft insulation" } }],
+    "floors": [{ "description": { "value": "Suspended, no insulation (assumed)" } }],
+    "window": { "description": { "value": "Mostly double glazing" } },
+    "main_heating": [{ "description": { "value": "Boiler and radiators, mains gas" } }],
+    "main_heating_controls": [{ "description": { "value": "Programmer, no room thermostat" } }],
+    "hot_water": { "description": { "value": "From main system" } },
+    "lighting": { "description": { "value": "Low energy lighting in 80% of fixed outlets" } },
+    "suggested_improvements": [
+      {
+        "sequence": 1,
+        "indicative_cost": "£100 - £350",
+        "typical_saving": 61,
+        "improvement_details": { "improvement_number": 5 },
+        "energy_performance_rating": 61
+      },
+      {
+        "sequence": 2,
+        "indicative_cost": "£4,000 - £14,000",
+        "typical_saving": 320,
+        "improvement_details": { "improvement_number": 7 },
+        "energy_performance_rating": 68
+      },
+      {
+        "sequence": 3,
+        "indicative_cost": "£800 - £1,200",
+        "typical_saving": 74,
+        "improvement_details": { "improvement_number": 57 },
+        "energy_performance_rating": 70
+      },
+      {
+        "sequence": 4,
+        "indicative_cost": "£80 - £120",
+        "typical_saving": 22,
+        "improvement_details": { "improvement_number": 10 },
+        "energy_performance_rating": 71
+      },
+      {
+        "sequence": 5,
+        "indicative_cost": "£350 - £450",
+        "typical_saving": 58,
+        "improvement_details": { "improvement_number": 12 },
+        "energy_performance_rating": 73
+      },
+      {
+        "sequence": 6,
+        "indicative_cost": "£2,200 - £3,000",
+        "typical_saving": 190,
+        "improvement_details": { "improvement_number": 20 },
+        "energy_performance_rating": 79
+      },
+      {
+        "sequence": 7,
+        "indicative_cost": "£3,500 - £5,500",
+        "typical_saving": 330,
+        "improvement_details": { "improvement_number": 34 },
+        "energy_performance_rating": 85
+      }
+    ]
+  }
+}
