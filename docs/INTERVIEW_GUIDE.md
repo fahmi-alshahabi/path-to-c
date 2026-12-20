@@ -71,14 +71,29 @@ The bulk file is a 20 GB zip. I read its central directory with an HTTP range re
 **How do you know the Python and TypeScript agree?**
 Contract tests: both test suites parse the same fixture files and assert the same step uplifts. The measure-code table is a single JSON file that both languages read.
 
+**How do you know the planner is accurate?**
+I backtested it against real outcomes. In the register I found homes with two RdSAP 10 certificates where some recommendations disappeared from the second one. That means those measures were installed. I kept only pairs where nothing else recorded changed: 587 of 1,733. The *production* planner forecast each second rating from the first certificate and the installed steps.
+- For steps done in the certificate's order (143 homes), the median error was 1 point, and 94% of outcomes fell inside the 90% interval.
+- The Brier score for "reaches C" was 0.096, against 0.195 for a constant base-rate forecast.
+- The reliability table shows it never over-promised: all 25 homes forecast at 80–95% reached C.
+
+**Why a quarter of the slope, not the fitted best?**
+The cross-sectional slope (about −0.5 points of boiler uplift per SAP point) compares *different* homes, so it overstates the within-home effect. On out-of-order heating pairs, mean error was +1.5 with no shift, 0.0 at 0.25 and −1.4 at 0.5. A share of 0.5 had a slightly lower MAE (5.1 against 5.3), but it over-promises. For a compliance tool, a too-high forecast costs a landlord a failed EPC and a fine risk, while a too-low one costs an unnecessary £100 measure. I chose by an asymmetric loss, not raw MAE. I'd also flag that n = 28 is small, so this is a modest, evidence-checked correction.
+
+**What surprised you in the backtest?**
+Solar PV. Homes whose only recorded change was the recommended PV gained a median of 14 points, against 6 on the certificate's step (n = 252). I parsed the installed kWp from the raw JSON to test the obvious explanation, bigger systems, and it didn't hold: the median was 2.8 kWp. A regression gives about 3.7 points per kWp plus 5 unexplained points. So I didn't change the model. I surfaced the evidence next to PV and told landlords to ask installers for a predicted rating. Model it only when you can explain it.
+
+**What could bias the backtest?**
+Selection: post-works EPCs are often grant-scheme jobs, sometimes lodged by the same assessor, so errors look smaller than for a fresh assessor. Installation is also inferred from recommendations disappearing. I report all-pairs numbers alongside the strict ones so the filter's effect is visible.
+
 ### Quality, security and operations
 
 **How is it tested?**
-- About 160 Vitest unit, worker and page tests;
-- 32 Playwright tests on desktop and mobile;
-- axe WCAG 2.1 AA checks on every page;
-- 24+ pytest tests, plus strict mypy;
-- a post-deploy smoke test.
+- About 210 Vitest tests: unit, property-based, worker and page tests. One checks that the generated guide pages still match the data;
+- 40 Playwright tests on desktop and mobile;
+- axe WCAG 2.1 AA checks on every page type;
+- 50 pytest tests, plus strict mypy;
+- a post-deploy smoke test, including the sitemap.
 
 **What did CI catch?**
 - A missing import attribute that Node's native ESM loader needs for JSON imports.
@@ -98,7 +113,7 @@ Structured JSON logs with request IDs, Workers Observability, `/api/health`, and
 
 **What would you do next?**
 1. A custom domain, so the Cache API works and the site looks more trustworthy.
-2. Use the measure-uplift slopes to adjust out-of-sequence uplifts rather than only widening uncertainty.
+2. Re-run the backtest as the register grows, to firm up the out-of-order correction (only 28 heating pairs today).
 3. Portfolio mode and the paid report.
 4. Model the new Home Energy Model metrics once reformed EPCs exist.
 
@@ -106,5 +121,6 @@ Structured JSON logs with request IDs, Workers Observability, `/api/health`, and
 
 1. **Ambiguity:** choosing a product from 12 ideas with a weighted scorecard, and killing the first favourite (visa sponsors) when research showed more than ten competitors.
 2. **Data-driven correction:** the P(C) objective bug found with real certificates.
-3. **Engineering under constraints:** a 20 GB dataset handled with range requests and streaming on a laptop, at £0.
-4. **Quality:** CI catching platform-dependent failures, and making tests deterministic.
+3. **Validating a model against reality:** the before/after backtest. Choosing the correction by asymmetric loss rather than the best MAE. Declining to "fix" solar PV until the cause is understood.
+4. **Engineering under constraints:** a 20 GB dataset handled with range requests and streaming on a laptop, at £0.
+5. **Quality:** CI catching platform-dependent failures, and making tests deterministic.

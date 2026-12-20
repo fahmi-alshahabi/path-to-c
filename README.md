@@ -4,7 +4,7 @@
 
 **The cheapest realistic route to EPC band C for a rental home in England or Wales.** Free and independent, with no sign-up.
 
-**Live: <https://path-to-c.path-to-c-web.workers.dev>** · [Example plan](https://path-to-c.path-to-c-web.workers.dev/plan/?example=terrace) · [Data insights](https://path-to-c.path-to-c-web.workers.dev/insights/)
+**Live: <https://path-to-c.path-to-c-web.workers.dev>** · [Example plan](https://path-to-c.path-to-c-web.workers.dev/plan/?example=terrace) · [Data insights](https://path-to-c.path-to-c-web.workers.dev/insights/) · [Guides by property type](https://path-to-c.path-to-c-web.workers.dev/guides/)
 
 From 1 October 2030, every private tenancy must meet a higher energy-efficiency standard. A home rated **C on today's EPC rating, on an EPC lodged by 30 September 2029,** counts as compliant until that EPC expires. Path to C reads the property's own EPC from the government register, tests every combination of the measures the assessor recommended, and shows the **cheapest plan that is likely to reach C**. It also covers:
 
@@ -61,7 +61,7 @@ From 1,126,300 certificates lodged in 2025–26, and the production planner run 
 | Document | What it covers |
 |---|---|
 | [Architecture](docs/ARCHITECTURE.md) | How the system fits together |
-| [Decision records](docs/DECISIONS.md) | 10 design decisions and their trade-offs |
+| [Decision records](docs/DECISIONS.md) | 11 design decisions and their trade-offs |
 | [Regulations](docs/REGULATIONS.md) | The rules the planner implements |
 | [Data report](docs/DATA_REPORT.md) | The study's method, numbers and limitations |
 | [Deployment](docs/DEPLOYMENT.md) | Deploying, rolling back and free-plan limits |
@@ -100,7 +100,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\dev.ps1
 
 Then open <http://127.0.0.1:8787/plan/?example=terrace>. For live postcode lookups, save a GOV.UK EPC API token in `.secrets/epc_api_token.txt`, which is git-ignored.
 
-## Tests (220 automated)
+## Tests (298 automated)
 
 Run the web suites with:
 
@@ -114,14 +114,15 @@ Run the pipeline suite with:
 cd pipeline; pytest -q
 ```
 
-- **162 Vitest tests:**
+- **208 Vitest tests:**
   - domain logic, checked against the government's own sample certificates;
-  - the optimiser, compared with brute force on 300 random cases (fast-check);
+  - the optimiser, compared with brute force on 300 random cases (fast-check), plus a property test that the out-of-order correction never overshoots the certificate's own path;
   - the Worker: validation, error mapping, rate limiting, and a test that no full postcode or token is ever logged;
-  - every page: CSP compliance, encoding and metadata.
-- **34 Playwright tests** on desktop and mobile: search, planner, quotes, errors, print, small screens under a wide-font stress test, and **axe WCAG 2.1 AA** checks on all 8 pages.
-- **24 pytest tests:** cross-language contract tests ensuring Python reads certificates exactly as the web app does.
+  - every page: CSP compliance, encoding and metadata. The generated guide pages must match the data they were built from.
+- **40 Playwright tests** on desktop and mobile: search, planner, quotes, errors, print, small screens under a wide-font stress test, and **axe WCAG 2.1 AA** checks on 11 pages.
+- **50 pytest tests:** cross-language contract tests ensuring Python reads certificates exactly as the web app does, solar PV parsing, before/after pair detection, and the guide aggregates.
 - **Post-deploy smoke test:** `node web/scripts/smoke.mjs <url>`.
+- **Model backtest:** `web/scripts/backtest.ts` scores the production planner against 587 real before/after EPCs ([data report §5](docs/DATA_REPORT.md#5-backtest-does-the-planner-predict-the-next-epc)).
 
 ## Data and licences
 

@@ -50,7 +50,8 @@ The success bar of **£10** is plausible within the first two months, *if* the p
 1. **Data posts on LinkedIn, weekly, about 20 minutes each.** Each one shares a real number from the study ("X% of private rentals below C could reach it within the cap"), a chart or screenshot, and the link. This also builds your profile with UK employers.
 2. **r/uklandlords and r/HousingUK.** Post value first: the insight, how it was worked out, and a request for feedback. Read each subreddit's self-promotion rules first.
 3. **Property118 forum and landlord Facebook groups.** These are the same people, slightly older. Answer existing "how do I get to EPC C?" threads with a genuinely useful reply and the link.
-4. **SEO.** The rules page targets "EPC C 2030 rules", "EPC C by 2029" and "does a new boiler count towards the £10,000 cap". Next, add property-type guides such as "Getting a 1930s semi to EPC C", built from the study's numbers.
+4. **SEO.** The rules page targets "EPC C 2030 rules", "EPC C by 2029" and "does a new boiler count towards the £10,000 cap". Six **property-type guides** are live at `/guides/` (terraced, semi-detached, detached, flat, maisonette, bungalow), each with its own numbers by construction era. They are generated from the study by `web/scripts/build-guides.ts`. The build emits `sitemap.xml`, and `robots.txt` points to it.
+   🧑 **Owner, about 10 minutes:** add the site to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters), then submit `https://path-to-c.path-to-c-web.workers.dev/sitemap.xml`. Choose the "URL prefix" property and the "HTML tag" verification method, then paste the tag's `content` value to Claude. Claude will add it to the home page, redeploy, and you click Verify.
 5. **Local press and newsletters.** "X% of rentals in Bristol are below C" is a local story. Pitch it to the Bristol Post or Bristol24/7, and to landlord association newsletters. A pitch costs only an email.
 6. **Letting agents.** Email ten local agents with an offer: a free tool their landlords can use, with no catch.
 
@@ -58,7 +59,8 @@ The success bar of **£10** is plausible within the first two months, *if* the p
 
 | Week | Action |
 |---|---|
-| 1 | Make the repo public. Post the LinkedIn launch post and the Reddit feedback post (drafts below). |
+| 1 | ~~Make the repo public~~ (done). Post the LinkedIn launch post and the Reddit feedback post (drafts below). Submit the sitemap to Google and Bing. |
+| 2 | Post the backtest data post (draft below). It's the strongest CV story. |
 | 2–4 | One data post a week. Reply to every comment. Note every feature request in GitHub Issues. |
 | 5 | Decide on the paid report: build it if there are 100 or more plans a week (Cloudflare metrics). Otherwise, improve SEO pages first. |
 | 6–12 | Keep the weekly posts going. Do one press pitch and one letting-agent outreach batch. |
@@ -87,6 +89,23 @@ The success bar of **£10** is plausible within the first two months, *if* the p
 > 👉 https://path-to-c.path-to-c-web.workers.dev
 >
 > If you're a landlord or letting agent, I'd love your feedback. #EPC #Landlords #NetZero #PropTech
+
+### LinkedIn, data post: "I tested my planner against reality"
+
+> Forecasts are easy. Checking them is the interesting part.
+>
+> Path to C forecasts what a rental's next EPC will say after specific upgrades. So I went back to the government's EPC register (1.1 million certificates from 2025–26). There I found 587 homes with two EPCs where some recommended measures disappeared between them, meaning they were installed, and nothing else recorded changed. I gave my planner each home's first certificate and the works done, then compared its forecast with the real next EPC.
+>
+> 📏 Works done in the certificate's order (143 homes): the median error was 1 SAP point, and 94% landed inside the planner's 90% range.
+> ✅ It never over-promised. All 25 homes it gave an 80–95% chance of band C reached C.
+> ☀️ The surprise: solar PV added a median of 14 points on the next EPC, against 6 on the certificate's own estimate (252 homes).
+>
+> The backtest also settled a modelling question: how much to correct for diminishing returns when upgrades are done out of order. Applying a quarter of the effect seen across homes removed the bias. Half looked slightly better on average error but over-promised, and over-promising is the expensive mistake in a compliance tool.
+>
+> Method, code and caveats are all public: https://github.com/fahmi-alshahabi/path-to-c/blob/main/docs/DATA_REPORT.md
+> Free planner: https://path-to-c.path-to-c-web.workers.dev
+>
+> #DataScience #EPC #Landlords #Python #TypeScript
 
 ### Reddit, r/uklandlords (feedback post)
 

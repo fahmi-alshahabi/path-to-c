@@ -22,6 +22,9 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from pathtoc import guides
+from pathtoc.guides import dwelling_group, era
+
 FEATURES = [
     "dwelling_type", "walls", "roof", "floor", "windows", "main_heating",
     "heating_controls", "hot_water", "lighting", "secondary_heating",
@@ -213,6 +216,8 @@ def rental_snapshots(
                 "sapCurrent": float(row["sap_current"]),
                 "lodgedOn": pd.Timestamp(row["lodged_on"]).strftime("%Y-%m-%d"),
                 "dwellingType": row["dwelling_type"],
+                "group": dwelling_group(row["dwelling_type"]),
+                "era": era(row.get("construction_age_band")),
                 "recommendations": [_recommendation(r) for r in recs.to_dict("records")],
             }
         )
@@ -274,6 +279,7 @@ def run(
     uplifts.to_csv(out_dir / "measure-uplifts.csv", index=False)
     if slopes_path is not None:
         slopes_path.write_text(json.dumps(uplift_slopes(uplifts), indent=2) + "\n", newline="\n")
+    summary["guide_groups"] = guides.run(certs, steps, out_dir / "guides-profile.json")
     snapshots = rental_snapshots(certs, steps, snapshot_limit)
     (out_dir / "rental-snapshots.json").write_text(json.dumps(snapshots))
     summary["snapshots_exported"] = len(snapshots)

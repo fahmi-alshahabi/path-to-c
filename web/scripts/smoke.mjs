@@ -39,21 +39,34 @@ await check("home page + security headers", async () => {
 });
 
 await check("static pages", async () => {
-  for (const path of [
+  const paths = [
     "/plan/",
     "/rules/",
     "/insights/",
+    "/guides/",
+    "/guides/terraced-house/",
+    "/guides/flat/",
     "/methodology/",
     "/privacy/",
     "/terms/",
     "/data-licence/",
-  ]) {
+  ];
+  for (const path of paths) {
     const res = await fetch(`${base}${path}`);
     assert(res.status === 200, `${path} → ${res.status}`);
   }
   const missing = await fetch(`${base}/definitely-not-a-page`);
   assert(missing.status === 404, `404 page returned ${missing.status}`);
-  return "7 pages 200, unknown path 404";
+  return `${paths.length} pages 200, unknown path 404`;
+});
+
+await check("sitemap", async () => {
+  const res = await fetch(`${base}/sitemap.xml`);
+  assert(res.status === 200, `sitemap.xml → ${res.status}`);
+  const xml = await res.text();
+  const urls = xml.match(/<loc>/g)?.length ?? 0;
+  assert(xml.includes("/guides/terraced-house/"), "sitemap is missing the guides");
+  return `${urls} URLs`;
 });
 
 await check("api health", async () => {

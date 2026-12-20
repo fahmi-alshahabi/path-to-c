@@ -1,0 +1,52 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  GROUP_COPY,
+  type GroupProfile,
+  type GroupSimulation,
+  renderGuide,
+  renderIndex,
+} from "../scripts/guides";
+
+const root = join(import.meta.dirname, "..", "..");
+const profiles = JSON.parse(
+  readFileSync(join(root, "data", "study", "guides-profile.json"), "utf8"),
+) as GroupProfile[];
+const sims = (
+  JSON.parse(readFileSync(join(root, "data", "study", "simulation.json"), "utf8")) as {
+    byGroup: GroupSimulation[];
+  }
+).byGroup;
+const guidesDir = join(import.meta.dirname, "..", "guides");
+const read = (...parts: string[]) => readFileSync(join(guidesDir, ...parts), "utf8");
+
+describe("property-type guides", () => {
+  it("covers every property type with copy and data", () => {
+    expect(profiles.map((p) => p.group).sort()).toEqual(Object.keys(GROUP_COPY).sort());
+    for (const p of profiles) expect(sims.some((s) => s.group === p.group)).toBe(true);
+  });
+
+  it.each(profiles.map((p) => [p.group, p]))(
+    "the committed %s guide matches the data (run scripts/build-guides.ts)",
+    (group, profile) => {
+      const sim = sims.find((s) => s.group === group) as GroupSimulation;
+      expect(existsSync(join(guidesDir, String(group), "index.html"))).toBe(true);
+      expect(read(String(group), "index.html")).toBe(
+        renderGuide(profile as GroupProfile, sim, sims),
+      );
+    },
+  );
+
+  it("the committed guides index matches the data", () => {
+    expect(read("index.html")).toBe(renderIndex(profiles, sims));
+  });
+
+  it("says plainly which type is hardest to get to C within the cap", () => {
+    const hardest = [...sims].sort((a, b) => a.shareWithinCap - b.shareWithinCap)[0];
+    const page = read(hardest?.group ?? "", "index.html");
+    expect(page).toContain("lowest share of any property type");
+    const others = sims.filter((s) => s.group !== hardest?.group);
+    for (const s of others) expect(read(s.group, "index.html")).not.toContain("lowest share");
+  });
+});

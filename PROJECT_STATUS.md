@@ -1,7 +1,7 @@
 # PROJECT_STATUS: Path to C
 
 > Living handover file. Read this first when resuming, and update it at every milestone.
-> Last updated: 2026-12-20 (end of session 1)
+> Last updated: 2026-12-20 (session 2: backtest, model correction, guides)
 
 ## One-line summary
 
@@ -23,13 +23,16 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 
 | Area | Status |
 |---|---|
-| Live site (Cloudflare Workers, free plan) | ✅ Deployed; smoke test 6/6 |
+| Live site (Cloudflare Workers, free plan) | ✅ Deployed; smoke test passing (now includes the guides and the sitemap) |
 | Live EPC lookup | ✅ Token stored as a Worker secret |
 | GitHub repo, CI (web and pipeline jobs), Dependabot | ✅ |
-| Tests | ✅ 162 Vitest, 34 Playwright (desktop and mobile, axe WCAG 2.1 AA), 24 pytest |
+| Tests | ✅ 208 Vitest, 40 Playwright (desktop and mobile, axe WCAG 2.1 AA), 50 pytest |
 | Data study (1.1M certificates) | ✅ docs/DATA_REPORT.md, /insights/ page |
-| Docs | ✅ README, ARCHITECTURE, DECISIONS, REGULATIONS, DATA_REPORT, DEPLOYMENT, MAINTENANCE, GROWTH, INTERVIEW_GUIDE, WALKTHROUGH, CV |
-| CI on final commit | ✅ Both jobs green (52ebe9e) |
+| **Model backtest** (587 real before/after EPCs) | ✅ In-order median error 1 point; 94% inside the 90% range; Brier 0.096 against 0.195 (DATA_REPORT §5) |
+| **Out-of-order correction** | ✅ 0.25 × measured slope, chosen by backtest (ADR-011) |
+| **Solar PV evidence** | ✅ Median +14 points real against +6 on the certificate; shown on PV lines (the model is unchanged on purpose) |
+| **Guides** (6 property types) and `sitemap.xml` | ✅ Generated from the study by `web/scripts/build-guides.ts`; a test guards drift |
+| Docs | ✅ README, ARCHITECTURE, DECISIONS (11 ADRs), REGULATIONS, DATA_REPORT, DEPLOYMENT, MAINTENANCE, GROWTH, INTERVIEW_GUIDE, WALKTHROUGH, CV |
 | Public repo | ✅ Public since 2026-12-20, with the live site as its homepage and topics set |
 
 ## Environment
@@ -45,14 +48,16 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 
 ## Remaining work (prioritised)
 
-1. **Owner:** post the launch drafts in [docs/GROWTH.md](docs/GROWTH.md): LinkedIn, then r/uklandlords.
-2. **Owner:** do the two guided changes in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md), so the CV claims include hands-on work.
-3. **Owner, optional:** regenerate the EPC API token, because it was pasted in chat. Update `.secrets/epc_api_token.txt` and run `wrangler secret put EPC_API_TOKEN`.
-4. **Paid landlord report (£9).** Build once usage shows 100 or more plans a week. Needs a Lemon Squeezy or Polar account 🧑.
-5. Use the measured diminishing-returns slopes to shift out-of-sequence uplifts (see DATA_REPORT §3).
-6. Property-type SEO guides built from the study ("Getting a 1930s semi to C", etc.).
-7. **Optional:** a custom domain (about £10 a year, outside the zero budget). It enables the Cache API and adds trust.
-8. When reformed EPCs (Home Energy Model metrics) appear, model Route 2.
+1. **Owner:** post the launch drafts in [docs/GROWTH.md](docs/GROWTH.md): LinkedIn, then r/uklandlords. Then post the new "I tested my planner against reality" data post, the strongest CV story.
+2. **Owner, 10 minutes:** add the site to Google Search Console and Bing Webmaster Tools, and submit `/sitemap.xml`. Paste the HTML-tag verification value to Claude to add (GROWTH.md, SEO item).
+3. **Owner, the fastest route to the £10 goal:** a "support this free tool" link, either Ko-fi (free, 0% platform fee on donations) or GitHub Sponsors (0% fee; needs bank and tax details). You create the page, and Claude adds the link and `.github/FUNDING.yml`. 🧑 Your account and terms.
+4. **Owner:** do the two guided changes in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md), so the CV claims include hands-on work.
+5. **Owner, optional:** regenerate the EPC API token, because it was pasted in chat. Update `.secrets/epc_api_token.txt` and run `wrangler secret put EPC_API_TOKEN`.
+6. **Paid landlord report (£9).** Build once usage shows 100 or more plans a week. Needs a Lemon Squeezy or Polar account 🧑.
+7. Solar PV: work out *why* real installs beat the certificate (battery, orientation, assessor inputs) before modelling it. That needs more fields from the raw JSON, such as array orientation and pitch.
+8. Re-run the backtest when the register grows. The out-of-order heating group has only 28 pairs.
+9. **Optional:** a custom domain (about £10 a year, outside the zero budget). It enables the Cache API and adds trust; update `SITE_URL` in `web/vite.config.ts` and `robots.txt`.
+10. When reformed EPCs (Home Energy Model metrics) appear, model Route 2.
 
 ## Gotchas learned
 
@@ -63,6 +68,9 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 - **Optimiser objective.** Maximising P(C) inside the cap rewarded uncertainty. The within-cap plan maximises expected rating instead (regression test included).
 - **Repeat-EPC pairs.** These need identical *recommendations*, not just identical descriptions. About 58% of strict repeats are exact re-lodgements.
 - **Live register shapes.** `typical_saving` is `{value, currency}`. RdSAP schema 20 means SAP 9.94, which is not the current methodology.
+- **PV fields nest three ways.** `pv_arrays[]`, `photovoltaic_supply.pv_arrays[]` and `photovoltaic_supply[][]`. `epc.py` `_peak_powers` searches all three.
+- **Generated content.** `uplift-slopes.json`, `evidence.json` and `web/guides/` are written by scripts. Re-run the scripts, don't hand-edit, and review the diffs. `tests/guides.test.ts` fails if guides drift from `data/study`.
+- **PowerShell pipes.** `| Select-Object -First N` on a native command can stop it early and return exit code 255. Redirect long outputs to a file instead.
 
 ## Session log
 
@@ -71,3 +79,11 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
   - Built the core, Worker, UI and tests, then deployed with live EPC lookups.
   - Ran the bulk-data study of 1.1M certificates.
   - Wrote the full handover docs.
+- **2026-12-20, session 2:**
+  - Parsed installed solar PV size, battery and diverter from the raw JSON.
+  - Exported 1,733 before/after certificate pairs (587 strict).
+  - Backtested the production planner against them.
+  - Adopted a 0.25 × slope out-of-order correction, chosen by asymmetric loss.
+  - Surfaced the solar PV finding.
+  - Built six data-generated property-type guides, a sitemap and a "Guides" nav item.
+  - Refreshed the README screenshots (`web/scripts/screenshots.mjs`) and updated all docs.

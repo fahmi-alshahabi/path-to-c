@@ -32,7 +32,7 @@
   },
   "overrides": [
     {
-      "includes": ["insights/index.html", "rules/index.html"],
+      "includes": ["insights/index.html", "rules/index.html", "guides/**/index.html"],
       "linter": {
         "rules": {
           "a11y": {

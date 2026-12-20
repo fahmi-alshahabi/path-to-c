@@ -1,7 +1,7 @@
 {
   "generatedOn": "2026-12-20",
   "properties": 20000,
-  "msPerPlan": 0.011923594999999999,
+  "msPerPlan": 0.013064125000000001,
   "routes": {
     "already-compliant": 0,
     "works-within-cap": 10581,
@@ -83,6 +83,440 @@
       "dwelling": "maisonette",
       "n": 754,
       "shareWithinCap": 0.5610079575596817
+    }
+  ],
+  "byGroup": [
+    {
+      "group": "bungalow",
+      "n": 1088,
+      "shareWithinCap": 0.3547794117647059,
+      "shareOverCap": 0.46691176470588236,
+      "shareUnreachable": 0.17830882352941177,
+      "medianCheapestCost": 10498.75,
+      "medianPointsShort": 8,
+      "measuresInCheapestPlans": [
+        {
+          "measure": "solar_pv",
+          "share": 0.70917225950783
+        },
+        {
+          "measure": "floor_insulation",
+          "share": 0.39932885906040266
+        },
+        {
+          "measure": "cavity_wall_insulation",
+          "share": 0.18680089485458612
+        },
+        {
+          "measure": "loft_insulation",
+          "share": 0.12639821029082773
+        },
+        {
+          "measure": "solid_wall_insulation",
+          "share": 0.09395973154362416
+        },
+        {
+          "measure": "flat_roof_insulation",
+          "share": 0.08612975391498881
+        }
+      ],
+      "eras": [
+        {
+          "era": "1976-1990",
+          "n": 165,
+          "shareWithinCap": 0.4,
+          "medianCheapestCost": 10635
+        },
+        {
+          "era": "1950-1975",
+          "n": 473,
+          "shareWithinCap": 0.40169133192389006,
+          "medianCheapestCost": 10290
+        },
+        {
+          "era": "1991-onwards",
+          "n": 167,
+          "shareWithinCap": 0.30538922155688625,
+          "medianCheapestCost": 12590
+        },
+        {
+          "era": "before-1900",
+          "n": 76,
+          "shareWithinCap": 0.14473684210526316,
+          "medianCheapestCost": 18340
+        },
+        {
+          "era": "1930-1949",
+          "n": 113,
+          "shareWithinCap": 0.40707964601769914,
+          "medianCheapestCost": 10290
+        },
+        {
+          "era": "1900-1929",
+          "n": 69,
+          "shareWithinCap": 0.18840579710144928,
+          "medianCheapestCost": 16840
+        }
+      ]
+    },
+    {
+      "group": "terraced-house",
+      "n": 6503,
+      "shareWithinCap": 0.5791173304628633,
+      "shareOverCap": 0.3598339228048593,
+      "shareUnreachable": 0.06104874673227741,
+      "medianCheapestCost": 9340,
+      "medianPointsShort": 5,
+      "measuresInCheapestPlans": [
+        {
+          "measure": "solar_pv",
+          "share": 0.647887323943662
+        },
+        {
+          "measure": "solid_wall_insulation",
+          "share": 0.3304945954798559
+        },
+        {
+          "measure": "floor_insulation",
+          "share": 0.18080576482148705
+        },
+        {
+          "measure": "cavity_wall_insulation",
+          "share": 0.14477563052735015
+        },
+        {
+          "measure": "heating_controls",
+          "share": 0.10547002947920078
+        },
+        {
+          "measure": "flat_roof_insulation",
+          "share": 0.07533573534228627
+        }
+      ],
+      "eras": [
+        {
+          "era": "1900-1929",
+          "n": 3086,
+          "shareWithinCap": 0.5790667530784187,
+          "medianCheapestCost": 9340
+        },
+        {
+          "era": "1976-1990",
+          "n": 288,
+          "shareWithinCap": 0.6319444444444444,
+          "medianCheapestCost": 9090
+        },
+        {
+          "era": "1950-1975",
+          "n": 876,
+          "shareWithinCap": 0.6689497716894978,
+          "medianCheapestCost": 9090
+        },
+        {
+          "era": "before-1900",
+          "n": 1156,
+          "shareWithinCap": 0.4749134948096886,
+          "medianCheapestCost": 10140
+        },
+        {
+          "era": "1930-1949",
+          "n": 805,
+          "shareWithinCap": 0.6583850931677019,
+          "medianCheapestCost": 9325
+        },
+        {
+          "era": "1991-onwards",
+          "n": 202,
+          "shareWithinCap": 0.49504950495049505,
+          "medianCheapestCost": 9325
+        }
+      ]
+    },
+    {
+      "group": "semi-detached-house",
+      "n": 3590,
+      "shareWithinCap": 0.5069637883008357,
+      "shareOverCap": 0.3665738161559889,
+      "shareUnreachable": 0.12646239554317548,
+      "medianCheapestCost": 9340,
+      "medianPointsShort": 6,
+      "measuresInCheapestPlans": [
+        {
+          "measure": "solar_pv",
+          "share": 0.6074617346938775
+        },
+        {
+          "measure": "solid_wall_insulation",
+          "share": 0.30612244897959184
+        },
+        {
+          "measure": "floor_insulation",
+          "share": 0.2579719387755102
+        },
+        {
+          "measure": "cavity_wall_insulation",
+          "share": 0.2423469387755102
+        },
+        {
+          "measure": "heating_controls",
+          "share": 0.09311224489795919
+        },
+        {
+          "measure": "condensing_boiler",
+          "share": 0.08514030612244898
+        }
+      ],
+      "eras": [
+        {
+          "era": "1950-1975",
+          "n": 1071,
+          "shareWithinCap": 0.5751633986928104,
+          "medianCheapestCost": 9090
+        },
+        {
+          "era": "before-1900",
+          "n": 410,
+          "shareWithinCap": 0.22926829268292684,
+          "medianCheapestCost": 18102.5
+        },
+        {
+          "era": "1930-1949",
+          "n": 1055,
+          "shareWithinCap": 0.5364928909952607,
+          "medianCheapestCost": 9340
+        },
+        {
+          "era": "1900-1929",
+          "n": 655,
+          "shareWithinCap": 0.46106870229007635,
+          "medianCheapestCost": 10140
+        },
+        {
+          "era": "1991-onwards",
+          "n": 151,
+          "shareWithinCap": 0.6688741721854304,
+          "medianCheapestCost": 9090
+        },
+        {
+          "era": "1976-1990",
+          "n": 177,
+          "shareWithinCap": 0.655367231638418,
+          "medianCheapestCost": 9090
+        }
+      ]
+    },
+    {
+      "group": "detached-house",
+      "n": 1362,
+      "shareWithinCap": 0.30616740088105726,
+      "shareOverCap": 0.44713656387665196,
+      "shareUnreachable": 0.24669603524229075,
+      "medianCheapestCost": 12590,
+      "medianPointsShort": 9,
+      "measuresInCheapestPlans": [
+        {
+          "measure": "solar_pv",
+          "share": 0.550682261208577
+        },
+        {
+          "measure": "solid_wall_insulation",
+          "share": 0.35769980506822613
+        },
+        {
+          "measure": "floor_insulation",
+          "share": 0.3391812865497076
+        },
+        {
+          "measure": "cavity_wall_insulation",
+          "share": 0.20272904483430798
+        },
+        {
+          "measure": "wind_turbine",
+          "share": 0.16764132553606237
+        },
+        {
+          "measure": "condensing_boiler",
+          "share": 0.11598440545808966
+        }
+      ],
+      "eras": [
+        {
+          "era": "1900-1929",
+          "n": 162,
+          "shareWithinCap": 0.2222222222222222,
+          "medianCheapestCost": 16840
+        },
+        {
+          "era": "before-1900",
+          "n": 348,
+          "shareWithinCap": 0.10632183908045977,
+          "medianCheapestCost": 21190
+        },
+        {
+          "era": "1950-1975",
+          "n": 319,
+          "shareWithinCap": 0.4012539184952978,
+          "medianCheapestCost": 10140
+        },
+        {
+          "era": "1991-onwards",
+          "n": 189,
+          "shareWithinCap": 0.4444444444444444,
+          "medianCheapestCost": 9810
+        },
+        {
+          "era": "1976-1990",
+          "n": 163,
+          "shareWithinCap": 0.4785276073619632,
+          "medianCheapestCost": 9232.5
+        },
+        {
+          "era": "1930-1949",
+          "n": 148,
+          "shareWithinCap": 0.31756756756756754,
+          "medianCheapestCost": 10785
+        }
+      ]
+    },
+    {
+      "group": "flat",
+      "n": 6681,
+      "shareWithinCap": 0.563837748839994,
+      "shareOverCap": 0.163897620116749,
+      "shareUnreachable": 0.272264631043257,
+      "medianCheapestCost": 8790,
+      "medianPointsShort": 7,
+      "measuresInCheapestPlans": [
+        {
+          "measure": "solid_wall_insulation",
+          "share": 0.4471410941999177
+        },
+        {
+          "measure": "storage_heaters",
+          "share": 0.4310983134512546
+        },
+        {
+          "measure": "floor_insulation",
+          "share": 0.1760592348827643
+        },
+        {
+          "measure": "flat_roof_insulation",
+          "share": 0.13800904977375567
+        },
+        {
+          "measure": "cavity_wall_insulation",
+          "share": 0.12525709584533115
+        },
+        {
+          "measure": "condensing_boiler",
+          "share": 0.07219251336898395
+        }
+      ],
+      "eras": [
+        {
+          "era": "1900-1929",
+          "n": 2124,
+          "shareWithinCap": 0.5023540489642184,
+          "medianCheapestCost": 9340
+        },
+        {
+          "era": "1991-onwards",
+          "n": 742,
+          "shareWithinCap": 0.7358490566037735,
+          "medianCheapestCost": 1890
+        },
+        {
+          "era": "1950-1975",
+          "n": 1095,
+          "shareWithinCap": 0.6109589041095891,
+          "medianCheapestCost": 2340
+        },
+        {
+          "era": "before-1900",
+          "n": 1240,
+          "shareWithinCap": 0.43629032258064515,
+          "medianCheapestCost": 9340
+        },
+        {
+          "era": "1976-1990",
+          "n": 642,
+          "shareWithinCap": 0.7024922118380063,
+          "medianCheapestCost": 1890
+        },
+        {
+          "era": "1930-1949",
+          "n": 828,
+          "shareWithinCap": 0.5929951690821256,
+          "medianCheapestCost": 9340
+        }
+      ]
+    },
+    {
+      "group": "maisonette",
+      "n": 754,
+      "shareWithinCap": 0.5610079575596817,
+      "shareOverCap": 0.14058355437665782,
+      "shareUnreachable": 0.2984084880636605,
+      "medianCheapestCost": 9340,
+      "medianPointsShort": 6,
+      "measuresInCheapestPlans": [
+        {
+          "measure": "solid_wall_insulation",
+          "share": 0.500945179584121
+        },
+        {
+          "measure": "storage_heaters",
+          "share": 0.277882797731569
+        },
+        {
+          "measure": "flat_roof_insulation",
+          "share": 0.18714555765595464
+        },
+        {
+          "measure": "cavity_wall_insulation",
+          "share": 0.15311909262759923
+        },
+        {
+          "measure": "floor_insulation",
+          "share": 0.10964083175803403
+        },
+        {
+          "measure": "loft_insulation",
+          "share": 0.07939508506616257
+        }
+      ],
+      "eras": [
+        {
+          "era": "1900-1929",
+          "n": 224,
+          "shareWithinCap": 0.5178571428571429,
+          "medianCheapestCost": 9340
+        },
+        {
+          "era": "before-1900",
+          "n": 157,
+          "shareWithinCap": 0.4585987261146497,
+          "medianCheapestCost": 9340
+        },
+        {
+          "era": "1930-1949",
+          "n": 100,
+          "shareWithinCap": 0.56,
+          "medianCheapestCost": 9340
+        },
+        {
+          "era": "1950-1975",
+          "n": 166,
+          "shareWithinCap": 0.6506024096385542,
+          "medianCheapestCost": 2340
+        },
+        {
+          "era": "1976-1990",
+          "n": 59,
+          "shareWithinCap": 0.6271186440677966,
+          "medianCheapestCost": 2490
+        }
+      ]
     }
   ]
 }

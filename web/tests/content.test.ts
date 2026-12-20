@@ -23,6 +23,13 @@ describe("static pages", () => {
     expect(pages.map((p) => relative(webRoot, p).replaceAll("\\", "/")).sort()).toEqual([
       "404.html",
       "data-licence/index.html",
+      "guides/bungalow/index.html",
+      "guides/detached-house/index.html",
+      "guides/flat/index.html",
+      "guides/index.html",
+      "guides/maisonette/index.html",
+      "guides/semi-detached-house/index.html",
+      "guides/terraced-house/index.html",
       "index.html",
       "insights/index.html",
       "methodology/index.html",
