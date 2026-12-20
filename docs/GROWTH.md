@@ -90,6 +90,22 @@ Tips usually convert worse than a paid product, but they cost nothing to build a
 | Tips | Ko-fi dashboard | £10 in total (the goal) |
 | Paid reports (if built) | Merchant of record dashboard | At least one |
 
+## Links to use when sharing
+
+**On LinkedIn, always use the share links below.** LinkedIn's crawler can't connect to `*.workers.dev` addresses (confirmed with its Post Inspector, 20 December 2026), so a direct link shows no preview at all.
+
+The share links show the branded preview image, title and description, then forward visitors straight to the same page on the live site. They're published on GitHub Pages by `scripts/publish-share-pages.ps1`.
+
+| Page | Share link |
+|---|---|
+| Home | https://fahmi-alshahabi.github.io/path-to-c/ |
+| Example plan | https://fahmi-alshahabi.github.io/path-to-c/example/ |
+| The 2030 rules | https://fahmi-alshahabi.github.io/path-to-c/rules/ |
+| Data insights | https://fahmi-alshahabi.github.io/path-to-c/insights/ |
+| Guides | https://fahmi-alshahabi.github.io/path-to-c/guides/ (and `/guides/terraced-house/`, `/guides/flat/` and so on) |
+
+On Reddit and in forums, text posts don't show previews, so the direct `workers.dev` links are fine and look more trustworthy. To check how any link will look on LinkedIn, paste it into [LinkedIn's Post Inspector](https://www.linkedin.com/post-inspector/). That also refreshes LinkedIn's cached preview.
+
 ## Ready-to-post drafts (for the owner to post; Claude doesn't post as you)
 
 ### LinkedIn, launch
@@ -102,7 +118,7 @@ Tips usually convert worse than a paid product, but they cost nothing to build a
 >
 > No sign-up, no installer commissions, and the code is open source. It's built with an AI coding agent as my engineering partner; the methodology and tests are public.
 >
-> 👉 https://path-to-c.path-to-c-web.workers.dev
+> 👉 https://fahmi-alshahabi.github.io/path-to-c/
 >
 > If you're a landlord or letting agent, I'd love your feedback. #EPC #Landlords #NetZero #PropTech
 
@@ -119,7 +135,7 @@ Tips usually convert worse than a paid product, but they cost nothing to build a
 > The backtest also settled a modelling question: how much to correct for diminishing returns when upgrades are done out of order. Applying a quarter of the effect seen across homes removed the bias. Half looked slightly better on average error but over-promised, and over-promising is the expensive mistake in a compliance tool.
 >
 > Method, code and caveats are all public: https://github.com/fahmi-alshahabi/path-to-c/blob/main/docs/DATA_REPORT.md
-> Free planner: https://path-to-c.path-to-c-web.workers.dev
+> Free planner: https://fahmi-alshahabi.github.io/path-to-c/
 >
 > #DataScience #EPC #Landlords #Python #TypeScript
 

@@ -34,6 +34,21 @@ The smoke test checks:
 - a real certificate fetch;
 - input validation.
 
+For a wider check, `web/scripts/live-sweep.ts` runs about 30 postcodes across England and Wales through the live API and the production planner. It checks every number a visitor would see, and prints totals only, never addresses. Its run on 20 December 2026 covered 44 certificates with 0 problems. Bundle it and run it as described in its header comment.
+
+## Share pages (GitHub Pages)
+
+LinkedIn's crawler can't connect to `*.workers.dev`. So `scripts/publish-share-pages.ps1` builds small share pages and pushes them to the `gh-pages` branch, which GitHub Pages serves at <https://fahmi-alshahabi.github.io/path-to-c/>.
+- Each page copies a real page's title, description and preview image.
+- It is `noindex`, and forwards visitors straight to the live site.
+- The preview images are copied alongside.
+
+Re-run the script after changing titles, descriptions, preview images or guides:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\publish-share-pages.ps1
+```
+
 ## Rolling back
 
 Cloudflare keeps every version. In the dashboard, go to Workers & Pages → path-to-c → Deployments, then **Rollback** on the previous version. Or from the command line:
