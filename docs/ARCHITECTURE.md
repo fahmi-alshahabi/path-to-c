@@ -14,7 +14,7 @@
 | Domain core | `web/src/core/` | Browser and Worker | EPC normalisation, bands, rules, measure catalogue, costs, optimiser, plan assembly |
 | API Worker | `web/src/worker/` | Cloudflare Workers | `/api/health`, `/api/epc/search`, `/api/epc/certificate/:number`: validation, rate limiting, upstream calls, error mapping, logging |
 | Static site | `web/*.html`, `web/src/client/` | Cloudflare static assets plus the browser | Home search, planner UI (Preact), content pages |
-| Data pipeline | `pipeline/` | Developer machine or GitHub Actions (offline) | Bulk EPC ingestion, step-level uplift table, models, evaluation, JSON export (in progress) |
+| Data pipeline | `pipeline/` | Developer machine (offline) | Bounded bulk sampling (HTTP range requests + streaming inflate), Parquet tables, repeat-EPC study, measure uplifts, planner simulation |
 
 ### Request flow: postcode search
 
@@ -90,5 +90,5 @@ Hashed assets are cached immutably. The search for the largest realistic certifi
 | Domain | Vitest, fast-check | Rules, parsing and planning are correct, and the optimiser equals brute force on random inputs |
 | API | Vitest with stubbed `fetch` | Validation, error mapping, rate limiting, caching headers, and no personal data in logs |
 | Pages | Vitest over HTML | CSP compliance, encoding, metadata, shared layout |
-| End to end | Playwright and axe (in progress) | Search, plan and print flows, plus WCAG checks |
-| Pipeline | pytest, Ruff, mypy (in progress) | Ingestion and modelling correctness |
+| End to end | Playwright and axe (34 tests, desktop and mobile) | Search, plan and print flows, small screens, plus WCAG 2.1 AA checks on every page |
+| Pipeline | pytest, Ruff, strict mypy | Python reads certificates exactly as the web app does (cross-language contract tests) |
