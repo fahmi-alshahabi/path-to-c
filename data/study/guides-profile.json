@@ -91,6 +91,78 @@
         "shareOfBelowC": 0.1101,
         "medianUplift": 1.0,
         "medianCostMid": 227.5
+      },
+      {
+        "measure": "condensing_boiler",
+        "shareOfBelowC": 0.0819,
+        "medianUplift": 4.0,
+        "medianCostMid": 2850.0
+      },
+      {
+        "measure": "draught_proofing",
+        "shareOfBelowC": 0.0641,
+        "medianUplift": 1.0,
+        "medianCostMid": 200.0
+      },
+      {
+        "measure": "double_glazing",
+        "shareOfBelowC": 0.064,
+        "medianUplift": 2.0,
+        "medianCostMid": 5250.0
+      },
+      {
+        "measure": "solar_water_heating",
+        "shareOfBelowC": 0.0542,
+        "medianUplift": 1.0,
+        "medianCostMid": 5500.0
+      },
+      {
+        "measure": "hot_water_cylinder_insulation",
+        "shareOfBelowC": 0.0428,
+        "medianUplift": 1.0,
+        "medianCostMid": 30.0
+      },
+      {
+        "measure": "storage_heaters",
+        "shareOfBelowC": 0.0318,
+        "medianUplift": 12.0,
+        "medianCostMid": 2400.0
+      },
+      {
+        "measure": "insulated_doors",
+        "shareOfBelowC": 0.0259,
+        "medianUplift": 1.0,
+        "medianCostMid": 2100.0
+      },
+      {
+        "measure": "shower_heat_recovery",
+        "shareOfBelowC": 0.022,
+        "medianUplift": 1.0,
+        "medianCostMid": 1050.0
+      },
+      {
+        "measure": "heat_pump",
+        "shareOfBelowC": 0.0189,
+        "medianUplift": 14.0,
+        "medianCostMid": 17500.0
+      },
+      {
+        "measure": "hot_water_cylinder_thermostat",
+        "shareOfBelowC": 0.0162,
+        "medianUplift": 2.0,
+        "medianCostMid": 155.0
+      },
+      {
+        "measure": "room_in_roof_insulation",
+        "shareOfBelowC": 0.0157,
+        "medianUplift": 3.0,
+        "medianCostMid": 1050.0
+      },
+      {
+        "measure": "wind_turbine",
+        "shareOfBelowC": 0.0118,
+        "medianUplift": 16.0,
+        "medianCostMid": 12500.0
       }
     ]
   },
@@ -186,6 +258,78 @@
         "shareOfBelowC": 0.1044,
         "medianUplift": 2.0,
         "medianCostMid": 1050.0
+      },
+      {
+        "measure": "flat_roof_insulation",
+        "shareOfBelowC": 0.1014,
+        "medianUplift": 2.0,
+        "medianCostMid": 1050.0
+      },
+      {
+        "measure": "solar_water_heating",
+        "shareOfBelowC": 0.0888,
+        "medianUplift": 1.0,
+        "medianCostMid": 5500.0
+      },
+      {
+        "measure": "double_glazing",
+        "shareOfBelowC": 0.0774,
+        "medianUplift": 2.0,
+        "medianCostMid": 5250.0
+      },
+      {
+        "measure": "draught_proofing",
+        "shareOfBelowC": 0.0675,
+        "medianUplift": 1.0,
+        "medianCostMid": 200.0
+      },
+      {
+        "measure": "hot_water_cylinder_insulation",
+        "shareOfBelowC": 0.0537,
+        "medianUplift": 1.0,
+        "medianCostMid": 30.0
+      },
+      {
+        "measure": "wind_turbine",
+        "shareOfBelowC": 0.0416,
+        "medianUplift": 15.0,
+        "medianCostMid": 12500.0
+      },
+      {
+        "measure": "shower_heat_recovery",
+        "shareOfBelowC": 0.0366,
+        "medianUplift": 1.0,
+        "medianCostMid": 1050.0
+      },
+      {
+        "measure": "hot_water_cylinder_thermostat",
+        "shareOfBelowC": 0.0271,
+        "medianUplift": 2.0,
+        "medianCostMid": 155.0
+      },
+      {
+        "measure": "insulated_doors",
+        "shareOfBelowC": 0.0271,
+        "medianUplift": 1.0,
+        "medianCostMid": 2100.0
+      },
+      {
+        "measure": "storage_heaters",
+        "shareOfBelowC": 0.0206,
+        "medianUplift": 12.0,
+        "medianCostMid": 2400.0
+      },
+      {
+        "measure": "room_in_roof_insulation",
+        "shareOfBelowC": 0.0193,
+        "medianUplift": 4.0,
+        "medianCostMid": 1050.0
+      },
+      {
+        "measure": "heat_pump",
+        "shareOfBelowC": 0.0138,
+        "medianUplift": 15.0,
+        "medianCostMid": 17500.0
       }
     ]
   },
@@ -281,6 +425,66 @@
         "shareOfBelowC": 0.1426,
         "medianUplift": 1.0,
         "medianCostMid": 200.0
+      },
+      {
+        "measure": "double_glazing",
+        "shareOfBelowC": 0.1416,
+        "medianUplift": 2.0,
+        "medianCostMid": 5250.0
+      },
+      {
+        "measure": "solar_water_heating",
+        "shareOfBelowC": 0.1187,
+        "medianUplift": 1.0,
+        "medianCostMid": 5500.0
+      },
+      {
+        "measure": "loft_insulation",
+        "shareOfBelowC": 0.1153,
+        "medianUplift": 1.0,
+        "medianCostMid": 1050.0
+      },
+      {
+        "measure": "flat_roof_insulation",
+        "shareOfBelowC": 0.109,
+        "medianUplift": 2.0,
+        "medianCostMid": 1050.0
+      },
+      {
+        "measure": "low_energy_lighting",
+        "shareOfBelowC": 0.1087,
+        "medianUplift": 1.0,
+        "medianCostMid": 292.5
+      },
+      {
+        "measure": "hot_water_cylinder_insulation",
+        "shareOfBelowC": 0.0552,
+        "medianUplift": 1.0,
+        "medianCostMid": 30.0
+      },
+      {
+        "measure": "hot_water_cylinder_thermostat",
+        "shareOfBelowC": 0.0441,
+        "medianUplift": 2.0,
+        "medianCostMid": 155.0
+      },
+      {
+        "measure": "shower_heat_recovery",
+        "shareOfBelowC": 0.0415,
+        "medianUplift": 1.0,
+        "medianCostMid": 1050.0
+      },
+      {
+        "measure": "room_in_roof_insulation",
+        "shareOfBelowC": 0.037,
+        "medianUplift": 3.0,
+        "medianCostMid": 1050.0
+      },
+      {
+        "measure": "insulated_doors",
+        "shareOfBelowC": 0.0318,
+        "medianUplift": 1.0,
+        "medianCostMid": 3150.0
       }
     ]
   },
@@ -376,6 +580,48 @@
         "shareOfBelowC": 0.1148,
         "medianUplift": 1.0,
         "medianCostMid": 1050.0
+      },
+      {
+        "measure": "loft_insulation",
+        "shareOfBelowC": 0.1017,
+        "medianUplift": 3.0,
+        "medianCostMid": 1050.0
+      },
+      {
+        "measure": "hot_water_cylinder_insulation",
+        "shareOfBelowC": 0.0939,
+        "medianUplift": 1.0,
+        "medianCostMid": 30.0
+      },
+      {
+        "measure": "low_energy_lighting",
+        "shareOfBelowC": 0.0828,
+        "medianUplift": 1.0,
+        "medianCostMid": 195.0
+      },
+      {
+        "measure": "heating_controls",
+        "shareOfBelowC": 0.0789,
+        "medianUplift": 2.0,
+        "medianCostMid": 235.0
+      },
+      {
+        "measure": "condensing_boiler",
+        "shareOfBelowC": 0.0717,
+        "medianUplift": 5.0,
+        "medianCostMid": 2850.0
+      },
+      {
+        "measure": "insulated_doors",
+        "shareOfBelowC": 0.0262,
+        "medianUplift": 1.0,
+        "medianCostMid": 2100.0
+      },
+      {
+        "measure": "hot_water_cylinder_thermostat",
+        "shareOfBelowC": 0.0069,
+        "medianUplift": 2.0,
+        "medianCostMid": 155.0
       }
     ]
   },
@@ -470,6 +716,36 @@
         "measure": "loft_insulation",
         "shareOfBelowC": 0.1383,
         "medianUplift": 2.0,
+        "medianCostMid": 1050.0
+      },
+      {
+        "measure": "heating_controls",
+        "shareOfBelowC": 0.1226,
+        "medianUplift": 1.0,
+        "medianCostMid": 235.0
+      },
+      {
+        "measure": "low_energy_lighting",
+        "shareOfBelowC": 0.0919,
+        "medianUplift": 1.0,
+        "medianCostMid": 227.5
+      },
+      {
+        "measure": "hot_water_cylinder_insulation",
+        "shareOfBelowC": 0.0876,
+        "medianUplift": 1.0,
+        "medianCostMid": 30.0
+      },
+      {
+        "measure": "condensing_boiler",
+        "shareOfBelowC": 0.0814,
+        "medianUplift": 5.0,
+        "medianCostMid": 2850.0
+      },
+      {
+        "measure": "shower_heat_recovery",
+        "shareOfBelowC": 0.072,
+        "medianUplift": 1.0,
         "medianCostMid": 1050.0
       }
     ]
@@ -566,6 +842,66 @@
         "shareOfBelowC": 0.1246,
         "medianUplift": 1.0,
         "medianCostMid": 235.0
+      },
+      {
+        "measure": "flat_roof_insulation",
+        "shareOfBelowC": 0.122,
+        "medianUplift": 3.0,
+        "medianCostMid": 1050.0
+      },
+      {
+        "measure": "shower_heat_recovery",
+        "shareOfBelowC": 0.1113,
+        "medianUplift": 1.0,
+        "medianCostMid": 1050.0
+      },
+      {
+        "measure": "wind_turbine",
+        "shareOfBelowC": 0.1031,
+        "medianUplift": 17.0,
+        "medianCostMid": 12500.0
+      },
+      {
+        "measure": "condensing_boiler",
+        "shareOfBelowC": 0.0936,
+        "medianUplift": 4.0,
+        "medianCostMid": 2850.0
+      },
+      {
+        "measure": "insulated_doors",
+        "shareOfBelowC": 0.0857,
+        "medianUplift": 1.0,
+        "medianCostMid": 2100.0
+      },
+      {
+        "measure": "hot_water_cylinder_insulation",
+        "shareOfBelowC": 0.0768,
+        "medianUplift": 1.0,
+        "medianCostMid": 30.0
+      },
+      {
+        "measure": "storage_heaters",
+        "shareOfBelowC": 0.0686,
+        "medianUplift": 12.0,
+        "medianCostMid": 1800.0
+      },
+      {
+        "measure": "heat_pump",
+        "shareOfBelowC": 0.0664,
+        "medianUplift": 15.0,
+        "medianCostMid": 17500.0
+      },
+      {
+        "measure": "draught_proofing",
+        "shareOfBelowC": 0.0518,
+        "medianUplift": 1.0,
+        "medianCostMid": 200.0
+      },
+      {
+        "measure": "double_glazing",
+        "shareOfBelowC": 0.0493,
+        "medianUplift": 2.0,
+        "medianCostMid": 5250.0
       }
     ]
   }

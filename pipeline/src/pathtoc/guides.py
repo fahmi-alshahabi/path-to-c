@@ -114,7 +114,7 @@ def profile(
                 **_rating_stats(homes["sap_current"]),
                 "belowC": n_below,
                 "eras": eras,
-                "recommendations": measures[:8],
+                "recommendations": measures,
             }
         )
     return out

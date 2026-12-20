@@ -285,7 +285,8 @@ ${table(
 )}
           <p class="small muted">
             Typical values are medians. Costs are the indicative mid-points printed on EPCs, which
-            are often higher than market quotes, especially for solar PV.
+            are often higher than market quotes, especially for solar PV. A dash means too few
+            homes of this type had the measure recommended to say.
           </p>
         </section>
 
