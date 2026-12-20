@@ -63,7 +63,9 @@ Tips usually convert worse than a paid product, but they cost nothing to build a
 2. **r/uklandlords and r/HousingUK.** Post value first: the insight, how it was worked out, and a request for feedback. Read each subreddit's self-promotion rules first.
 3. **Property118 forum and landlord Facebook groups.** These are the same people, slightly older. Answer existing "how do I get to EPC C?" threads with a genuinely useful reply and the link.
 4. **SEO.** The rules page targets "EPC C 2030 rules", "EPC C by 2029" and "does a new boiler count towards the £10,000 cap". Six **property-type guides** are live at `/guides/` (terraced, semi-detached, detached, flat, maisonette, bungalow), each with its own numbers by construction era. They are generated from the study by `web/scripts/build-guides.ts`. The build emits `sitemap.xml`, and `robots.txt` points to it.
-   🧑 **Owner, about 10 minutes:** add the site to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters), then submit `https://path-to-c.path-to-c-web.workers.dev/sitemap.xml`. Choose the "URL prefix" property and the "HTML tag" verification method, then paste the tag's `content` value to Claude. Claude will add it to the home page, redeploy, and you click Verify.
+   ✅ **Google Search Console, done 20 December 2026.** It is a URL-prefix property, verified with an HTML tag on the home page; don't remove that tag. The sitemap is submitted, and Google's live test says "Page can be indexed".
+   - Follow-up: the first "Request indexing" hit Google's daily quota, so request indexing for `/` and `/guides/` from the URL Inspection bar on another day.
+   - Optional: [Bing Webmaster Tools](https://www.bing.com/webmasters) can import the verified site from Search Console in one step. It needs you to sign in there.
 5. **Local press and newsletters.** "X% of rentals in Bristol are below C" is a local story. Pitch it to the Bristol Post or Bristol24/7, and to landlord association newsletters. A pitch costs only an email.
 6. **Letting agents.** Email ten local agents with an offer: a free tool their landlords can use, with no catch.
 
@@ -71,7 +73,7 @@ Tips usually convert worse than a paid product, but they cost nothing to build a
 
 | Week | Action |
 |---|---|
-| 1 | ~~Make the repo public~~ (done). Post the LinkedIn launch post and the Reddit feedback post (drafts below). Submit the sitemap to Google and Bing. |
+| 1 | ~~Make the repo public~~, ~~set up Ko-fi~~ and ~~submit the sitemap to Google~~ (all done). Post the LinkedIn launch post and the Reddit feedback post (drafts below). |
 | 2 | Post the backtest data post (draft below). It's the strongest CV story. |
 | 2–4 | One data post a week. Reply to every comment. Note every feature request in GitHub Issues. |
 | 5 | Decide on the paid report: build it if there are 100 or more plans a week (Cloudflare metrics). Otherwise, improve SEO pages first. |
@@ -82,6 +84,7 @@ Tips usually convert worse than a paid product, but they cost nothing to build a
 
 | Metric | Where | Target |
 |---|---|---|
+| Search impressions and clicks | Google Search Console → Performance | First impressions within about 4 weeks; guides ranking for "<type> EPC C" queries by month 3 |
 | Lookups (search API calls) | Cloudflare → Workers → path-to-c → Metrics | 100+ a week by week 6 |
 | Plans viewed (certificate API calls) | Same | 40%+ of lookups |
 | Tips | Ko-fi dashboard | £10 in total (the goal) |

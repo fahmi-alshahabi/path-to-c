@@ -32,6 +32,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 | **Out-of-order correction** | ✅ 0.25 × measured slope, chosen by backtest (ADR-011) |
 | **Solar PV evidence** | ✅ Median +14 points real against +6 on the certificate; shown on PV lines (the model is unchanged on purpose) |
 | **Guides** (6 property types) and `sitemap.xml` | ✅ Generated from the study by `web/scripts/build-guides.ts`; a test guards drift |
+| **Google Search Console** | ✅ Verified (HTML tag in `web/index.html`), sitemap submitted, live test passes. "Request indexing" pending (daily quota) |
 | **Ko-fi tips** | ✅ Live: <https://ko-fi.com/fahmi_alshahabi>, linked from the footer and each plan; Sponsor button on the repo (`.github/FUNDING.yml`). Ko-fi account: Stripe connected, location confirmed (UK), currency GBP, **Standard off (0% fee on one-off tips)**, About text, website and thank-you message set |
 | Docs | ✅ README, ARCHITECTURE, DECISIONS (12 ADRs), REGULATIONS, DATA_REPORT, DEPLOYMENT, MAINTENANCE, GROWTH, INTERVIEW_GUIDE, WALKTHROUGH, CV |
 | Public repo | ✅ Public since 2026-12-20, with the live site as its homepage and topics set |
@@ -50,7 +51,10 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 ## Remaining work (prioritised)
 
 1. **Owner:** post the launch drafts in [docs/GROWTH.md](docs/GROWTH.md): LinkedIn, then r/uklandlords. Then post the new "I tested my planner against reality" data post, the strongest CV story.
-2. **Owner, 10 minutes:** add the site to Google Search Console and Bing Webmaster Tools, and submit `/sitemap.xml`. Paste the HTML-tag verification value to Claude to add (GROWTH.md, SEO item).
+2. ~~Google Search Console~~ Done 2026-12-20: verified (HTML tag on the home page) and sitemap submitted; Google's live test says "Page can be indexed".
+   - **Follow-up, any later day:** in Search Console's URL Inspection, click "Request indexing" for `/` and `/guides/`. The first try hit Google's daily quota.
+   - Check that the Sitemaps status changes from "Couldn't fetch" (normal right after submitting) to "Success".
+   - Optional: import the site into Bing Webmaster Tools.
 3. ~~Create the Ko-fi page~~ Done 2026-12-20. Tips are live. Share the page in posts where it fits, and add a profile picture or cover on Ko-fi if you like.
 4. **Owner:** do the two guided changes in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md), so the CV claims include hands-on work.
 5. **Owner, optional:** regenerate the EPC API token, because it was pasted in chat. Update `.secrets/epc_api_token.txt` and run `wrangler secret put EPC_API_TOKEN`.
@@ -95,4 +99,11 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
     - turn Ko-fi Standard off (0% on one-off tips);
     - set "Tip" wording, a thank-you message, the About text and the website.
 
-    Claude then switched the site's links on, added FUNDING.yml and deployed.
+    Claude then switched the site's links on, added FUNDING.yml and deployed. It also enabled the repo's Sponsorships feature, so the Sponsor button shows.
+  - With the owner's go-ahead, Claude set up Google Search Console in their Chrome:
+    - added a URL-prefix property;
+    - added the verification meta tag to `web/index.html` (a content test keeps it there) and deployed;
+    - verified ownership and submitted `sitemap.xml`;
+    - ran the live test, which passed.
+
+    The manual indexing request hit Google's daily quota; retry it later.
