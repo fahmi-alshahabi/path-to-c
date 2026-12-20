@@ -1,3 +1,4 @@
+import { formatAddressParts } from "../core/address";
 import { DEFAULT_EPC_API_BASE, type Env } from "./env";
 
 /** Errors the API layer turns into HTTP responses. */
@@ -108,10 +109,11 @@ export async function searchByPostcode(env: Env, postcode: string): Promise<Sear
     const r = row as Record<string, unknown>;
     const certificateNumber = text(r.certificateNumber);
     if (!certificateNumber) continue;
-    const address = ["addressLine1", "addressLine2", "addressLine3", "addressLine4", "postTown"]
-      .map((k) => text(r[k]))
-      .filter((p): p is string => p !== null)
-      .join(", ");
+    const address = formatAddressParts(
+      ["addressLine1", "addressLine2", "addressLine3", "addressLine4", "postTown"].map((k) =>
+        text(r[k]),
+      ),
+    );
     const lodgedOn = text(r.registrationDate)?.slice(0, 10) ?? null;
     const key = text(String(r.uprn ?? "")) ?? address.toLowerCase();
     const hit = {

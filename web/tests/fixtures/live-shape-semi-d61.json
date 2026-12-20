@@ -1,0 +1,66 @@
+{
+  "data": {
+    "address_line_1": "7 Fictional Road",
+    "post_town": "Bristol",
+    "postcode": "BS0 0ZZ",
+    "uprn": 100000000002,
+    "registration_date": "2021-10-25",
+    "energy_rating_current": 61,
+    "energy_rating_potential": 81,
+    "current_energy_efficiency_band": "D",
+    "potential_energy_efficiency_band": "B",
+    "dwelling_type": "Semi-detached house",
+    "total_floor_area": 147,
+    "tenure": 1,
+    "sap_version": 9.94,
+    "schema_type": "RdSAP-Schema-20.0.0",
+    "walls": [
+      {
+        "description": "Sandstone or limestone, as built, no insulation (assumed)",
+        "energy_efficiency_rating": 1
+      },
+      {
+        "description": "Solid brick, as built, no insulation (assumed)",
+        "energy_efficiency_rating": 1
+      }
+    ],
+    "main_heating": {
+      "description": "Boiler and radiators, mains gas",
+      "energy_efficiency_rating": 4
+    },
+    "suggested_improvements": [
+      {
+        "sequence": 1,
+        "typical_saving": { "value": 350, "currency": "GBP" },
+        "indicative_cost": "£4,000 - £14,000",
+        "improvement_type": "Q",
+        "improvement_details": { "improvement_number": 7 },
+        "energy_performance_rating": 72
+      },
+      {
+        "sequence": 2,
+        "typical_saving": { "value": 38, "currency": "GBP" },
+        "indicative_cost": "£800 - £1,200",
+        "improvement_type": "W1",
+        "improvement_details": { "improvement_number": 57 },
+        "energy_performance_rating": 73
+      },
+      {
+        "sequence": 3,
+        "typical_saving": { "value": 52, "currency": "GBP" },
+        "indicative_cost": "£45",
+        "improvement_type": "E",
+        "improvement_details": { "improvement_number": 35 },
+        "energy_performance_rating": 74
+      },
+      {
+        "sequence": 4,
+        "typical_saving": { "value": 361, "currency": "GBP" },
+        "indicative_cost": "£3,500 - £5,500",
+        "improvement_type": "U",
+        "improvement_details": { "improvement_number": 34 },
+        "energy_performance_rating": 81
+      }
+    ]
+  }
+}

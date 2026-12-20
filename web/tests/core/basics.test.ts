@@ -1,5 +1,20 @@
 import { describe, expect, it } from "vitest";
+import { formatAddressParts } from "../../src/core/address";
 import { pointsToC, sapToBand } from "../../src/core/bands";
+
+describe("formatAddressParts", () => {
+  it.each([
+    [["3", "Effingham Road", null, null, "BRISTOL"], "3 Effingham Road, Bristol"],
+    [["Flat 2", "10 High Street", "", "BRISTOL"], "Flat 2, 10 High Street, Bristol"],
+    [["12A", "Mill Lane", "WESTON-SUPER-MARE"], "12A Mill Lane, Weston-Super-Mare"],
+    [["1 Quay", "NEWCASTLE UPON TYNE"], "1 Quay, Newcastle upon Tyne"],
+    [["5 Rose Close", "BS1"], "5 Rose Close, BS1"],
+    [[null, undefined, " "], ""],
+  ])("formats %j", (parts, expected) => {
+    expect(formatAddressParts(parts)).toBe(expected);
+  });
+});
+
 import { measureForImprovementNumber, measureForText } from "../../src/core/measures";
 import { formatRange, parseIndicativeCost } from "../../src/core/money";
 import { normalCdf, probabilityAtLeast } from "../../src/core/stats";

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { CertificateParseError, normaliseCertificate } from "../../src/core/epc";
+import {
+  CertificateParseError,
+  currentMethodology,
+  normaliseCertificate,
+} from "../../src/core/epc";
+import liveShape from "../fixtures/live-shape-semi-d61.json";
 import sample20 from "../fixtures/mhclg-rdsap-20.0.0-sample.json";
 import sample21 from "../fixtures/mhclg-rdsap-21.0.1-sample.json";
 import terrace from "../fixtures/terrace-d58.json";
@@ -84,6 +89,32 @@ describe("normaliseCertificate", () => {
       ],
     });
     expect(s.recommendations.map((r) => r.upliftInSequence)).toEqual([null, null]);
+  });
+
+  it("reads the live API's shape (string descriptions, object savings, old methodology)", () => {
+    const s = normaliseCertificate(liveShape, "9999-9999-9999-9999-9999");
+    expect(s.sapCurrent).toBe(61);
+    expect(s.features.walls).toBe(
+      "Sandstone or limestone, as built, no insulation (assumed); Solid brick, as built, no insulation (assumed)",
+    );
+    expect(s.features.mainHeating).toBe("Boiler and radiators, mains gas");
+    expect(s.recommendations.map((r) => r.typicalSavingGbpPerYear)).toEqual([350, 38, 52, 361]);
+    expect(s.recommendations.map((r) => r.upliftInSequence)).toEqual([11, 1, 1, 7]);
+    expect(s.recommendations[2]?.indicativeCost).toEqual({ low: 45, high: 45 });
+    expect(s.methodology.isCurrentMethodology).toBe(false);
+  });
+
+  it.each([
+    [10.2, null, true],
+    [9.94, "RdSAP-Schema-21.0.1", false],
+    [null, "RdSAP-Schema-21.0.0", true],
+    [null, "RdSAP-Schema-20.0.0", false],
+    [null, "RdSAP-Schema-17.1", false],
+    [null, "SAP-Schema-19.1.0", true],
+    [null, "SAP-Schema-18.0.0", false],
+    [null, null, false],
+  ])("detects methodology for sap %s / %s", (sap, schema, expected) => {
+    expect(currentMethodology(sap, schema)).toBe(expected);
   });
 
   it("rejects payloads without a rating", () => {

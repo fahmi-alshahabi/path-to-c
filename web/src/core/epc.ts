@@ -1,3 +1,4 @@
+import { formatAddressParts } from "./address";
 import { type Band, isBand, sapToBand } from "./bands";
 import { MEASURES, type MeasureId, measureForImprovementNumber, measureForText } from "./measures";
 import { type CostRange, parseIndicativeCost } from "./money";
@@ -154,7 +155,10 @@ function parseRecommendations(raw: unknown, sapCurrent: number): Recommendation[
         indicativeCost: parseIndicativeCost(
           first(item, ["indicative_cost", "indicative_cost_text"]),
         ),
-        typicalSavingGbpPerYear: num(item.typical_saving),
+        // Live API: { value, currency }; older exports: a bare number.
+        typicalSavingGbpPerYear: isObject(item.typical_saving)
+          ? num(item.typical_saving.value)
+          : num(item.typical_saving),
         sapAfter: num(first(item, ["energy_performance_rating", "energy_rating_after"])),
         upliftInSequence: null as number | null,
       };
@@ -170,17 +174,27 @@ function parseRecommendations(raw: unknown, sapCurrent: number): Recommendation[
   return rows;
 }
 
+/**
+ * True for certificates produced under today's methodology (SAP 10.x / RdSAP 10).
+ * RdSAP-Schema-20 certificates use the older SAP 9.94 method; RdSAP 10 arrived with
+ * schema 21. New-build SAP-Schema-19.x certificates use SAP 10.x.
+ */
+export function currentMethodology(sapVersion: number | null, schemaType: string | null): boolean {
+  if (sapVersion !== null) return sapVersion >= 10;
+  const rdsap = /^RdSAP-Schema-(\d+)/.exec(schemaType ?? "");
+  if (rdsap?.[1]) return Number(rdsap[1]) >= 21;
+  const sap = /^SAP-Schema-(\d+)/.exec(schemaType ?? "");
+  if (sap?.[1]) return Number(sap[1]) >= 19;
+  return false;
+}
+
 function formatAddress(obj: Json): string | null {
-  const parts = [
-    "address_line_1",
-    "address_line_2",
-    "address_line_3",
-    "address_line_4",
-    "post_town",
-  ]
-    .map((key) => str(obj[key]))
-    .filter((part): part is string => part !== null);
-  return parts.length > 0 ? parts.join(", ") : null;
+  const text = formatAddressParts(
+    ["address_line_1", "address_line_2", "address_line_3", "address_line_4", "post_town"].map(
+      (key) => str(obj[key]),
+    ),
+  );
+  return text === "" ? null : text;
 }
 
 export function normaliseCertificate(input: unknown, certificateNumber?: string): PropertySnapshot {
@@ -196,8 +210,7 @@ export function normaliseCertificate(input: unknown, certificateNumber?: string)
   const bandRaw = str(first(root, ["current_energy_efficiency_band", "current_energy_band"]));
   const sapVersion = num(root.sap_version);
   const schemaType = str(root.schema_type);
-  const isCurrentMethodology =
-    (sapVersion !== null && sapVersion >= 10) || /RdSAP-Schema-2[01]/.test(schemaType ?? "");
+  const isCurrentMethodology = currentMethodology(sapVersion, schemaType);
   const mainsGasRaw = isObject(root.sap_energy_source)
     ? str(root.sap_energy_source.mains_gas)
     : null;

@@ -82,6 +82,24 @@ describe("optimise", () => {
     expect(r.bestWithinCap?.candidateIds).toEqual(["loft"]);
   });
 
+  it("fills the cap with the most rating, even when that makes C less 'lucky' (regression)", () => {
+    // Found with real data: adding a cheap in-sequence step lowers variance, which lowers
+    // P(C) when the mean is far below 69. The cap route must still include it.
+    const r = optimise(
+      input(
+        [
+          cand("loft", 1, 225, { sequence: 1 }),
+          cand("walls", 12, 9000, { sequence: 2, upliftSdOutOfSequence: 2.4 }),
+          cand("draughts", 2, 100, { sequence: 4, upliftSdOutOfSequence: 0.75 }),
+          cand("pv", 6, 15000, { sequence: 7 }),
+        ],
+        { currentSap: 47, assessmentSd: 3, capRemaining: 10000 },
+      ),
+    );
+    expect(r.bestWithinCap?.candidateIds.sort()).toEqual(["draughts", "loft", "walls"]);
+    expect(r.bestWithinCap?.expectedSap).toBe(62);
+  });
+
   it("excludes fossil-fuel spend from the cap but not from the cost", () => {
     const plan = evaluatePlan(input([]), [cand("boiler", 8, 3000, { capShare: 0 })]);
     expect(plan.cost.mid).toBe(3000);

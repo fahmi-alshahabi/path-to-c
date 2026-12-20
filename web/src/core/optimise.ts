@@ -194,13 +194,16 @@ export function optimise(input: OptimiseInput): OptimiseResult {
     maxProbability = Math.max(maxProbability, plan.probabilityC);
     if (plan.probabilityC >= input.confidence && better(plan, cheapest)) cheapest = plan;
     if (plan.probabilityC >= input.saferConfidence && better(plan, safer)) safer = plan;
+    // Within the cap, maximise the expected rating, not P(C). When C is out of reach,
+    // P(C) rewards *uncertainty* (a wider spread puts more mass above the line), which
+    // would wrongly drop cheap, certain measures. Ties: higher P(C), then cheaper.
     if (plan.withinCap) {
       const beats =
         bestWithinCap === null ||
-        plan.probabilityC > bestWithinCap.probabilityC + 1e-9 ||
-        (Math.abs(plan.probabilityC - bestWithinCap.probabilityC) <= 1e-9 &&
-          (plan.expectedSap > bestWithinCap.expectedSap + 1e-9 ||
-            (Math.abs(plan.expectedSap - bestWithinCap.expectedSap) <= 1e-9 &&
+        plan.expectedSap > bestWithinCap.expectedSap + 1e-9 ||
+        (Math.abs(plan.expectedSap - bestWithinCap.expectedSap) <= 1e-9 &&
+          (plan.probabilityC > bestWithinCap.probabilityC + 1e-9 ||
+            (Math.abs(plan.probabilityC - bestWithinCap.probabilityC) <= 1e-9 &&
               better(plan, bestWithinCap))));
       if (beats) bestWithinCap = plan;
     }
