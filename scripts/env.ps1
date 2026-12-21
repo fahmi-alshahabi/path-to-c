@@ -27,6 +27,7 @@ $env:WRANGLER_SEND_METRICS     = 'false'
 # Optional secrets, one value per file, never printed.
 $secretMap = @{
     'EPC_API_TOKEN'         = 'epc_api_token.txt'
+    'STATS_TOKEN'           = 'stats_token.txt'
     'CLOUDFLARE_API_TOKEN'  = 'cloudflare_api_token.txt'
     'CLOUDFLARE_ACCOUNT_ID' = 'cloudflare_account_id.txt'
 }

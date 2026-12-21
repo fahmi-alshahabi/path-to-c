@@ -85,12 +85,19 @@ Tips usually convert worse than a paid product, but they cost nothing to build a
 | Metric | Where | Target |
 |---|---|---|
 | Search impressions and clicks | Google Search Console → Performance | First impressions within about 4 weeks; guides ranking for "<type> EPC C" queries by month 3 |
-| Lookups (search API calls) | Cloudflare → Workers & Pages → path-to-c → Observability: count log events where `route` is `/api/epc/search` | 100+ a week by week 6 |
-| Plans viewed (certificate API calls) | Same, where `route` is `/api/epc/certificate/:number` | 40%+ of lookups |
+| Page views, by page and by referring site (LinkedIn, Reddit, share links, search engines) | `npm run stats` in `web/` (below) | A spike after each post; "share-page" visits show the LinkedIn share links working |
+| Example-plan views | `npm run stats`, the "Example plan" column | The main LinkedIn link, so it should track LinkedIn posts |
+| Lookups (postcode searches) | `npm run stats`, the "Searches" column | 100+ a week by week 6 |
+| Plans viewed (real properties) | `npm run stats`, the "Plans" column | 40%+ of lookups |
 | Tips | Ko-fi dashboard | £10 in total (the goal) |
 | Paid reports (if built) | Merchant of record dashboard | At least one |
 
-**After a post, check within 3 days.** Workers Logs keeps events for 3 days on the free plan, so note the counts somewhere if you want a history. Each API request writes one JSON log line with `route`, `status`, `cache` and the postcode's first half (never the full postcode). The example plan runs entirely in the browser, so it doesn't appear there. GitHub → the repo → Insights → Traffic shows README views and referring sites (such as linkedin.com) for the last 14 days.
+**How to read the numbers.** From the project root, run `. .\scripts\env.ps1`, then `cd web` and `npm run stats` (the last 14 days) or `npm run stats -- 60` (the last 60). It prints page views, example-plan views, searches, searches with no results, plans and errors per day, then where visitors came from and the most viewed pages. The counts are kept indefinitely, are plain numbers per day, and identify no one (ADR-013), so they're safe to quote in posts and on a CV.
+
+- Page views are a floor. Browsers that block the count, or that send Global Privacy Control or Do Not Track, aren't counted. Searches and plans are counted on the server, so they're complete.
+- There are no unique visitors, on purpose: counting people would need an identifier.
+- "share-page" means a visit through the GitHub Pages share links, which in practice means LinkedIn. "direct" means the browser sent no referrer, which includes many app in-browsers.
+- Workers Logs (Cloudflare → Workers & Pages → path-to-c → Observability) still hold the individual requests for 3 days, with `route`, `status`, `cache`, the number of results and the postcode's first half, if you need detail. GitHub → the repo → Insights → Traffic shows README views and referring sites for the last 14 days.
 
 ## Links to use when sharing
 
@@ -117,7 +124,7 @@ On Reddit and in forums, text posts don't show previews, so the direct `workers.
 3. **Reddit:** read the subreddit's rules on self-promotion, and post as a text post with the links in the body. Say plainly that you built it and want feedback.
 4. **Reply to comments within the first hour or two.** Early replies keep a post visible. For "who's behind this?" or "what's the catch?", link the About page. For "how accurate is it?", link the insights page's `#backtest` section.
 5. **Turn feedback into issues.** Note each concrete request or bug as a GitHub issue, without the commenter's personal details.
-6. **Within 3 days,** note the numbers (see "Metrics to watch"): searches and plans from Workers Logs, GitHub traffic, Ko-fi and the posts' own statistics.
+6. **The next day and after a week,** run `npm run stats` (see "Metrics to watch"), and note GitHub traffic (kept 14 days), Ko-fi and the posts' own statistics.
 
 ## Ready-to-post drafts (for the owner to post; Claude doesn't post as you)
 

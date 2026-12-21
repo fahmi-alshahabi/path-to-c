@@ -112,3 +112,22 @@ Over-promising is the costly error in a compliance tool, so the unbiased setting
 - A plain link converts worse than a floating widget. That's the price of the CSP and the privacy promise.
 - Tips go straight to the owner's PayPal or Stripe account, so Path to C never handles payment data. Processor fees (about 3% + 30¢) apply.
 - The paid report (ADR-009) remains the next step if usage grows.
+
+## ADR-013: Cookie-free daily usage counts in a Durable Object
+
+**Context.** After a launch post, the owner needs to know whether anyone came, from where, and whether they made plans. That decides whether the paid report (ADR-009) is worth building, and gives honest numbers for a CV. Workers Logs keep only 3 days on the free plan, and the example plan (the main LinkedIn link) runs entirely in the browser, so it never reached the logs. The privacy promise rules out cookies, identifiers and third-party analytics scripts (ADR-008). The Cloudflare login is deliberately deploy-only, so it can't create a D1 database or a KV namespace, and Workers Analytics Engine needs a separate read token from the dashboard.
+
+**Decision.** Count events as plain numbers per UTC day in one SQLite-backed Durable Object (`UsageCounter`, `web/src/worker/counter.ts`). A Durable Object deploys with the Worker under the existing login and is included in the free plan.
+- The Worker counts what it already sees: `search`, `search:empty`, `plan` and `error:<status>` for the EPC API.
+- Each page sends one `navigator.sendBeacon` to `/api/visit` with its page key and the referring site's host name. The Worker reduces the host to a coarse label (`linkedin`, `reddit`, `share-page`, `google`, `other`, `direct`) before counting. A click within the site sends no source.
+- Event names come only from fixed patterns (`web/src/worker/usage.ts`), so no postcode, address, certificate number, IP address or identifier can enter a count.
+- Counting runs in `waitUntil` after the response, and a failure is only logged.
+- The beacon runs only on the live site, never when the browser sends Global Privacy Control or Do Not Track, and is rate-limited under its own key. Cross-site requests and requests marked `X-No-Count` (the smoke test and the live sweep) are ignored.
+- `GET /api/stats` returns the counts to the owner with a bearer token (`STATS_TOKEN`, a Worker secret); `web/scripts/stats.mjs` prints them as tables.
+
+**Consequences.**
+- The owner gets a lasting daily history of page views, searches, plans, errors and referring sites, including example-plan views, at no cost.
+- Page views from browsers that block the beacon or send a privacy signal are missed, so treat the numbers as a floor. Searches and plans are counted on the server, so they are complete.
+- There are no unique-visitor counts, by design: that would need an identifier.
+- One object serialises every write. That is far beyond today's traffic; shard by day if it ever isn't.
+- The privacy page explains the counts, and a test keeps the explanation in place.

@@ -1,4 +1,5 @@
 import "./styles/main.css";
+import { countVisit } from "./visit";
 
 /** Marks the current section in the main navigation for screen readers and styling. */
 function markCurrentNav(): void {
@@ -12,3 +13,4 @@ function markCurrentNav(): void {
 }
 
 markCurrentNav();
+countVisit();

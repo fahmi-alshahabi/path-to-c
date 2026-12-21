@@ -9,7 +9,7 @@ Path to C is built to need very little attention. Expect about **1 hour a month*
 | Check the rules haven't changed | Search GOV.UK for "minimum energy efficiency standard private rented" and "MEES regulations 2030". If the regulations have been laid or changed, update `docs/REGULATIONS.md`, then `web/src/core/rules.ts` and its tests, and the "last checked" date. |
 | Merge dependency updates | Dependabot opens pull requests. Merge them when CI is green. |
 | Check external links | GOV.UK pages get renamed and redirected. Open the links on the rules page, the methodology page and the plan's "Next steps" (`web/src/client/plan/App.tsx`), and update any that redirect or fail. All returned 200 on 21 December 2026. |
-| Glance at usage | Cloudflare dashboard → Workers & Pages → path-to-c → Metrics: requests, errors and CPU. For searches and plans separately, use Observability and filter on the `route` field (logs are kept 3 days; see GROWTH.md, "Metrics to watch"). |
+| Glance at usage | From the project root, run `. .\scripts\env.ps1`, then `cd web` and `npm run stats -- 31` for daily page views, searches, plans, errors and where visitors came from (ADR-013). Cloudflare dashboard → Workers & Pages → path-to-c → Metrics shows requests, errors and CPU; Observability keeps individual log lines for 3 days. |
 | Check search | Google Search Console → Performance shows queries and clicks; Pages shows indexing problems. Keep the `google-site-verification` meta tag in `web/index.html`, since removing it un-verifies the site. If you add a custom domain, add it as a new property. |
 | Answer issues | GitHub Issues is the public contact route on the privacy page. |
 | Check tips (once Ko-fi is live) | Ko-fi dashboard. Confirm "Get all of Ko-fi" is still off under Settings → Payment, so one-off tips stay at a 0% Ko-fi fee. If the page address ever changes, update `SUPPORT_URL` in `web/src/site-config.ts` and `.github/FUNDING.yml`, then redeploy. |
@@ -32,6 +32,14 @@ Path to C is built to need very little attention. Expect about **1 hour a month*
 
 > The token was pasted into a chat during setup. Regenerating it once is a sensible precaution.
 
+## When the stats token changes or leaks
+
+The stats token only reads the daily counts, but keep it private anyway.
+
+1. Make a new random value and save it in `.secrets/stats_token.txt`.
+2. Push it to Cloudflare from `web/`: `(Get-Content -Raw ..\.secrets\stats_token.txt).Trim() | npx wrangler secret put STATS_TOKEN`.
+3. Check with `npm run stats`.
+
 ## If something breaks
 
 | Symptom | Likely cause | Fix |
@@ -42,6 +50,7 @@ Path to C is built to need very little attention. Expect about **1 hour a month*
 | The register changed its JSON shape | Schema change | Add a fixture to `web/tests/fixtures`, adjust `core/epc.ts`, and mirror the change in `pipeline/src/pathtoc/epc.py`. The contract tests keep the two in step. Then bump `CACHE_SCHEMA` (below). |
 | A fix to addresses or certificate parsing doesn't show | The Worker caches *processed* responses (24 hours for searches, 7 days for certificates) where a cache exists, such as on a custom domain or under `wrangler dev` | Bump `CACHE_SCHEMA` in `web/src/worker/index.ts` whenever that processing changes. Browsers also keep search results for up to 24 hours. |
 | A bad deploy | — | `npx wrangler rollback` |
+| `npm run stats` says 401 | The token in `.secrets/stats_token.txt` doesn't match the Worker secret | Push it again (see above). A 404 means the secret isn't set at all. |
 
 ## Costs
 

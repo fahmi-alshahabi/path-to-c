@@ -29,6 +29,10 @@ function assert(condition, message) {
 
 let firstCertificate = null;
 
+/** API calls from this script are left out of the usage counts (ADR-013). */
+const api = (path, init = {}) =>
+  fetch(`${base}${path}`, { ...init, headers: { ...init.headers, "X-No-Count": "1" } });
+
 await check("home page + security headers", async () => {
   const res = await fetch(`${base}/`);
   assert(res.status === 200, `status ${res.status}`);
@@ -72,14 +76,14 @@ await check("sitemap", async () => {
 });
 
 await check("api health", async () => {
-  const body = await (await fetch(`${base}/api/health`)).json();
+  const body = await (await api("/api/health")).json();
   assert(body.status === "ok", "not ok");
   assert(body.epcLookup === "configured", `epcLookup=${body.epcLookup}`);
   return `version ${body.version}`;
 });
 
 await check("postcode search", async () => {
-  const res = await fetch(`${base}/api/epc/search?postcode=${encodeURIComponent(postcode)}`);
+  const res = await api(`/api/epc/search?postcode=${encodeURIComponent(postcode)}`);
   assert(res.status === 200, `status ${res.status}`);
   const body = await res.json();
   assert(Array.isArray(body.results) && body.results.length > 0, "no results");
@@ -89,7 +93,7 @@ await check("postcode search", async () => {
 
 await check("certificate → snapshot", async () => {
   assert(firstCertificate, "no certificate from search");
-  const res = await fetch(`${base}/api/epc/certificate/${firstCertificate}`);
+  const res = await api(`/api/epc/certificate/${firstCertificate}`);
   assert(res.status === 200, `status ${res.status}`);
   const s = await res.json();
   assert(typeof s.sapCurrent === "number", "no rating");
@@ -97,11 +101,24 @@ await check("certificate → snapshot", async () => {
 });
 
 await check("validation", async () => {
-  const bad = await fetch(`${base}/api/epc/search?postcode=nope`);
+  const bad = await api("/api/epc/search?postcode=nope");
   assert(bad.status === 400, `bad postcode → ${bad.status}`);
-  const badCert = await fetch(`${base}/api/epc/certificate/123`);
+  const badCert = await api("/api/epc/certificate/123");
   assert(badCert.status === 400, `bad certificate → ${badCert.status}`);
   return "400s as expected";
+});
+
+await check("usage counter", async () => {
+  const beacon = await api("/api/visit", {
+    method: "POST",
+    body: JSON.stringify({ page: "/", from: "" }),
+  });
+  assert(beacon.status === 204, `page-view beacon → ${beacon.status}`);
+  const junk = await api("/api/visit", { method: "POST", body: "not json" });
+  assert(junk.status === 400, `malformed beacon → ${junk.status}`);
+  const stats = await api("/api/stats");
+  assert(stats.status === 401, `stats without a token → ${stats.status}`);
+  return "beacon 204, malformed 400, stats locked";
 });
 
 for (const r of results) {

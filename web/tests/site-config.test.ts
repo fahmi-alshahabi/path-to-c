@@ -1,12 +1,26 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { SUPPORT_URL } from "../src/site-config";
+import { SHARE_URL, SITE_URL, SUPPORT_URL } from "../src/site-config";
 
 const web = join(import.meta.dirname, "..");
 const read = (...parts: string[]) => readFileSync(join(web, ...parts), "utf8");
 
 describe("site config", () => {
+  it("keeps the share-page script's addresses in step with the site config", () => {
+    const script = read("scripts", "share-pages.mjs");
+    expect(script).toContain(`const SITE = "${SITE_URL}";`);
+    expect(script).toContain(`const SHARE = "${SHARE_URL}";`);
+  });
+
+  it("explains the usage counts wherever pages send them", () => {
+    expect(read("src", "client", "site.ts")).toContain("countVisit()");
+    const privacy = read("privacy", "index.html");
+    expect(privacy).toContain("<h2>Usage counts</h2>");
+    expect(privacy).toMatch(/Global Privacy Control/);
+    expect(read("about", "index.html")).toMatch(/daily totals/);
+  });
+
   it("has no support link, or a plain Ko-fi page address", () => {
     // Rejects http://, other sites and pasted tracking parameters. It can't catch a
     // misspelt page name, so open the live link after every change.

@@ -210,3 +210,222 @@ describe("unknown routes", () => {
     expect(await res.json()).toMatchObject({ error: { code: "not_found" } });
   });
 });
+
+describe("usage counts (ADR-013)", () => {
+  /** A fake counter Durable Object that records what the Worker sends it. */
+  function counterEnv(overrides: Partial<Env> = {}) {
+    const added: string[][] = [];
+    const days: string[] = [];
+    const reads: string[] = [];
+    const env: Env = {
+      ...ENV,
+      COUNTER: {
+        idFromName: (name) => `id:${name}`,
+        get: () => ({
+          fetch: async (input, init) => {
+            const url = new URL(input);
+            if (url.pathname === "/add") {
+              const body = JSON.parse(String(init?.body)) as { day: string; events: string[] };
+              added.push(body.events);
+              days.push(body.day);
+              return new Response(null, { status: 204 });
+            }
+            reads.push(url.searchParams.get("since") ?? "");
+            return Response.json([{ day: "2026-12-21", event: "plan", count: 3 }]);
+          },
+        }),
+      },
+      ...overrides,
+    };
+    return { env, added, days, reads };
+  }
+
+  /** An execution context whose waitUntil promises a test can await. */
+  function executionContext() {
+    const pending: Promise<unknown>[] = [];
+    const ctx = {
+      waitUntil: (promise: Promise<unknown>) => void pending.push(promise),
+      passThroughOnException: () => undefined,
+      props: {},
+    };
+    return { ctx, settled: () => Promise.all(pending) };
+  }
+
+  const beacon = (body: string, headers: Record<string, string> = {}) => ({
+    method: "POST",
+    body,
+    headers: { "Content-Type": "text/plain;charset=UTF-8", ...headers },
+  });
+
+  it("counts searches, empty searches and plans, without the postcode or certificate", async () => {
+    const { env, added, days } = counterEnv();
+    const { ctx, settled } = executionContext();
+    fetchMock.mockResolvedValueOnce(
+      json({
+        data: [
+          {
+            certificateNumber: "1111-1111-1111-1111-1111",
+            addressLine1: "1 High Street",
+            postTown: "Bristol",
+            uprn: 1,
+            registrationDate: "2024-01-01",
+            currentEnergyEfficiencyBand: "D",
+          },
+        ],
+      }),
+    );
+    await app.request("/api/epc/search?postcode=BS1%204DJ", {}, env, ctx);
+    fetchMock.mockResolvedValueOnce(json({ data: [] }));
+    await app.request("/api/epc/search?postcode=BS1%204DJ", {}, env, ctx);
+    fetchMock.mockResolvedValueOnce(json(terrace));
+    await app.request("/api/epc/certificate/0000-1111-2222-3333-4444", {}, env, ctx);
+    await settled();
+
+    expect(added).toEqual([["search"], ["search", "search:empty"], ["plan"]]);
+    expect(days.every((day) => /^\d{4}-\d{2}-\d{2}$/.test(day))).toBe(true);
+    const sent = JSON.stringify(added);
+    expect(sent).not.toMatch(/BS1|4DJ|0000-1111/);
+  });
+
+  it("counts API errors by status", async () => {
+    const { env, added } = counterEnv();
+    const { ctx, settled } = executionContext();
+    await app.request("/api/epc/search?postcode=nope", {}, env, ctx);
+    await settled();
+    expect(added).toEqual([["error:400"]]);
+  });
+
+  it("leaves out requests marked X-No-Count (the smoke test and the live sweep)", async () => {
+    const { env, added } = counterEnv();
+    const { ctx, settled } = executionContext();
+    fetchMock.mockResolvedValue(json({ data: [] }));
+    await app.request(
+      "/api/epc/search?postcode=BS1%204DJ",
+      { headers: { "X-No-Count": "1" } },
+      env,
+      ctx,
+    );
+    await app.request("/api/visit", beacon('{"page":"/"}', { "X-No-Count": "1" }), env, ctx);
+    await settled();
+    expect(added).toEqual([]);
+  });
+
+  it("never lets a failing counter break the response", async () => {
+    const { env } = counterEnv({
+      COUNTER: {
+        idFromName: () => "id",
+        get: () => ({ fetch: async () => Promise.reject(new Error("counter unavailable")) }),
+      },
+    });
+    const { ctx, settled } = executionContext();
+    fetchMock.mockResolvedValue(json({ data: [] }));
+    const res = await app.request("/api/epc/search?postcode=BS1%204DJ", {}, env, ctx);
+    await settled();
+    expect(res.status).toBe(200);
+    const logged = logSpy.mock.calls.map((call: unknown[]) => String(call[0])).join("\n");
+    expect(logged).toContain('"msg":"count failed"');
+  });
+
+  it("counts a page view with a coarse source label", async () => {
+    const { env, added } = counterEnv();
+    const { ctx, settled } = executionContext();
+    const res = await app.request(
+      "/api/visit",
+      beacon('{"page":"/plan/?example","from":"com.linkedin.android"}', {
+        "Sec-Fetch-Site": "same-origin",
+      }),
+      env,
+      ctx,
+    );
+    await settled();
+    expect(res.status).toBe(204);
+    expect(await res.text()).toBe("");
+    expect(added).toEqual([["view:/plan/?example", "from:linkedin"]]);
+  });
+
+  it.each([
+    ["not json"],
+    ['{"page":"/plan/?cert=0000-1111-2222-3333-4444"}'],
+    ['{"page":"/","from":3}'],
+    [`{"page":"/","from":"${"a".repeat(600)}"}`],
+  ])("rejects the malformed beacon %s", async (body) => {
+    const { env, added } = counterEnv();
+    const { ctx, settled } = executionContext();
+    const res = await app.request("/api/visit", beacon(body), env, ctx);
+    await settled();
+    expect(res.status).toBe(400);
+    expect(added).toEqual([]);
+  });
+
+  it("ignores beacons sent from other sites", async () => {
+    const { env, added } = counterEnv();
+    const { ctx, settled } = executionContext();
+    const res = await app.request(
+      "/api/visit",
+      beacon('{"page":"/"}', { "Sec-Fetch-Site": "cross-site" }),
+      env,
+      ctx,
+    );
+    await settled();
+    expect(res.status).toBe(204);
+    expect(added).toEqual([]);
+  });
+
+  it("rate limits beacons under their own key, apart from lookups", async () => {
+    const keys: string[] = [];
+    const { env, added } = counterEnv({
+      RATE_LIMITER: {
+        limit: async ({ key }) => {
+          keys.push(key);
+          return { success: false };
+        },
+      },
+    });
+    const res = await app.request(
+      "/api/visit",
+      beacon('{"page":"/"}', { "CF-Connecting-IP": "203.0.113.9" }),
+      env,
+    );
+    expect(res.status).toBe(429);
+    expect(keys).toEqual(["visit:203.0.113.9"]);
+    expect(added).toEqual([]);
+  });
+
+  it("accepts beacons when no counter is bound (local builds)", async () => {
+    const res = await app.request("/api/visit", beacon('{"page":"/"}'), ENV);
+    expect(res.status).toBe(204);
+  });
+
+  it("hides the stats route unless a token is configured, and requires it", async () => {
+    const { env } = counterEnv();
+    expect((await app.request("/api/stats", {}, env)).status).toBe(404);
+
+    const locked = { ...env, STATS_TOKEN: "s3cret-token" };
+    expect((await app.request("/api/stats", {}, locked)).status).toBe(401);
+    const wrong = { headers: { Authorization: "Bearer s3cret-tokem" } };
+    expect((await app.request("/api/stats", wrong, locked)).status).toBe(401);
+    const short = { headers: { Authorization: "Bearer s3cret" } };
+    expect((await app.request("/api/stats", short, locked)).status).toBe(401);
+  });
+
+  it("returns the counts since the first day asked for", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-21T10:00:00Z"));
+    try {
+      const { env, reads } = counterEnv({ STATS_TOKEN: "s3cret-token" });
+      const auth = { headers: { Authorization: "Bearer s3cret-token" } };
+      const res = await app.request("/api/stats?days=7", auth, env);
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual({
+        since: "2026-12-15",
+        rows: [{ day: "2026-12-21", event: "plan", count: 3 }],
+      });
+      await app.request("/api/stats?days=0", auth, env);
+      await app.request("/api/stats?days=lots", auth, env);
+      await app.request("/api/stats", auth, env);
+      expect(reads).toEqual(["2026-12-15", "2026-12-21", "2026-11-22", "2026-11-22"]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

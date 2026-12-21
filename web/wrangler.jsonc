@@ -23,6 +23,13 @@
       "namespace_id": "1001",
       "simple": { "limit": 30, "period": 60 }
     }
-  ]
-  // Secrets (never committed): EPC_API_TOKEN, set with `wrangler secret put EPC_API_TOKEN`.
+  ],
+  // Cookie-free daily usage counts (ADR-013): one SQLite-backed Durable Object, free plan.
+  "durable_objects": {
+    "bindings": [{ "name": "COUNTER", "class_name": "UsageCounter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UsageCounter"] }]
+  // Secrets (never committed), set with `wrangler secret put <NAME>`:
+  //   EPC_API_TOKEN  the GOV.UK EPC API token
+  //   STATS_TOKEN    reads usage counts at /api/stats (scripts/stats.mjs)
 }

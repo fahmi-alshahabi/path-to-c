@@ -54,7 +54,10 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function get(path: string): Promise<{ status: number; body: unknown }> {
   await sleep(PAUSE_MS);
-  const res = await fetch(base + path, { headers: { Accept: "application/json" } });
+  const res = await fetch(base + path, {
+    // Left out of the usage counts (ADR-013).
+    headers: { Accept: "application/json", "X-No-Count": "1" },
+  });
   let body: unknown = null;
   try {
     body = await res.json();
