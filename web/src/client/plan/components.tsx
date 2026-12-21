@@ -1,7 +1,14 @@
 import type { ComponentChildren } from "preact";
 import { BAND_FLOOR, BANDS, type Band, sapToBand } from "../../core/bands";
 import { formatGbp, formatRange } from "../../core/money";
-import type { ExemptionHint, MeasureLine, PlanOptionView, PlanResult } from "../../core/plan";
+import {
+  CAP_FIT_TEXT,
+  capFit,
+  type ExemptionHint,
+  type MeasureLine,
+  type PlanOptionView,
+  type PlanResult,
+} from "../../core/plan";
 import type { Deadline } from "../../core/rules";
 import { formatDate, formatPercent, plural } from "../format";
 
@@ -160,12 +167,14 @@ export function PlanCard({
   option,
   title,
   intro,
+  id,
   primary = false,
 }: {
   plan: PlanResult;
   option: PlanOptionView;
   title: string;
   intro: string;
+  id: string;
   primary?: boolean;
 }) {
   const lines = option.measureIds
@@ -178,12 +187,9 @@ export function PlanCard({
       ? `${formatGbp(option.capCounted.mid)} counts towards your cap`
       : "All of it counts towards your cap";
   return (
-    <section
-      class={primary ? "card card--brand" : "card"}
-      aria-labelledby={`${option.measureIds.join("-")}-title`}
-    >
+    <section class={primary ? "card card--brand" : "card"} id={id} aria-labelledby={`${id}-title`}>
       <div class="card__title">
-        <h2 id={`${option.measureIds.join("-")}-title`}>{title}</h2>
+        <h2 id={`${id}-title`}>{title}</h2>
         <span class={primary ? "pill pill--brand" : "pill"}>
           {formatPercent(option.probabilityC)} chance of C
         </span>
@@ -207,7 +213,7 @@ export function PlanCard({
         <Stat
           label="Your cap left"
           value={formatGbp(plan.cap.remaining)}
-          sub={option.withinCap ? "This plan fits within it" : "This plan goes over it"}
+          sub={CAP_FIT_TEXT[capFit(option.capCounted, plan.cap.remaining)]}
         />
       </div>
       {done.length > 0 ? (
@@ -241,6 +247,44 @@ export function PlanCard({
         ))}
       </ul>
     </section>
+  );
+}
+
+/** The answer in two lines near the top of the page, linking down to the full plan. */
+export function PlanGlance({ plan }: { plan: PlanResult }) {
+  const target = plan.cheapest
+    ? "route-cheapest"
+    : plan.bestWithinCap
+      ? "route-cap"
+      : "route-unreachable";
+  let headline: string;
+  let detail: string;
+  let linkText = "See your options";
+  if (plan.route === "works-within-cap" && plan.cheapest) {
+    headline = `Cheapest likely route to C: ${formatRange(plan.cheapest.cost)}`;
+    detail = `A ${formatPercent(plan.cheapest.probabilityC)} chance that a fresh assessment rates the home C or above.`;
+    linkText = "See the plan";
+  } else if (plan.route === "works-exceed-cap" && plan.cheapest) {
+    headline =
+      plan.cap.remaining > 0
+        ? `Reaching C likely costs more than your ${formatGbp(plan.cap.remaining)} cap`
+        : "You've already spent the full cap";
+    detail = `The cheapest likely route is ${formatRange(plan.cheapest.cost)}. You're not required to spend more than the cap.`;
+  } else if (plan.route === "unreachable") {
+    headline = "Reaching C looks unlikely with the measures on this EPC";
+    detail = "Doing what you can within the cap, and the exemptions, are your options.";
+  } else {
+    return null;
+  }
+  return (
+    <div class="notice">
+      <strong>{headline}</strong>
+      {detail}{" "}
+      <a class="nowrap" href={`#${target}`}>
+        {linkText}
+        <span aria-hidden="true"> ↓</span>
+      </a>
+    </div>
   );
 }
 

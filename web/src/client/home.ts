@@ -27,6 +27,13 @@ function setStatus(nodes: Array<Node | string>): void {
   statusEl?.replaceChildren(...nodes);
 }
 
+/** On phones the answer lands below the fold: bring it into view. Desktops already show it. */
+function revealStatus(): void {
+  if (!statusEl || statusEl.getBoundingClientRect().top < window.innerHeight - 96) return;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  statusEl.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+}
+
 function paragraph(text: string, className = "hint"): HTMLParagraphElement {
   const p = document.createElement("p");
   p.className = className;
@@ -126,6 +133,7 @@ async function search(raw: string): Promise<void> {
   } finally {
     if (button) button.disabled = false;
   }
+  revealStatus();
 }
 
 form?.addEventListener("submit", (event) => {

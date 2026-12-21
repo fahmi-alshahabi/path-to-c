@@ -1,7 +1,8 @@
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { normaliseCertificate } from "../../src/core/epc";
 import { EVIDENCE } from "../../src/core/evidence";
-import { buildPlan, forecastWorks, UNCERTAINTY } from "../../src/core/plan";
+import { buildPlan, CAP_FIT_TEXT, capFit, forecastWorks, UNCERTAINTY } from "../../src/core/plan";
 import upliftSlopes from "../../src/core/uplift-slopes.json";
 import terrace from "../fixtures/terrace-d58.json";
 
@@ -11,6 +12,35 @@ const snapshot = normaliseCertificate(terrace);
 function titles(ids: readonly string[] | undefined, plan: ReturnType<typeof buildPlan>) {
   return (ids ?? []).map((id) => plan.measures.find((m) => m.id === id)?.measureId).sort();
 }
+
+describe("capFit", () => {
+  it.each([
+    [{ low: 4_000, mid: 6_000, high: 8_000 }, 10_000, "fits"],
+    [{ low: 10_000, mid: 10_000, high: 10_000 }, 10_000, "fits"],
+    [{ low: 4_060, mid: 9_090, high: 14_120 }, 10_000, "fits-at-mid"],
+    [{ low: 4_905, mid: 10_135, high: 15_365 }, 10_000, "over-at-mid"],
+    [{ low: 11_000, mid: 12_000, high: 13_000 }, 10_000, "over"],
+    [{ low: 50, mid: 75, high: 100 }, 0, "over"],
+  ])("%j against a cap of %d is %s", (counted, cap, expected) => {
+    expect(capFit(counted, cap)).toBe(expected);
+  });
+
+  it("agrees with the planner's mid-estimate judgement", () => {
+    fc.assert(
+      fc.property(
+        fc.integer({ min: 0, max: 30_000 }),
+        fc.integer({ min: 0, max: 30_000 }),
+        fc.integer({ min: 0, max: 20_000 }),
+        (a, b, cap) => {
+          const [low, high] = a <= b ? [a, b] : [b, a];
+          const fit = capFit({ low, mid: (low + high) / 2, high }, cap);
+          expect(fit === "fits" || fit === "fits-at-mid").toBe((low + high) / 2 <= cap);
+          expect(CAP_FIT_TEXT[fit].length).toBeGreaterThan(0);
+        },
+      ),
+    );
+  });
+});
 
 describe("buildPlan on a typical D-rated terrace", () => {
   const plan = buildPlan(snapshot, { today });

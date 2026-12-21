@@ -15,6 +15,11 @@ type AppEnv = { Bindings: Env; Variables: Variables };
 
 const SEARCH_TTL_SECONDS = 24 * 60 * 60;
 const CERTIFICATE_TTL_SECONDS = 7 * 24 * 60 * 60;
+/**
+ * Cached bodies are processed (formatted addresses, normalised certificates), so bump this
+ * whenever that processing changes, or old output is served until the TTL runs out.
+ */
+const CACHE_SCHEMA = 2;
 
 /** Cache API helper. It is a no-op where the runtime has no default cache (tests, workers.dev). */
 async function cached(
@@ -23,7 +28,7 @@ async function cached(
   produce: () => Promise<unknown>,
 ): Promise<{ body: unknown; hit: boolean }> {
   const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
-  const request = new Request(`https://cache.pathtoc.internal/${key}`);
+  const request = new Request(`https://cache.pathtoc.internal/v${CACHE_SCHEMA}/${key}`);
   if (cache) {
     const hit = await cache.match(request);
     if (hit) return { body: await hit.json(), hit: true };

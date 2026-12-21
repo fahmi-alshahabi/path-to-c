@@ -18,6 +18,15 @@ test.describe("postcode search", () => {
     await expect(page.getByText(/\d+% chance of C/).first()).toBeVisible();
   });
 
+  test("brings the results into view on a phone", async ({ page }) => {
+    await mockApi(page);
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto("/");
+    await page.getByLabel("Your rental's postcode").fill("bs0 0xx");
+    await page.getByRole("button", { name: "Find my EPC" }).click();
+    await expect(page.getByRole("link", { name: /12 Example Terrace/ })).toBeInViewport();
+  });
+
   test("rejects an invalid postcode accessibly", async ({ page }) => {
     await page.goto("/");
     const input = page.getByLabel("Your rental's postcode");
@@ -50,6 +59,15 @@ test.describe("planner", () => {
 
     await page.reload();
     await expect(page.locator("#m-1").getByLabel("Already done since this EPC")).toBeChecked();
+  });
+
+  test("puts the answer at the top and links down to the plan", async ({ page }) => {
+    await page.goto("/plan/?example=terrace");
+    const glance = page.locator(".notice", { hasText: "Cheapest likely route to C:" });
+    await expect(glance).toContainText("£3,510–£5,120");
+    await glance.getByRole("link", { name: "See the plan" }).click();
+    await expect(page).toHaveURL(/#route-cheapest$/);
+    await expect(page.locator("#route-cheapest")).toBeInViewport();
   });
 
   test("uses the landlord's own quote", async ({ page }) => {

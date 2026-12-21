@@ -5,6 +5,7 @@ import { getMeasure, type MeasureDef, type MeasureId } from "./measures";
 import { type CostRange, midpoint } from "./money";
 import {
   type Candidate,
+  type CostTriple,
   evaluatePlan,
   type FixedCost,
   type OptimiseInput,
@@ -97,6 +98,26 @@ export interface PlanOptionView extends PlanOption {
   bandExpected: ReturnType<typeof sapToBand>;
   measureIds: string[];
 }
+
+/**
+ * Where a plan's cap-counted cost range sits against the cap left. The planner itself
+ * judges a plan by its mid estimate (`withinCap`); this says how firm that judgement is.
+ */
+export type CapFit = "fits" | "fits-at-mid" | "over-at-mid" | "over";
+
+export function capFit(counted: CostTriple, capRemaining: number): CapFit {
+  if (counted.high <= capRemaining) return "fits";
+  if (counted.mid <= capRemaining) return "fits-at-mid";
+  if (counted.low <= capRemaining) return "over-at-mid";
+  return "over";
+}
+
+export const CAP_FIT_TEXT: Readonly<Record<CapFit, string>> = {
+  fits: "This plan fits within it",
+  "fits-at-mid": "Fits at the middle estimate, but the top of the range goes over",
+  "over-at-mid": "Goes over at the middle estimate; fits only if costs come in low",
+  over: "This plan goes over it",
+};
 
 export type Route =
   | "already-compliant"

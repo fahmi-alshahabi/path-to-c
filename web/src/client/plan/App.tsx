@@ -6,7 +6,15 @@ import { RULES } from "../../core/rules";
 import { SUPPORT_URL } from "../../site-config";
 import { ApiError, fetchCertificate } from "../api";
 import { formatDate, formatPercent, todayIso } from "../format";
-import { BandBadge, Deadlines, EpcChart, ExemptionList, MeasureCard, PlanCard } from "./components";
+import {
+  BandBadge,
+  Deadlines,
+  EpcChart,
+  ExemptionList,
+  MeasureCard,
+  PlanCard,
+  PlanGlance,
+} from "./components";
 import exampleTerrace from "./example-terrace.json";
 import { type PlanState, parseState, serialiseState } from "./urlState";
 
@@ -175,6 +183,7 @@ export function App() {
               <strong>{compliance.headline}</strong>
               {compliance.detail}
             </div>
+            <PlanGlance plan={plan} />
             <Deadlines deadlines={compliance.deadlines} />
           </div>
           <EpcChart current={snapshot.sapCurrent} planned={headlineOption?.expectedSap ?? null} />
@@ -213,6 +222,7 @@ export function App() {
         <PlanCard
           plan={plan}
           option={plan.cheapest}
+          id="route-cheapest"
           primary
           title={
             plan.cheapest.withinCap
@@ -227,6 +237,7 @@ export function App() {
         <PlanCard
           plan={plan}
           option={plan.safer}
+          id="route-safer"
           title="A safer route"
           intro="Costs a bit more but leaves a bigger margin above the line, in case a new assessment scores the home lower than expected."
         />
@@ -236,13 +247,14 @@ export function App() {
         <PlanCard
           plan={plan}
           option={plan.bestWithinCap}
+          id="route-cap"
           title="Best you can do within your cap"
           intro={`Reaching C looks likely to cost more than your remaining cap of ${formatGbp(plan.cap.remaining)}. You're not required to spend more than the cap: do the measures below, keep the invoices, and register a cost cap exemption if the home is still below C.`}
         />
       ) : null}
 
       {plan.route === "unreachable" ? (
-        <div class="notice notice--danger">
+        <div class="notice notice--danger" id="route-unreachable">
           <strong>Reaching C looks unlikely with the measures on this EPC.</strong>
           The best combination has about a {formatPercent(plan.maxProbability)} chance. A new EPC
           may recommend different measures, and the exemptions below may apply.

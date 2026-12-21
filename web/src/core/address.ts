@@ -18,7 +18,17 @@ function titleCaseIfShouting(part: string): string {
 
 export function formatAddressParts(parts: ReadonlyArray<string | null | undefined>): string {
   const clean = parts
-    .map((p) => (typeof p === "string" ? p.trim() : ""))
+    // Register lines sometimes carry their own commas ("3," or "3, Effingham Road"). We add
+    // commas between lines ourselves, and a house number reads better without one.
+    .map((p) =>
+      typeof p === "string"
+        ? p
+            .trim()
+            .replace(/\s*,+$/, "")
+            .replace(/^(\d+[A-Za-z]?)\s*,\s*/, "$1 ")
+            .trim()
+        : "",
+    )
     .filter((p) => p !== "")
     .map(titleCaseIfShouting);
   const out: string[] = [];

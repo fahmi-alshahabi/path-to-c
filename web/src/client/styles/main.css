@@ -443,6 +443,9 @@
   }
 
   /* Search results */
+  .search-status {
+    scroll-margin-top: 1rem;
+  }
   .results {
     list-style: none;
     padding: 0;
@@ -450,6 +453,13 @@
     gap: 0.5rem;
     max-height: 26rem;
     overflow: auto;
+  }
+  @media (max-width: 640px) {
+    /* On phones a scroll box inside the page traps the thumb: let the page scroll instead. */
+    .results {
+      max-height: none;
+      overflow: visible;
+    }
   }
   .result {
     display: flex;
@@ -771,6 +781,19 @@
     background: var(--bg);
     border-style: dashed;
   }
+  @media (max-width: 520px) {
+    /* Name on its own line, then points and cost, so long names don't wrap word by word. */
+    .measure-row {
+      grid-template-columns: auto minmax(0, 1fr);
+      row-gap: 0.35rem;
+    }
+    .measure-row > :first-child {
+      grid-column: 1 / -1;
+    }
+    .measure-row > :last-child {
+      justify-self: end;
+    }
+  }
   .measure-row__title {
     font-weight: 650;
   }
@@ -929,6 +952,23 @@
     height: 1.2rem;
     border: 2px solid var(--brand);
     border-radius: 4px;
+  }
+  /* Statements rather than to-dos: a filled tick, so they don't read as empty checkboxes. */
+  .checklist--ticks li::before {
+    border-color: var(--brand);
+    border-radius: 50%;
+    background: var(--brand);
+  }
+  .checklist--ticks li::after {
+    content: "";
+    position: absolute;
+    left: 0.43rem;
+    top: 0.42rem;
+    width: 0.34rem;
+    height: 0.62rem;
+    border: solid #ffffff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
   }
 }
 

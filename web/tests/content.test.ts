@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
+import { EVIDENCE } from "../src/core/evidence";
 
 const webRoot = join(import.meta.dirname, "..");
 const SKIP = new Set(["node_modules", "dist", "coverage", "tests", "e2e", ".wrangler", "public"]);
@@ -38,6 +39,18 @@ describe("static pages", () => {
       "rules/index.html",
       "terms/index.html",
     ]);
+  });
+
+  it("quotes the latest backtest figures wherever they appear", () => {
+    const inSequence = EVIDENCE.backtest?.inSequence;
+    expect(inSequence).toBeDefined();
+    if (!inSequence) return;
+    for (const page of ["index.html", "insights/index.html", "methodology/index.html"]) {
+      const html = readFileSync(join(webRoot, page), "utf8");
+      expect(html, page).toContain(String(inSequence.n));
+      expect(html, page).toContain(`${Math.round(inSequence.within90 * 100)}%`);
+      expect(html, page).toContain(`${inSequence.medianAbsError} point`);
+    }
   });
 
   it("keeps the Google Search Console verification tag on the home page", () => {

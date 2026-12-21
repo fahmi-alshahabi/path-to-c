@@ -9,6 +9,12 @@ describe("formatAddressParts", () => {
     [["12A", "Mill Lane", "WESTON-SUPER-MARE"], "12A Mill Lane, Weston-Super-Mare"],
     [["1 Quay", "NEWCASTLE UPON TYNE"], "1 Quay, Newcastle upon Tyne"],
     [["5 Rose Close", "BS1"], "5 Rose Close, BS1"],
+    [["3,", "Effingham Road", "BRISTOL"], "3 Effingham Road, Bristol"],
+    [["3, Effingham Road", "BRISTOL"], "3 Effingham Road, Bristol"],
+    [["12a,Mill Lane", "Bristol"], "12a Mill Lane, Bristol"],
+    [["Flat 3, Park House", "Bristol"], "Flat 3, Park House, Bristol"],
+    [["Flat 4,", "Park House,", "Bristol"], "Flat 4, Park House, Bristol"],
+    [[",", "Bristol"], "Bristol"],
     [[null, undefined, " "], ""],
   ])("formats %j", (parts, expected) => {
     expect(formatAddressParts(parts)).toBe(expected);
