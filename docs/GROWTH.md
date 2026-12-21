@@ -139,9 +139,9 @@ Posts with an image get more attention. [docs/launch/](launch/README.md) has two
 
 ### LinkedIn, launch
 
-> From 1 October 2030, every privately rented home in England and Wales must meet a higher energy standard. Fines go up to £30,000.
+> Under plans the government confirmed in January, every privately rented home in England and Wales will need a higher energy standard from 1 October 2030. Fines would go up to £30,000. (It still needs Parliament's approval.)
 >
-> One detail most landlords haven't spotted: if your rental reaches **band C on today's EPC rating, on an EPC lodged by 30 September 2029**, it counts as compliant until that EPC expires. That can be up to 10 years.
+> One detail that's easy to miss: if your rental reaches **band C on today's EPC rating, on an EPC lodged by 30 September 2029**, it would count as compliant until that EPC expires. That can be up to 10 years.
 >
 > I've launched **Path to C**, a free, independent planner. It reads a property's real EPC and finds the cheapest combination of upgrades that is *likely* to reach C. It shows the odds, the £10,000 cost cap, and which spending doesn't count towards it (a new gas boiler doesn't).
 >
@@ -155,7 +155,7 @@ Posts with an image get more attention. [docs/launch/](launch/README.md) has two
 
 > Forecasts are easy. Checking them is the interesting part.
 >
-> Path to C forecasts what a rental's next EPC will say after specific upgrades. So I went back to the government's EPC register (1.1 million certificates from 2025–26). There I found 587 homes with two EPCs where some recommended measures disappeared between them, meaning they were installed, and nothing else recorded changed. I gave my planner each home's first certificate and the works done, then compared its forecast with the real next EPC.
+> Path to C forecasts what a rental's next EPC will say after specific upgrades. So I went back to the government's EPC register (1.1 million certificates from 2025–26). There I found 587 homes with two EPCs where some recommended measures disappeared between them, a sign they'd been installed, and nothing else recorded changed. I gave my planner each home's first certificate and the works done, then compared its forecast with the real next EPC.
 >
 > 📏 Works done in the certificate's order (143 homes): the median error was 1 SAP point, and 94% landed inside the planner's 90% range.
 > ✅ It never over-promised. All 25 homes it gave an 80–95% chance of band C reached C.
@@ -170,17 +170,29 @@ Posts with an image get more attention. [docs/launch/](launch/README.md) has two
 
 ### Reddit, r/uklandlords (feedback post)
 
-> **Title:** I built a free tool that finds the cheapest route to EPC C from your actual certificate. Looking for feedback.
+One link only: forums often hold back posts with several links, especially from new accounts. Put the other links in replies when someone asks (accuracy: `/insights/#backtest`; who's behind it and the catches: `/about/`).
+
+> **Title:** I built a free tool that finds the cheapest route to EPC C from your actual certificate. What's missing?
 >
-> The 2030 rules confirmed in January say a rental rated C on today's EPC, lodged by 30 Sept 2029, stays compliant until the EPC expires. So I built a planner that reads your existing EPC's recommendations, including the rating after each step that your assessor's software calculated. It checks every combination and shows the cheapest one with at least an 80% chance of a new assessment giving C.
+> I'm not a landlord, I'm a developer. The government's January plans say a rental rated C on today's EPC, lodged by 30 Sept 2029, counts as compliant until that EPC expires. It still needs to go through Parliament, but it's a good reason to know where your property stands.
 >
-> It also handles the £10k cap rules: a new gas boiler doesn't count, the Boiler Upgrade Scheme grant doesn't count, and homes under £100k have a lower cap. It flags when the cost-cap exemption is the realistic route.
+> Your EPC lists upgrades, but not which mix is cheapest. So I built a planner that reads your existing certificate, tries every combination of its recommendations, and shows the cheapest one with at least an 80% chance of a new assessment giving C.
 >
-> I checked it against reality too: the EPC register has homes with a before and after certificate. For 143 that did their certificate's first steps, its forecast of the new rating was off by a median of 1 point (details: https://path-to-c.path-to-c-web.workers.dev/insights/#backtest).
+> It also handles the £10k cap: a new gas boiler doesn't count towards it, and homes under £100k have a lower cap. If C costs more than the cap, it shows the best you can do within it and which exemptions may apply.
 >
-> It's free, with no sign-up and no installer referrals. Example plan: https://path-to-c.path-to-c-web.workers.dev/plan/?example=terrace (who's behind it and the catches: https://path-to-c.path-to-c-web.workers.dev/about/)
+> I checked it against 143 homes that had an EPC before and after doing the work. It was typically off by 1 point.
 >
-> Honest limits: it's an estimate, not an assessment, so always get a new EPC before spending. What would make it more useful to you?
+> It's free, with no sign-up and no installer referrals: https://path-to-c.path-to-c-web.workers.dev
+>
+> Honest limits: it's an estimate, not an assessment, so talk to an assessor before you spend. If you try it on one of yours, does the plan look right? What would make it more useful?
+
+**Setting up the Reddit account** (done by the owner; Reddit doesn't let Claude in):
+
+- **Username:** `PathToC_maker`. It says openly that you made the tool. Reddit usernames can't be changed later. Spares: `PathToC_dev`, `EPC_planner_uk`.
+- **Display name:** Path to C
+- **About:** I built Path to C, a free tool that finds the cheapest route to EPC C for rentals in England and Wales. No sign-up, no commissions. Feedback welcome.
+- **Picture:** `docs/launch/avatar.png`
+- Confirm the email address, join r/uklandlords and read its rules. Leave a few helpful comments first: many groups hide posts from brand-new accounts. If the rules ask, message the moderators before posting.
 
 ### Property118 or Facebook group reply (to "how do I get to C cheaply?" threads)
 
