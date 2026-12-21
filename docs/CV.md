@@ -11,13 +11,13 @@ These are worded to be **accurate**. The project was built with an AI coding age
 - Analysed 1.1 million 2025–26 energy certificates. I sampled a 20 GB government bulk file with HTTP range requests and streaming decompression into Parquet. The analysis showed that 36% of private rentals are below C, and that about half of those could reach C within the £10,000 cost cap.
 - Checked planning uncertainty against 404 repeat assessments of unchanged homes. That gave about 3 SAP points of noise per assessment, with 1 in 6 homes changing band. I built this into a probabilistic optimiser that enumerates every combination of measures and returns the cheapest plan meeting a chosen chance of reaching C.
 - Backtested the production model against 587 real before/after EPCs: a median error of 1 SAP point, 94% of outcomes inside the 90% interval, and a Brier score of 0.096 against a 0.195 baseline. I used the backtest to choose an out-of-order correction by asymmetric loss, and it uncovered that real solar PV installs gain more than twice the certificate's estimate.
-- Shipped with about 300 automated tests: unit, property-based, cross-language contract, Playwright end-to-end, and axe WCAG 2.1 AA. CI caught and fixed two platform-specific bugs. Hardening includes a strict CSP and privacy-preserving logs, and no user data is stored. Data-generated guide pages and a sitemap support search traffic.
+- Shipped with over 350 automated tests: unit, property-based, cross-language contract, Playwright end-to-end, and axe WCAG 2.1 AA. CI caught and fixed two platform-specific bugs. Hardening includes a strict CSP and privacy-preserving logs, and no user data is stored. Data-generated guide pages and a sitemap support search traffic.
 
 **After you complete the guided changes, you can add:** "Implemented a shareable-plan feature and a new analysis of below-C rates by property age."
 
 ## Shorter version (one bullet)
 
-- Built Path to C, a live EPC band C planner for UK landlords (TypeScript, Cloudflare Workers, Python), using an AI coding agent under my product direction. It analyses 1.1 million government energy certificates and was backtested against 587 real before/after EPCs (median error 1 SAP point). It has about 300 automated tests, including accessibility checks.
+- Built Path to C, a live EPC band C planner for UK landlords (TypeScript, Cloudflare Workers, Python), using an AI coding agent under my product direction. It analyses 1.1 million government energy certificates and was backtested against 587 real before/after EPCs (median error 1 SAP point). It has over 350 automated tests, including accessibility checks.
 
 ## LinkedIn "Projects" entry
 
@@ -29,7 +29,7 @@ These are worded to be **accurate**. The project was built with an AI coding age
 > - a TypeScript core shared by a Cloudflare Worker and a Preact front end;
 > - a Python data pipeline over 1.1 million certificates;
 > - uncertainty checked against repeat assessments, and forecasts backtested against 587 real before/after EPCs (median error 1 point);
-> - about 300 automated tests.
+> - over 350 automated tests.
 >
 > I set the product direction and constraints and built it with an AI coding agent. Methodology and code are public.
 >

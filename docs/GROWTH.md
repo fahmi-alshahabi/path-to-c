@@ -85,10 +85,12 @@ Tips usually convert worse than a paid product, but they cost nothing to build a
 | Metric | Where | Target |
 |---|---|---|
 | Search impressions and clicks | Google Search Console → Performance | First impressions within about 4 weeks; guides ranking for "<type> EPC C" queries by month 3 |
-| Lookups (search API calls) | Cloudflare → Workers → path-to-c → Metrics | 100+ a week by week 6 |
-| Plans viewed (certificate API calls) | Same | 40%+ of lookups |
+| Lookups (search API calls) | Cloudflare → Workers & Pages → path-to-c → Observability: count log events where `route` is `/api/epc/search` | 100+ a week by week 6 |
+| Plans viewed (certificate API calls) | Same, where `route` is `/api/epc/certificate/:number` | 40%+ of lookups |
 | Tips | Ko-fi dashboard | £10 in total (the goal) |
 | Paid reports (if built) | Merchant of record dashboard | At least one |
+
+**After a post, check within 3 days.** Workers Logs keeps events for 3 days on the free plan, so note the counts somewhere if you want a history. Each API request writes one JSON log line with `route`, `status`, `cache` and the postcode's first half (never the full postcode). The example plan runs entirely in the browser, so it doesn't appear there. GitHub → the repo → Insights → Traffic shows README views and referring sites (such as linkedin.com) for the last 14 days.
 
 ## Links to use when sharing
 

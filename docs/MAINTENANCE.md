@@ -8,7 +8,7 @@ Path to C is built to need very little attention. Expect about **1 hour a month*
 |---|---|
 | Check the rules haven't changed | Search GOV.UK for "minimum energy efficiency standard private rented" and "MEES regulations 2030". If the regulations have been laid or changed, update `docs/REGULATIONS.md`, then `web/src/core/rules.ts` and its tests, and the "last checked" date. |
 | Merge dependency updates | Dependabot opens pull requests. Merge them when CI is green. |
-| Glance at usage | Cloudflare dashboard → Workers & Pages → path-to-c → Metrics: requests, errors and CPU. |
+| Glance at usage | Cloudflare dashboard → Workers & Pages → path-to-c → Metrics: requests, errors and CPU. For searches and plans separately, use Observability and filter on the `route` field (logs are kept 3 days; see GROWTH.md, "Metrics to watch"). |
 | Check search | Google Search Console → Performance shows queries and clicks; Pages shows indexing problems. Keep the `google-site-verification` meta tag in `web/index.html`, since removing it un-verifies the site. If you add a custom domain, add it as a new property. |
 | Answer issues | GitHub Issues is the public contact route on the privacy page. |
 | Check tips (once Ko-fi is live) | Ko-fi dashboard. Confirm "Get all of Ko-fi" is still off under Settings → Payment, so one-off tips stay at a 0% Ko-fi fee. If the page address ever changes, update `SUPPORT_URL` in `web/src/site-config.ts` and `.github/FUNDING.yml`, then redeploy. |

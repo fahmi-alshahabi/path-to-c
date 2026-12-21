@@ -127,4 +127,17 @@ test.describe("planner", () => {
       expect(overflow, `${path} overflows by ${overflow}px`).toBeLessThanOrEqual(0);
     }
   });
+
+  test("shows the whole backtest table on a phone, without sideways scrolling", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 740 });
+    await page.goto("/insights/");
+    await page.addStyleTag({
+      content: "body,input,select,button{font-family:Verdana,'DejaVu Sans',sans-serif !important}",
+    });
+    const table = page.getByRole("region", { name: "Backtest results" });
+    const overflow = await table.evaluate((el) => el.scrollWidth - el.clientWidth);
+    expect(overflow, `the backtest table scrolls by ${overflow}px`).toBeLessThanOrEqual(0);
+  });
 });
