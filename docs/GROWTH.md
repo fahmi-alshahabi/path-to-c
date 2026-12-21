@@ -117,10 +117,18 @@ On Reddit and in forums, text posts don't show previews, so the direct `workers.
 
 **For "who's behind this?" and "what's the catch?" replies**, link the About page: <https://path-to-c.path-to-c-web.workers.dev/about/>. It covers who makes it, why it's free, the honest limits, the accuracy test, the data sources and the AI disclosure, so one link answers most trust questions in a thread.
 
+## Images for the posts
+
+Posts with an image get more attention. [docs/launch/](launch/README.md) has two portrait images, each with ready-made alt text:
+- `launch-plan.png`: the live example plan on a phone, for the launch post;
+- `backtest.png`: "Did homes reach C as often as the planner said?", for the data post.
+
+`web/scripts/post-images.mjs` makes them from the live site and the study's results files, so they always match the site. Re-run it after a data refresh.
+
 ## Launch-day checklist
 
 1. **Five-minute check before posting.** On your phone, open the example plan and search a postcode you know. If anything looks wrong, don't post yet: fix it first.
-2. **LinkedIn:** use a share link from the table above, never the `workers.dev` address. Paste it into the Post Inspector once, so the preview is fetched before anyone sees the post.
+2. **LinkedIn:** use a share link from the table above, never the `workers.dev` address. Paste it into the Post Inspector once, so the preview is fetched before anyone sees the post. Attach the matching image from `docs/launch/` and paste its alt text. With an image attached, LinkedIn shows the image instead of the link preview, so keep the share link in the text.
 3. **Reddit:** read the subreddit's rules on self-promotion, and post as a text post with the links in the body. Say plainly that you built it and want feedback.
 4. **Reply to comments within the first hour or two.** Early replies keep a post visible. For "who's behind this?" or "what's the catch?", link the About page. For "how accurate is it?", link the insights page's `#backtest` section.
 5. **Turn feedback into issues.** Note each concrete request or bug as a GitHub issue, without the commenter's personal details.

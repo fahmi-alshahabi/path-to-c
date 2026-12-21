@@ -59,6 +59,11 @@ function errorBody(code: string, message: string) {
 const COUNTER_NAME = "global";
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_BEACON_BYTES = 512;
+/**
+ * Crawlers and automated browsers (Lighthouse, headless test runs) that execute page scripts.
+ * Their page views aren't counted. "bot/" rather than "bot" spares phones like the Cubot.
+ */
+const AUTOMATED = /bot\/|bot-|\bbot\b|crawler|spider|headless|lighthouse/i;
 
 /**
  * Adds one to each event's count for today, after the response is sent (ADR-013). A failure
@@ -149,6 +154,7 @@ app.post("/api/visit", async (c) => {
   // Browsers mark requests sent from other sites; only this site's own pages are counted.
   const fetchSite = c.req.header("Sec-Fetch-Site");
   if (fetchSite && fetchSite !== "same-origin") return c.body(null, 204);
+  if (AUTOMATED.test(c.req.header("User-Agent") ?? "")) return c.body(null, 204);
   const limiter = c.env.RATE_LIMITER;
   if (limiter) {
     const ip = c.req.header("CF-Connecting-IP") ?? "unknown";

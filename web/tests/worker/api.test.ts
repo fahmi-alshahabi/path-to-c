@@ -371,6 +371,36 @@ describe("usage counts (ADR-013)", () => {
     expect(added).toEqual([]);
   });
 
+  it.each([
+    ["Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", false],
+    [
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 HeadlessChrome/131.0 Safari/537.36",
+      false,
+    ],
+    ["Mozilla/5.0 (Linux; Android 11; moto g power) Chrome-Lighthouse", false],
+    ["Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)", false],
+    [
+      "Mozilla/5.0 (Linux; Android 13; CUBOT KINGKONG 9) AppleWebKit/537.36 Chrome/131 Mobile",
+      true,
+    ],
+    [
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148",
+      true,
+    ],
+  ])("counts page views from %j: %s", async (userAgent, counted) => {
+    const { env, added } = counterEnv();
+    const { ctx, settled } = executionContext();
+    const res = await app.request(
+      "/api/visit",
+      beacon('{"page":"/"}', { "User-Agent": userAgent }),
+      env,
+      ctx,
+    );
+    await settled();
+    expect(res.status).toBe(204);
+    expect(added).toEqual(counted ? [["view:/"]] : []);
+  });
+
   it("rate limits beacons under their own key, apart from lookups", async () => {
     const keys: string[] = [];
     const { env, added } = counterEnv({

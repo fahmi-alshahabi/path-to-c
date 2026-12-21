@@ -257,11 +257,16 @@ export function PlanGlance({ plan }: { plan: PlanResult }) {
     : plan.bestWithinCap
       ? "route-cap"
       : "route-unreachable";
-  let headline: string;
+  let headline: ComponentChildren;
   let detail: string;
   let linkText = "See your options";
   if (plan.route === "works-within-cap" && plan.cheapest) {
-    headline = `Cheapest likely route to C: ${formatRange(plan.cheapest.cost)}`;
+    // The range stays on one line: "£3,510–" and "£5,120" apart read as two numbers.
+    headline = (
+      <>
+        Cheapest likely route to C: <span class="nowrap">{formatRange(plan.cheapest.cost)}</span>
+      </>
+    );
     detail = `${upperFirst(percentWithArticle(plan.cheapest.probabilityC))} chance that a fresh assessment rates the home C or above.`;
     linkText = "See the plan";
   } else if (plan.route === "works-exceed-cap" && plan.cheapest) {
