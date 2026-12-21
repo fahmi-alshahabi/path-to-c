@@ -110,6 +110,15 @@ On Reddit and in forums, text posts don't show previews, so the direct `workers.
 
 **For "who's behind this?" and "what's the catch?" replies**, link the About page: <https://path-to-c.path-to-c-web.workers.dev/about/>. It covers who makes it, why it's free, the honest limits, the accuracy test, the data sources and the AI disclosure, so one link answers most trust questions in a thread.
 
+## Launch-day checklist
+
+1. **Five-minute check before posting.** On your phone, open the example plan and search a postcode you know. If anything looks wrong, don't post yet: fix it first.
+2. **LinkedIn:** use a share link from the table above, never the `workers.dev` address. Paste it into the Post Inspector once, so the preview is fetched before anyone sees the post.
+3. **Reddit:** read the subreddit's rules on self-promotion, and post as a text post with the links in the body. Say plainly that you built it and want feedback.
+4. **Reply to comments within the first hour or two.** Early replies keep a post visible. For "who's behind this?" or "what's the catch?", link the About page. For "how accurate is it?", link the insights page's `#backtest` section.
+5. **Turn feedback into issues.** Note each concrete request or bug as a GitHub issue, without the commenter's personal details.
+6. **Within 3 days,** note the numbers (see "Metrics to watch"): searches and plans from Workers Logs, GitHub traffic, Ko-fi and the posts' own statistics.
+
 ## Ready-to-post drafts (for the owner to post; Claude doesn't post as you)
 
 ### LinkedIn, launch

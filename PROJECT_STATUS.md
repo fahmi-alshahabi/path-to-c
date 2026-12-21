@@ -119,3 +119,5 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
   - Added the About page, and a content test that keeps the backtest figures on the home, About, insights and methodology pages in step with `evidence.json`.
   - Checked the pages the post drafts link to (example plan, insights `#backtest`, About) on a phone: kept the plan summary on the first screen and made the backtest table fit.
   - GROWTH.md now says how to count searches and plans after a post: Workers Logs, filtered on `route` (kept 3 days on the free plan).
+  - Added a filter box for long address lists (blocks of flats).
+  - Refreshed the README screenshots from the live site, and corrected a stale README line: detached houses (31%), not bungalows (35%), are the hardest type to bring to C within the cap (DATA_REPORT §6).

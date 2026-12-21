@@ -22,7 +22,7 @@ From 1 October 2030, every private tenancy must meet a higher energy-efficiency 
 From 1,126,300 certificates lodged in 2025–26, and the production planner run over 20,000 real private rentals ([full report](docs/DATA_REPORT.md)):
 
 - **36%** of private rentals assessed under today's method (RdSAP 10) are below band C.
-- **53%** of those can likely reach C within the £10,000 cap; bungalows are hardest at 35%.
+- **53%** of those can likely reach C within the £10,000 cap. Detached houses are hardest at 31%, then bungalows at 35%; terraced houses do best at 58%.
 - **1 in 6** homes assessed twice with no recorded change landed in a different band. Hence plans aim above the line. Reassessment noise is about 3 SAP points, checked against 404 repeat EPCs.
 - Heating upgrades show clear **diminishing returns**: about −0.5 points of uplift per point the home already scores.
 - **Backtested on real before/after EPCs.** For 143 homes that did their certificate's first steps, the planner's forecast of the next EPC had a median error of **1 point**, and 94% of outcomes fell inside its 90% range. All 25 homes it gave an 80–95% chance of C reached C.

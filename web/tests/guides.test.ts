@@ -56,4 +56,17 @@ describe("property-type guides", () => {
     const others = sims.filter((s) => s.group !== hardest?.group);
     for (const s of others) expect(read(s.group, "index.html")).not.toContain("lowest share");
   });
+
+  it("the insights page quotes the current terraced and detached shares", () => {
+    const share = (group: string) =>
+      sims.find((s) => s.group === group)?.shareWithinCap ?? Number.NaN;
+    const pct = (group: string) => `${Math.round(share(group) * 100)}%`;
+    const insights = readFileSync(
+      join(import.meta.dirname, "..", "insights", "index.html"),
+      "utf8",
+    ).replace(/\s+/g, " ");
+    expect(insights).toContain(`terraced houses below C, ${pct("terraced-house")} can`);
+    expect(insights).toContain(`against ${pct("detached-house")} of detached houses, the hardest`);
+    expect(Math.min(...sims.map((s) => s.shareWithinCap))).toBe(share("detached-house"));
+  });
 });
