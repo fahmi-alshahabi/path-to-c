@@ -242,6 +242,8 @@ Submitted through <https://www.property118.com/readers-questions-2/>; no account
 
 Landlord news sites run data stories often, and an article links back to its source. **Landlord Today** takes story ideas at press@landlordtoday.co.uk; **LandlordZONE's** newsroom uses the form at <https://www.landlordzone.co.uk/contact>. (LandlordZONE's *forum* is off limits: it bans promoting your own product.)
 
+**Sent to both on 21 December 2026**, with the owner's go-ahead. The LandlordZONE form version opened with "I have a data story that may suit your newsroom", under the subject "For your newsroom: about half of below-C rentals can reach EPC C within the £10,000 cap". If neither replies within a week, one short follow-up is fine, but don't send more than that.
+
 > **Subject:** EPC data story: about half of below-C rentals can reach C within the £10,000 cap
 >
 > Hello,
@@ -258,7 +260,8 @@ Landlord news sites run data stories often, and an article links back to its sou
 >
 > I'm an independent developer in Bristol, and I also made the free planner on that site. It has no sign-up and no installer commissions. You're welcome to use the figures with a link to the source, and I'm happy to answer questions.
 >
-> Best wishes,
+> Best wishes,\
+> Fahmi Alshahabi
 
 ### Other places, checked 21 December 2026
 
