@@ -8,157 +8,162 @@
       name="description"
       content="The data, maths and assumptions behind Path to C's EPC C plans: certificate step ratings, exhaustive search, uncertainty and costs, and what we do not model."
     />
-    <meta name="theme-color" content="#0d5c3c" />
+    <meta name="theme-color" content="#0d2f3a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="module" src="/src/client/site.ts"></script>
   </head>
   <body>
     <!-- include:header -->
-    <main id="main" class="section">
-      <article class="container container--narrow prose">
-        <span class="eyebrow">Methodology</span>
-        <h1>How the estimates work</h1>
-        <p class="lead">
-          Path to C turns your EPC into a plan you can act on, and it is honest about how sure it
-          can be. Here is exactly how.
-        </p>
+    <main id="main">
+      <div class="page-head">
+        <div class="container">
+          <h1>How the estimates work</h1>
+          <p class="lead">
+            Path to C turns your EPC into a plan you can act on, and it is honest about how sure it
+            can be. Here is exactly how.
+          </p>
+        </div>
+      </div>
+      <div class="container article">
+        <article class="prose">
+          <h2>1. Your certificate is the starting point</h2>
+          <p>
+            We fetch your EPC from the government's Energy Performance of Buildings Register. Every
+            domestic EPC lists recommended improvements in a fixed order. For each step it prints the
+            rating the home would reach <em>after that step and all earlier ones</em>. Those figures
+            are calculated by accredited assessment software for your specific home, so they are the
+            most property-specific numbers available.
+          </p>
+          <p>
+            From the step-by-step ratings we work out how many points each measure adds in the
+            certificate's order. A step from 61 to 68, for example, adds 7 points.
+          </p>
 
-        <h2>1. Your certificate is the starting point</h2>
-        <p>
-          We fetch your EPC from the government's Energy Performance of Buildings Register. Every
-          domestic EPC lists recommended improvements in a fixed order. For each step it prints the
-          rating the home would reach <em>after that step and all earlier ones</em>. Those figures
-          are calculated by accredited assessment software for your specific home, so they are the
-          most property-specific numbers available.
-        </p>
-        <p>
-          From the step-by-step ratings we work out how many points each measure adds in the
-          certificate's order. A step from 61 to 68, for example, adds 7 points.
-        </p>
+          <h2>2. We test every combination</h2>
+          <p>
+            A certificate usually recommends between three and eight measures. With so few, we can
+            check every combination rather than guess. That's up to a million for the largest
+            certificates, in a fraction of a second in your browser. For each combination we
+            estimate the final rating, the cost, how much counts towards the cap, and the chance of
+            reaching C. We show you:
+          </p>
+          <ul>
+            <li>the <strong>cheapest</strong> combination that meets your chosen chance of C (80% by default);</li>
+            <li>a <strong>safer</strong> combination with at least a 95% chance, if it is different;</li>
+            <li>
+              when reaching C costs more than your cap, the combination <strong>within the cap</strong>
+              with the best chance.
+            </li>
+          </ul>
+          <p>Only one main heating system can be in a plan, and only one type of glazing.</p>
 
-        <h2>2. We test every combination</h2>
-        <p>
-          A certificate usually recommends between three and eight measures. With so few, we can
-          check every combination rather than guess. That's up to a million for the largest
-          certificates, in a fraction of a second in your browser. For each combination we
-          estimate the final rating, the cost, how much counts towards the cap, and the chance of
-          reaching C. We show you:
-        </p>
-        <ul>
-          <li>the <strong>cheapest</strong> combination that meets your chosen chance of C (80% by default);</li>
-          <li>a <strong>safer</strong> combination with at least a 95% chance, if it is different;</li>
-          <li>
-            when reaching C costs more than your cap, the combination <strong>within the cap</strong>
-            with the best chance.
-          </li>
-        </ul>
-        <p>Only one main heating system can be in a plan, and only one type of glazing.</p>
+          <h2>3. We are honest about uncertainty</h2>
+          <p>
+            A plan is an estimate. Two things can make the real rating differ from it:
+          </p>
+          <ul>
+            <li>
+              <strong>Reassessment variation.</strong> A new EPC uses a fresh survey, and assessors can
+              record the same home differently. We assume a new assessment varies around the modelled
+              rating with a standard deviation of 3 points. We checked this against the register.
+              Across 404 homes that were assessed twice with identical recorded features and
+              identical recommendations, the two ratings differed with a standard deviation of
+              4.4 points, which implies about 3.1 points per assessment. On their next EPC, 1 in 6
+              of those "unchanged" homes landed in a different band.
+              <a href="/insights/">More in our data insights</a>.
+            </li>
+            <li>
+              <strong>Out-of-order measures.</strong> The printed ratings assume the measures are done
+              in the listed order. If a plan skips an earlier step, a later step starts from a lower
+              rating. For heating upgrades that makes it worth <em>more</em>: across 45,795 boiler steps
+              on RdSAP 10 certificates, a new boiler added about half a point more for every point
+              lower the home started. Comparing different homes overstates the effect within one home, so we
+              apply a quarter of each measure's measured slope. That share removed the bias when we
+              tested it on real before/after EPCs. We also add extra uncertainty: 20% of the
+              measure's effect (at least ¾ of a point), plus the size of the adjustment.
+            </li>
+          </ul>
+          <p>
+            We model the final rating as a normal distribution and report the chance it is 68.5 or
+            more, which rounds to 69, the bottom of band C. That's why plans aim a few points above
+            the line.
+          </p>
 
-        <h2>3. We are honest about uncertainty</h2>
-        <p>
-          A plan is an estimate. Two things can make the real rating differ from it:
-        </p>
-        <ul>
-          <li>
-            <strong>Reassessment variation.</strong> A new EPC uses a fresh survey, and assessors can
-            record the same home differently. We assume a new assessment varies around the modelled
-            rating with a standard deviation of 3 points. We checked this against the register.
-            Across 404 homes that were assessed twice with identical recorded features and
-            identical recommendations, the two ratings differed with a standard deviation of
-            4.4 points, which implies about 3.1 points per assessment. On their next EPC, 1 in 6
-            of those "unchanged" homes landed in a different band.
-            <a href="/insights/">More in our data insights</a>.
-          </li>
-          <li>
-            <strong>Out-of-order measures.</strong> The printed ratings assume the measures are done
-            in the listed order. If a plan skips an earlier step, a later step starts from a lower
-            rating. For heating upgrades that makes it worth <em>more</em>: across 45,795 boiler steps
-            on RdSAP 10 certificates, a new boiler added about half a point more for every point
-            lower the home started. Comparing different homes overstates the effect within one home, so we
-            apply a quarter of each measure's measured slope. That share removed the bias when we
-            tested it on real before/after EPCs. We also add extra uncertainty: 20% of the
-            measure's effect (at least ¾ of a point), plus the size of the adjustment.
-          </li>
-        </ul>
-        <p>
-          We model the final rating as a normal distribution and report the chance it is 68.5 or
-          more, which rounds to 69, the bottom of band C. That's why plans aim a few points above
-          the line.
-        </p>
+          <h2>4. Costs</h2>
+          <ul>
+            <li><strong>Your quotes</strong> always win. Enter them against each measure.</li>
+            <li>
+              Otherwise we use the <strong>indicative cost range on your EPC</strong>. These are typical
+              installed costs, before grants and excluding extras such as scaffolding or redecorating.
+            </li>
+            <li>
+              If the EPC gives no cost, we use a typical range. These draw on the government's 2026
+              impact assessment (2020 prices) and the ranges commonly shown on EPCs, and the plan
+              labels them as "typical cost".
+            </li>
+            <li>
+              Every works plan includes a new EPC afterwards (£60–£120). You need it to record the new
+              rating, and it counts towards the cap.
+            </li>
+            <li>
+              Spend on fossil-fuel heating (e.g. a new gas boiler) is excluded from the cap. The Boiler
+              Upgrade Scheme grant is netted off heat pump costs and is not counted towards the cap.
+            </li>
+            <li>
+              We judge whether a plan fits your cap on the middle of its cost range. The plan also
+              says when the top of the range would go over, or when it fits only if costs come in
+              low. Your own quotes narrow the range.
+            </li>
+          </ul>
 
-        <h2>4. Costs</h2>
-        <ul>
-          <li><strong>Your quotes</strong> always win. Enter them against each measure.</li>
-          <li>
-            Otherwise we use the <strong>indicative cost range on your EPC</strong>. These are typical
-            installed costs, before grants and excluding extras such as scaffolding or redecorating.
-          </li>
-          <li>
-            If the EPC gives no cost, we use a typical range. These draw on the government's 2026
-            impact assessment (2020 prices) and the ranges commonly shown on EPCs, and the plan
-            labels them as "typical cost".
-          </li>
-          <li>
-            Every works plan includes a new EPC afterwards (£60–£120). You need it to record the new
-            rating, and it counts towards the cap.
-          </li>
-          <li>
-            Spend on fossil-fuel heating (e.g. a new gas boiler) is excluded from the cap. The Boiler
-            Upgrade Scheme grant is netted off heat pump costs and is not counted towards the cap.
-          </li>
-          <li>
-            We judge whether a plan fits your cap on the middle of its cost range. The plan also
-            says when the top of the range would go over, or when it fits only if costs come in
-            low. Your own quotes narrow the range.
-          </li>
-        </ul>
+          <h2>What we do not model</h2>
+          <ul>
+            <li>
+              The new Home Energy Model metrics, which aren't on EPCs yet. Plans target today's rating
+              and the route that locks in compliance by 30 September 2029.
+            </li>
+            <li>Your eligibility for grants other than the Boiler Upgrade Scheme, which depends on your tenant's circumstances.</li>
+            <li>Measures your assessor did not recommend.</li>
+            <li>Building regulations, planning or listed-building constraints beyond simple prompts.</li>
+          </ul>
 
-        <h2>What we do not model</h2>
-        <ul>
-          <li>
-            The new Home Energy Model metrics, which aren't on EPCs yet. Plans target today's rating
-            and the route that locks in compliance by 30 September 2029.
-          </li>
-          <li>Your eligibility for grants other than the Boiler Upgrade Scheme, which depends on your tenant's circumstances.</li>
-          <li>Measures your assessor did not recommend.</li>
-          <li>Building regulations, planning or listed-building constraints beyond simple prompts.</li>
-        </ul>
+          <h2>How accurate is it?</h2>
+          <p>
+            We backtested the planner on real homes. In the register we found 587 homes with two
+            RdSAP 10 certificates where some recommended measures disappeared from the second one
+            and nothing else recorded changed. For each, the planner forecast the next rating from
+            the first certificate and the measures done. We then compared that with the real next
+            EPC.
+          </p>
+          <ul>
+            <li>
+              For the certificate's first steps done in order (143 homes), the median error was
+              <strong>1 point</strong>, and 94% of next EPCs fell inside the planner's 90% range.
+            </li>
+            <li>
+              The chance of C is cautious rather than optimistic. All 25 homes the planner gave an
+              80–95% chance reached C.
+            </li>
+            <li>
+              Solar PV did better than certificates predict: a median of +14 points against +6 on
+              the certificate's step (252 homes). We keep the certificate's figure, and say so next
+              to solar PV.
+            </li>
+          </ul>
+          <p>
+            The full method, results and caveats are in our
+            <a href="https://github.com/fahmi-alshahabi/path-to-c/blob/main/docs/DATA_REPORT.md#5-backtest-does-the-planner-predict-the-next-epc" rel="noopener">data report</a>.
+          </p>
 
-        <h2>How accurate is it?</h2>
-        <p>
-          We backtested the planner on real homes. In the register we found 587 homes with two
-          RdSAP 10 certificates where some recommended measures disappeared from the second one
-          and nothing else recorded changed. For each, the planner forecast the next rating from
-          the first certificate and the measures done. We then compared that with the real next
-          EPC.
-        </p>
-        <ul>
-          <li>
-            For the certificate's first steps done in order (143 homes), the median error was
-            <strong>1 point</strong>, and 94% of next EPCs fell inside the planner's 90% range.
-          </li>
-          <li>
-            The chance of C is cautious rather than optimistic. All 25 homes the planner gave an
-            80–95% chance reached C.
-          </li>
-          <li>
-            Solar PV did better than certificates predict: a median of +14 points against +6 on
-            the certificate's step (252 homes). We keep the certificate's figure, and say so next
-            to solar PV.
-          </li>
-        </ul>
-        <p>
-          The full method, results and caveats are in our
-          <a href="https://github.com/fahmi-alshahabi/path-to-c/blob/main/docs/DATA_REPORT.md#5-backtest-does-the-planner-predict-the-next-epc" rel="noopener">data report</a>.
-        </p>
-
-        <h2>Open source</h2>
-        <p>
-          All the planning logic is public and covered by automated tests. You can read it, check
-          it, and tell us if something looks wrong:
-          <a href="https://github.com/fahmi-alshahabi/path-to-c" rel="noopener">source code on GitHub</a>.
-        </p>
-      </article>
+          <h2>Open source</h2>
+          <p>
+            All the planning logic is public and covered by automated tests. You can read it, check
+            it, and tell us if something looks wrong:
+            <a href="https://github.com/fahmi-alshahabi/path-to-c" rel="noopener">source code on GitHub</a>.
+          </p>
+        </article>
+        <!-- contents -->
+      </div>
     </main>
     <!-- include:footer -->
   </body>

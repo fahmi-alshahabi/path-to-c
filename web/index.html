@@ -14,7 +14,7 @@
       content="Free, independent EPC C planner for landlords. Honest odds, the £10,000 cap and exemptions worked out for you."
     />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#0d5c3c" />
+    <meta name="theme-color" content="#0d2f3a" />
     <!-- Google Search Console ownership. Keep it: removing it un-verifies the site. -->
     <meta name="google-site-verification" content="WVYZPwWU3DRmbBTcEfRNRBXngxTJpOvp9uYrDCp2xns" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -24,146 +24,196 @@
     <!-- include:header -->
     <main id="main">
       <section class="hero">
-        <div class="container hero__inner">
-          <div>
-            <span class="eyebrow">For landlords in England and Wales</span>
+        <div class="container">
+          <div class="hero__copy">
             <h1>The cheapest realistic route to EPC&nbsp;C for your rental</h1>
             <p class="lead">
-              Path to C reads your property's own energy certificate and finds the lowest-cost set
-              of upgrades that is likely to reach band C. It shows honest odds, and works out the
-              £10,000 cap and exemptions for you.
+              For landlords in England and Wales. Path to C reads your property's own energy
+              certificate and finds the lowest-cost upgrades likely to reach band&nbsp;C.
+            </p>
+            <div class="search">
+              <form id="search-form" novalidate>
+                <label class="label" for="postcode">Your rental's postcode</label>
+                <div class="search__bar">
+                  <input
+                    class="input"
+                    id="postcode"
+                    name="postcode"
+                    type="text"
+                    inputmode="text"
+                    autocomplete="postal-code"
+                    autocapitalize="characters"
+                    enterkeyhint="search"
+                    spellcheck="false"
+                    placeholder="e.g. BS1 4DJ"
+                    aria-describedby="postcode-hint postcode-error"
+                    required
+                  />
+                  <button class="button" type="submit" id="search-button">Find my EPC</button>
+                </div>
+              </form>
+              <p class="error-text" id="postcode-error" role="alert" hidden></p>
+              <p class="search__note" id="postcode-hint">
+                Free, no sign-up. We don't keep your search.
+                <a href="/plan/?example=terrace">See an example plan</a>.
+              </p>
+              <div class="search__out">
+                <div class="search-status" id="search-status" aria-live="polite"></div>
+                <ul class="results" id="search-results" hidden></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- include:street -->
+      </section>
+
+      <section class="section section--wash">
+        <div class="container showcase">
+          <div>
+            <h2>A costed plan for your property, not a generic list</h2>
+            <ul class="points">
+              <li>
+                <strong>Every combination, checked</strong>
+                We test every mix of the measures on your EPC, then show the cheapest one likely to
+                reach C and a safer option.
+              </li>
+              <li>
+                <strong>Honest odds</strong>
+                Two assessments of the same home rarely agree exactly, so every plan shows its
+                chance of reaching C.
+              </li>
+              <li>
+                <strong>Your own numbers</strong>
+                Tick off work you've done, rule things out and add your quotes. The plan updates as
+                you go.
+              </li>
+            </ul>
+            <p class="mt-3">
+              <a class="button button--secondary" href="/plan/?example=terrace">Open the example plan</a>
             </p>
           </div>
-
-          <div class="card stack stack--sm">
-            <h2 class="mt-0">Find your certificate</h2>
-            <form class="search-form" id="search-form" novalidate>
-              <div class="field">
-                <label class="label" for="postcode">Your rental's postcode</label>
-                <input
-                  class="input"
-                  id="postcode"
-                  name="postcode"
-                  type="text"
-                  inputmode="text"
-                  autocomplete="postal-code"
-                  autocapitalize="characters"
-                  enterkeyhint="search"
-                  spellcheck="false"
-                  placeholder="e.g. BS1 4DJ"
-                  aria-describedby="postcode-hint postcode-error"
-                  required
-                />
-              </div>
-              <button class="button" type="submit" id="search-button">Find my EPC</button>
-            </form>
-            <p class="hint" id="postcode-hint">
-              Free, no sign-up. We don't keep your search.
-              <a href="/plan/?example=terrace">See an example plan</a>.
-            </p>
-            <p class="error-text" id="postcode-error" role="alert" hidden></p>
-            <div class="search-status" id="search-status" aria-live="polite"></div>
-            <ul class="results" id="search-results" hidden></ul>
+          <div class="sheet">
+            <div class="sheet__head">
+              <h3>Example: a D-rated terrace</h3>
+              <p class="sheet__climb">
+                58 <span class="band" data-band="D"><span class="visually-hidden">Band </span>D</span>
+                <span class="visually-hidden">to</span>
+                72 <span class="band" data-band="C"><span class="visually-hidden">Band </span>C</span>
+              </p>
+            </div>
+            <p class="sheet__price">£3,510–£5,120</p>
+            <p class="sheet__odds">Cheapest likely route, with an 85% chance of C</p>
+            <ul class="ledger">
+              <li>
+                <span class="ledger__name">Loft insulation to 270 mm</span>
+                <span class="ledger__points">+3 points</span>
+                <span class="ledger__cost">£100–£350</span>
+              </li>
+              <li>
+                <span class="ledger__name">Floor insulation</span>
+                <span class="ledger__points">+2 points</span>
+                <span class="ledger__cost">£800–£1,200</span>
+              </li>
+              <li>
+                <span class="ledger__name">Heating controls</span>
+                <span class="ledger__points">+2 points</span>
+                <span class="ledger__cost">£350–£450</span>
+              </li>
+              <li>
+                <span class="ledger__name">New condensing boiler</span>
+                <span class="ledger__points">+6 points</span>
+                <span class="ledger__cost">£2,200–£3,000</span>
+              </li>
+              <li>
+                <span class="ledger__name">New EPC to lock it in</span>
+                <span></span>
+                <span class="ledger__cost">£60–£120</span>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
 
       <section class="section">
-        <div class="container stack stack--lg">
-          <h2>Why 30 September 2029 matters</h2>
-          <div class="facts">
-            <div class="fact">
-              <div class="fact__value">30 Sep 2029</div>
-              <div class="fact__label">Last day to lock in C on today's rating</div>
-              <p class="fact__text">
-                An EPC showing band C, lodged by this date, counts as compliant until it expires.
-                That can be up to 10 years.
+        <div class="container">
+          <h2>Reach C by 30 September 2029 and you're covered until that EPC expires</h2>
+          <ol class="dates">
+            <li>
+              <span class="dates__date">1 Oct 2025</span>
+              <p>
+                <strong>Spending started to count.</strong> Money you've spent on relevant measures
+                since this date counts towards your cap.
               </p>
-            </div>
-            <div class="fact">
-              <div class="fact__value">1 Oct 2030</div>
-              <div class="fact__label">Every private tenancy must comply</div>
-              <p class="fact__text">
-                After that, homes below the standard can't be let without a registered exemption.
-                Fines go up to £30,000 per property.
+            </li>
+            <li class="dates__key">
+              <span class="dates__date">30 Sep 2029</span>
+              <p>
+                <strong>Last day to lock in C on today's rating.</strong> An EPC showing band C,
+                lodged by this date, counts as compliant until it expires: up to 10 years.
               </p>
-            </div>
-            <div class="fact">
-              <div class="fact__value">£10,000</div>
-              <div class="fact__label">Maximum you're required to spend</div>
-              <p class="fact__text">
-                Per property, including VAT. Homes worth less than £100,000 have a lower cap. Spend
-                since 1 October 2025 counts.
+            </li>
+            <li>
+              <span class="dates__date">1 Oct 2030</span>
+              <p>
+                <strong>Every private tenancy must comply.</strong> Homes below the standard can't
+                be let without a registered exemption. Fines go up to £30,000 per property.
               </p>
-            </div>
+            </li>
+          </ol>
+          <div class="cap">
+            <p class="cap__figure">£10,000</p>
+            <p>
+              is the most you're required to spend per property, including VAT. Homes worth less than
+              £100,000 have a lower cap. A new gas boiler doesn't count towards it.
+            </p>
           </div>
-          <p class="muted small">
+          <p class="muted small mt-2">
             Based on the government's January 2026 response. The regulations still need
             Parliamentary approval. <a href="/rules/">Read the rules in plain English</a>.
           </p>
         </div>
       </section>
 
-      <section class="section section--tight">
-        <div class="container stack stack--lg">
-          <h2>How it works</h2>
-          <ol class="steps">
-            <li>
-              <h3>Find your certificate</h3>
-              <p class="muted">
-                Enter the postcode and pick the address. We fetch the EPC from the official
-                register.
-              </p>
-            </li>
-            <li>
-              <h3>See your cheapest likely route</h3>
-              <p class="muted">
-                We test every combination of the measures your EPC recommends, then show the
-                cheapest one that is likely to reach C, and a safer option too.
-              </p>
-            </li>
-            <li>
-              <h3>Act with confidence</h3>
-              <p class="muted">
-                Tick off work you've already done, add your quotes, check grants, and book a new EPC
-                before the deadline.
-              </p>
-            </li>
-          </ol>
+      <section class="section proof">
+        <div class="container">
+          <div>
+            <h2>Tested on homes that really did the work</h2>
+            <p>
+              These homes did their certificate's first steps, then had a new EPC. We asked the
+              planner to predict it from the old one. <a href="/insights/#backtest">See the test</a>.
+            </p>
+          </div>
+          <dl class="proof__figures">
+            <div><dt>homes in the test</dt><dd>143</dd></div>
+            <div><dt>median error in the new rating</dt><dd>1 point</dd></div>
+            <div><dt>landed inside the planner's range</dt><dd>94%</dd></div>
+          </dl>
         </div>
       </section>
 
       <section class="section">
-        <div class="container split">
-          <div class="stack">
-            <h2>Built to be trusted</h2>
-            <ul class="checklist checklist--ticks">
+        <div class="container answers">
+          <div>
+            <h2>On your side of the table</h2>
+            <ul class="points">
               <li>
-                <strong>Independent.</strong> No installer referrals and no commission, so there's
-                no reason to oversell you work.
+                <strong>Independent</strong>
+                No installer referrals and no commission, so there's no reason to oversell you work.
               </li>
               <li>
-                <strong>Honest about uncertainty.</strong> Two assessments of the same home rarely
-                agree exactly, so every plan shows its chance of reaching C.
+                <strong>Private</strong>
+                No accounts, no tracking cookies, and we don't store what you look up.
               </li>
               <li>
-                <strong>Checked against real results.</strong> For 143 homes that did their
-                certificate's first steps and then got a new EPC, the median error was 1 point, and
-                94% landed inside the planner's range.
-                <a href="/insights/#backtest">See the test</a>.
-              </li>
-              <li>
-                <strong>Private.</strong> No accounts, no tracking cookies, and we don't store what
-                you look up.
-              </li>
-              <li>
-                <strong>Open.</strong> The methodology is published and the source code is public.
+                <strong>Open</strong>
+                The methodology is published and the source code is public.
                 <a href="/about/">Who makes Path to C</a>.
               </li>
             </ul>
           </div>
-          <div class="faq">
+          <div>
             <h2 class="visually-hidden">Common questions</h2>
+            <div class="faq">
             <details>
               <summary>Is this an official government tool?</summary>
               <p>
@@ -225,6 +275,7 @@
                 metrics apply. <a href="/rules/">More on the two routes</a>.
               </p>
             </details>
+            </div>
           </div>
         </div>
       </section>

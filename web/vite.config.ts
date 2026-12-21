@@ -2,19 +2,25 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import preact from "@preact/preset-vite";
 import { defineConfig, type Plugin } from "vite";
+import { addCharts, loadStudy } from "./scripts/charts.ts";
+import { addContents, addFontPreload } from "./scripts/page-shell.ts";
 import { sitemapXml } from "./scripts/sitemap.ts";
 import { addSocialMeta, pagePath } from "./scripts/social-meta.ts";
 import { SITE_URL, SUPPORT_URL } from "./src/site-config.ts";
 
 const root = import.meta.dirname;
 
+const study = loadStudy(resolve(root, "../data/study"));
+
 const partial = (name: string) =>
   readFileSync(resolve(root, "src/partials", `${name}.html`), "utf8");
 
 /**
- * Replaces <!-- include:name --> with src/partials/name.html so pages share a header and
+ * Draws <!-- chart:name --> from the study's results (scripts/charts.ts), then replaces
+ * <!-- include:name --> with src/partials/name.html so pages share a header and
  * footer. Then replaces <!-- support:name --> with src/partials/support-name.html, but only
  * once the owner has set SUPPORT_URL; until then support links are left out entirely.
+ * Last, it preloads the typeface and builds each page's contents list (scripts/page-shell.ts).
  */
 function htmlPartials(): Plugin {
   return {
@@ -22,13 +28,14 @@ function htmlPartials(): Plugin {
     transformIndexHtml: {
       order: "pre",
       handler(html) {
-        return html
+        const page = addCharts(html, study)
           .replace(/<!--\s*include:([\w-]+)\s*-->/g, (_match, name: string) => partial(name))
           .replace(/<!--\s*support:([\w-]+)\s*-->/g, (_match, name: string) =>
             SUPPORT_URL
               ? partial(`support-${name}`).replaceAll("{{SUPPORT_URL}}", SUPPORT_URL)
               : "",
           );
+        return addContents(addFontPreload(page));
       },
     },
   };

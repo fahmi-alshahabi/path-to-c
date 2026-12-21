@@ -113,7 +113,7 @@ test.describe("postcode search", () => {
 test.describe("planner", () => {
   test("re-plans when a measure is marked done, and keeps state in the URL", async ({ page }) => {
     await page.goto("/plan/?example=terrace");
-    const plan = page.locator(".card--brand").first();
+    const plan = page.locator("#route-cheapest");
     await expect(plan).toContainText("£3,510–£5,120");
 
     await page.locator("#m-1").getByLabel("Already done since this EPC").check();
@@ -127,7 +127,7 @@ test.describe("planner", () => {
 
   test("puts the answer at the top and links down to the plan", async ({ page }) => {
     await page.goto("/plan/?example=terrace");
-    const glance = page.locator(".notice", { hasText: "Cheapest likely route to C:" });
+    const glance = page.locator(".answer", { hasText: "Cheapest likely route to C" });
     await expect(glance).toContainText("£3,510–£5,120");
     await glance.getByRole("link", { name: "See the plan" }).click();
     await expect(page).toHaveURL(/#route-cheapest$/);
@@ -140,7 +140,7 @@ test.describe("planner", () => {
       route.fulfill({ json: snapshotFixture("live-shape-semi-d61.json", cert) }),
     );
     await page.goto(`/plan/?cert=${cert}&spent=8000`);
-    const glance = page.locator(".notice", {
+    const glance = page.locator(".answer", {
       hasText: "Reaching C likely costs more than your £2,000 cap",
     });
     await expect(glance).toContainText("You're not required to spend more than the cap");
@@ -154,7 +154,7 @@ test.describe("planner", () => {
       route.fulfill({ json: snapshotFixture("mhclg-rdsap-20.0.0-sample.json", cert) }),
     );
     await page.goto(`/plan/?cert=${cert}`);
-    const glance = page.locator(".notice:not(.notice--danger)", {
+    const glance = page.locator(".answer", {
       hasText: "Reaching C looks unlikely with the measures on this EPC",
     });
     await glance.getByRole("link", { name: "See your options" }).click();
@@ -206,6 +206,15 @@ test.describe("planner", () => {
     await expect(section.getByRole("link", { name: /Ko-fi/ })).toHaveCount(0);
   });
 
+  test("shows the updated plan beside the measures as they're ticked", async ({ page }) => {
+    await page.goto("/plan/?example=terrace");
+    const result = page.locator(".settings__result");
+    await expect(result).toContainText("£3,510–£5,120");
+    await page.locator("#m-6").getByLabel("Rule this out").check();
+    await expect(result).not.toContainText("£3,510–£5,120");
+    await expect(result).toContainText(/£[\d,]+–£[\d,]+/);
+  });
+
   test("hides interactive controls when printed", async ({ page }) => {
     await page.goto("/plan/?example=terrace");
     await expect(page.locator(".measure-card__controls").first()).toBeVisible();
@@ -245,7 +254,7 @@ test.describe("planner", () => {
     await page.setViewportSize({ width: 375, height: 740 });
     const tables = [
       ["/insights/", "Backtest results"],
-      ["/guides/", "Property types at a glance"],
+      ["/insights/", "Measures in the cheapest plans"],
     ] as const;
     for (const [path, name] of tables) {
       await page.goto(path);

@@ -23,7 +23,7 @@ export function Feedback({ example }: { example: boolean }) {
   };
 
   return (
-    <section class="card card--flat no-print" aria-labelledby="feedback-title">
+    <section class="panel no-print" aria-labelledby="feedback-title">
       <h2 id="feedback-title">Was this plan useful?</h2>
       {answer === null ? (
         // biome-ignore lint/a11y/useSemanticElements: a fieldset would add a second, visible legend.

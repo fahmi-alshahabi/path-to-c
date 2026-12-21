@@ -1,5 +1,5 @@
 import type { ComponentChildren } from "preact";
-import { BAND_FLOOR, BANDS, type Band, sapToBand } from "../../core/bands";
+import { BANDS, type Band, sapToBand } from "../../core/bands";
 import { formatGbp, formatRange } from "../../core/money";
 import {
   CAP_FIT_TEXT,
@@ -12,9 +12,9 @@ import {
 import type { Deadline } from "../../core/rules";
 import { formatDate, formatPercent, percentWithArticle, plural, upperFirst } from "../format";
 
-export function BandBadge({ band, large = false }: { band: Band | string; large?: boolean }) {
+export function BandBadge({ band }: { band: Band | string }) {
   return (
-    <span class={large ? "band band--lg" : "band"} data-band={band}>
+    <span class="band" data-band={band}>
       <span class="visually-hidden">Band </span>
       {band}
     </span>
@@ -43,15 +43,16 @@ const BAND_FILL: Record<Band, string> = {
 
 const LIGHT_TEXT = new Set<Band>(["A", "G"]);
 
-/** EPC-style rating chart as SVG (attributes only, so it works under a strict CSP). */
+/** The certificate's rating chart as SVG (attributes only, so it works under a strict CSP). */
 export function EpcChart({ current, planned }: { current: number; planned: number | null }) {
-  const rowH = 30;
-  const gap = 4;
-  const top = 22;
+  const rowH = 36;
+  const gap = 5;
+  const top = 30;
+  const pointerW = 66;
   const markers: Array<{ label: string; sap: number; x: number }> = [
-    { label: "Now", sap: current, x: 296 },
+    { label: "Now", sap: current, x: 316 },
   ];
-  if (planned !== null) markers.push({ label: "Plan", sap: planned, x: 362 });
+  if (planned !== null) markers.push({ label: "Plan", sap: planned, x: 394 });
   const rowOf = (sap: number) => BANDS.indexOf(sapToBand(sap));
   const title =
     planned === null
@@ -60,38 +61,27 @@ export function EpcChart({ current, planned }: { current: number; planned: numbe
   return (
     <svg
       class="epc-chart"
-      viewBox={`0 0 422 ${top + BANDS.length * (rowH + gap)}`}
+      viewBox={`0 0 460 ${top + BANDS.length * (rowH + gap)}`}
       role="img"
       aria-label={title}
     >
-      {markers.map((m) => (
-        <text
-          key={m.label}
-          x={m.x + 33}
-          y={14}
-          text-anchor="middle"
-          font-size="12"
-          font-weight="700"
-          fill="#3d4943"
-        >
-          {m.label}
-        </text>
-      ))}
       {BANDS.map((band, i) => {
         const y = top + i * (rowH + gap);
-        const width = 100 + i * 30;
-        const fill = BAND_FILL[band];
+        const width = 122 + i * 28;
         const ink = LIGHT_TEXT.has(band) ? "#ffffff" : "#111111";
         return (
           <g key={band}>
-            <rect x={0} y={y} width={width} height={rowH} rx={4} fill={fill} />
-            <text x={8} y={y + 20} font-size="12" fill={ink}>
+            <polygon
+              points={`0,${y} ${width - 14},${y} ${width},${y + rowH / 2} ${width - 14},${y + rowH} 0,${y + rowH}`}
+              fill={BAND_FILL[band]}
+            />
+            <text x={10} y={y + 24} font-size="15" font-weight="500" fill={ink}>
               {BAND_RANGES[band]}
             </text>
             <text
-              x={width - 10}
-              y={y + 21}
-              font-size="17"
+              x={width - 20}
+              y={y + 26}
+              font-size="22"
               font-weight="800"
               text-anchor="end"
               fill={ink}
@@ -106,17 +96,25 @@ export function EpcChart({ current, planned }: { current: number; planned: numbe
         const y = top + rowOf(m.sap) * (rowH + gap);
         const ink = LIGHT_TEXT.has(band) ? "#ffffff" : "#111111";
         return (
-          <g key={`${m.label}-marker`}>
+          <g key={m.label}>
+            <text
+              x={m.x + pointerW / 2 + 5}
+              y={16}
+              text-anchor="middle"
+              font-size="16"
+              font-weight="600"
+              fill="currentColor"
+            >
+              {m.label}
+            </text>
             <polygon
-              points={`${m.x},${y + rowH / 2} ${m.x + 12},${y} ${m.x + 60},${y} ${m.x + 60},${y + rowH} ${m.x + 12},${y + rowH}`}
+              points={`${m.x},${y + rowH / 2} ${m.x + 14},${y} ${m.x + pointerW},${y} ${m.x + pointerW},${y + rowH} ${m.x + 14},${y + rowH}`}
               fill={BAND_FILL[band]}
-              stroke="#17201b"
-              stroke-width="1"
             />
             <text
-              x={m.x + 36}
-              y={y + 21}
-              font-size="15"
+              x={m.x + pointerW / 2 + 5}
+              y={y + 26}
+              font-size="21"
               font-weight="800"
               text-anchor="middle"
               fill={ink}
@@ -136,15 +134,11 @@ export function Deadlines({ deadlines }: { deadlines: Deadline[] }) {
       {deadlines.map((d) => (
         <li class="deadline" key={d.date + d.label}>
           <span class="deadline__date">{formatDate(d.date)}</span>
-          <span>
-            {d.label}
-            <span class="deadline__days">
-              {" "}
-              ·{" "}
-              {d.daysLeft >= 0
-                ? `${plural(d.daysLeft, "day", "days")} away`
-                : `${plural(-d.daysLeft, "day", "days")} ago`}
-            </span>
+          {d.label},{" "}
+          <span class="deadline__days">
+            {d.daysLeft >= 0
+              ? `${plural(d.daysLeft, "day", "days")} away`
+              : `${plural(-d.daysLeft, "day", "days")} ago`}
           </span>
         </li>
       ))}
@@ -152,12 +146,22 @@ export function Deadlines({ deadlines }: { deadlines: Deadline[] }) {
   );
 }
 
-function Stat({ label, value, sub }: { label: string; value: ComponentChildren; sub?: string }) {
+const pointsAdded = (uplift: number) => `+${plural(uplift, "point", "points")}`;
+
+function Figure({
+  label,
+  value,
+  note,
+}: {
+  label: string;
+  value: ComponentChildren;
+  note?: string;
+}) {
   return (
-    <div class="stat">
-      <div class="stat__label">{label}</div>
-      <div class="stat__value">{value}</div>
-      {sub ? <div class="stat__sub">{sub}</div> : null}
+    <div>
+      <dt class="figure__label">{label}</dt>
+      <dd class="figure__value">{value}</dd>
+      {note ? <dd class="figure__note">{note}</dd> : null}
     </div>
   );
 }
@@ -187,62 +191,62 @@ export function PlanCard({
       ? `${formatGbp(option.capCounted.mid)} counts towards your cap`
       : "All of it counts towards your cap";
   return (
-    <section class={primary ? "card card--brand" : "card"} id={id} aria-labelledby={`${id}-title`}>
-      <div class="card__title">
+    <section class="route" id={id} aria-labelledby={`${id}-title`}>
+      <div class="route__head">
         <h2 id={`${id}-title`}>{title}</h2>
-        <span class={primary ? "pill pill--brand" : "pill"}>
+        <span class={primary ? "tag tag--go" : "tag"}>
           {formatPercent(option.probabilityC)} chance of C
         </span>
       </div>
-      <p class="muted">{intro}</p>
-      <div class="plan-summary">
-        <Stat
+      <p class="route__intro">{intro}</p>
+      <dl class="figures">
+        <Figure
           label="Estimated cost"
           value={formatRange({ low: option.cost.low, high: option.cost.high })}
-          sub={capNote}
+          note={capNote}
         />
-        <Stat
+        <Figure
           label="Expected rating"
           value={
-            <span class="row">
+            <>
               {Math.round(option.expectedSap)} <BandBadge band={option.bandExpected} />
-            </span>
+            </>
           }
-          sub={`From ${Math.round(plan.snapshot.sapCurrent)} today`}
+          note={`From ${Math.round(plan.snapshot.sapCurrent)} today`}
         />
-        <Stat
+        <Figure
           label="Your cap left"
           value={formatGbp(plan.cap.remaining)}
-          sub={CAP_FIT_TEXT[capFit(option.capCounted, plan.cap.remaining)]}
+          note={CAP_FIT_TEXT[capFit(option.capCounted, plan.cap.remaining)]}
         />
-      </div>
+      </dl>
       {done.length > 0 ? (
         <p class="small">
           Already done: {done.map((m) => m.title).join(", ")}. A new EPC will record this work.
         </p>
       ) : null}
-      <ul class="measure-list">
+      <ul class="ledger">
         {todo.map((m) => (
-          <li class="measure-row" key={m.id}>
+          <li key={m.id}>
             <div>
-              <div class="measure-row__title">{m.title}</div>
-              <div class="measure-row__sub">
+              <div class="ledger__name">{m.title}</div>
+              <div class="ledger__sub">
                 {m.countsTowardCap ? "Counts towards the cap" : "Doesn't count towards the cap"}
                 {m.costSource === "quote" ? " · your quote" : ""}
               </div>
             </div>
-            <span class="pill pill--ok">+{m.uplift ?? 0} pts</span>
-            <span class="nowrap">{formatRange(m.cost)}</span>
+            <span class="ledger__points">{pointsAdded(m.uplift ?? 0)}</span>
+            <span class="ledger__cost">{formatRange(m.cost)}</span>
           </li>
         ))}
         {plan.fixedCosts.map((f) => (
-          <li class="measure-row measure-row--fixed" key={f.label}>
+          <li key={f.label}>
             <div>
-              <div class="measure-row__title">{f.label}</div>
-              <div class="measure-row__sub">Needed to lock in the new rating</div>
+              <div class="ledger__name">{f.label}</div>
+              <div class="ledger__sub">Needed to lock in the new rating</div>
             </div>
             <span />
-            <span class="nowrap">{formatRange({ low: f.low, high: f.high })}</span>
+            <span class="ledger__cost">{formatRange({ low: f.low, high: f.high })}</span>
           </li>
         ))}
       </ul>
@@ -250,45 +254,65 @@ export function PlanCard({
   );
 }
 
-/** The answer in two lines near the top of the page, linking down to the full plan. */
-export function PlanGlance({ plan }: { plan: PlanResult }) {
-  const target = plan.cheapest
-    ? "route-cheapest"
-    : plan.bestWithinCap
-      ? "route-cap"
-      : "route-unreachable";
-  let headline: ComponentChildren;
-  let detail: string;
-  let linkText = "See your options";
+/** The answer, large, at the top of the page, linking down to the full plan. */
+export function PlanAnswer({ plan }: { plan: PlanResult }) {
+  const target = plan.cheapest ? "route-cheapest" : "route-cap";
+  const link = (text: string) => (
+    <a class="nowrap" href={`#${target}`}>
+      {text}
+      <span aria-hidden="true"> ↓</span>
+    </a>
+  );
   if (plan.route === "works-within-cap" && plan.cheapest) {
-    // The range stays on one line: "£3,510–" and "£5,120" apart read as two numbers.
-    headline = (
-      <>
-        Cheapest likely route to C: <span class="nowrap">{formatRange(plan.cheapest.cost)}</span>
-      </>
+    return (
+      <div class="answer">
+        <p class="answer__label">Cheapest likely route to C</p>
+        <p class="answer__value">{formatRange(plan.cheapest.cost)}</p>
+        <p class="answer__detail">
+          {upperFirst(percentWithArticle(plan.cheapest.probabilityC))} chance that a fresh
+          assessment rates the home C or above. {link("See the plan")}
+        </p>
+      </div>
     );
-    detail = `${upperFirst(percentWithArticle(plan.cheapest.probabilityC))} chance that a fresh assessment rates the home C or above.`;
-    linkText = "See the plan";
-  } else if (plan.route === "works-exceed-cap" && plan.cheapest) {
-    headline =
+  }
+  let value: string;
+  let detail: ComponentChildren;
+  let good = false;
+  if (plan.route === "works-exceed-cap" && plan.cheapest) {
+    value =
       plan.cap.remaining > 0
         ? `Reaching C likely costs more than your ${formatGbp(plan.cap.remaining)} cap`
         : "You've already spent the full cap";
-    detail = `The cheapest likely route is ${formatRange(plan.cheapest.cost)}. You're not required to spend more than the cap.`;
+    detail = (
+      <>
+        The cheapest likely route is {formatRange(plan.cheapest.cost)}. You're not required to spend
+        more than the cap. {link("See your options")}
+      </>
+    );
   } else if (plan.route === "unreachable") {
-    headline = "Reaching C looks unlikely with the measures on this EPC";
-    detail = "Doing what you can within the cap, and the exemptions, are your options.";
+    value = "Reaching C looks unlikely with the measures on this EPC";
+    detail = (
+      <>
+        Doing what you can within the cap, and the exemptions, are your options.{" "}
+        {plan.bestWithinCap ? link("See your options") : null}
+      </>
+    );
+  } else if (plan.route === "already-compliant") {
+    good = true;
+    value = "No works needed to reach C";
+    detail =
+      "This EPC already shows band C or above. Keep it valid: if it expires before 30 September 2029, commission a new one before then so the property stays covered.";
   } else {
-    return null;
+    value = "Your EPC has no usable recommendations";
+    detail =
+      "Commission a new EPC from an accredited assessor to see which measures apply to this home.";
   }
   return (
-    <div class="notice">
-      <strong>{headline}</strong>
-      {detail}{" "}
-      <a class="nowrap" href={`#${target}`}>
-        {linkText}
-        <span aria-hidden="true"> ↓</span>
-      </a>
+    <div class="answer">
+      <p class={good ? "answer__value answer__value--good" : "answer__value answer__value--text"}>
+        {value}
+      </p>
+      <p class="answer__detail">{detail}</p>
     </div>
   );
 }
@@ -309,50 +333,43 @@ export function MeasureCard({
   quote: number | null;
 }) {
   const id = `m-${line.sequence}`;
+  const facts = [
+    line.countsTowardCap ? "Counts towards the cap" : null,
+    line.costSource === "quote" ? "Your quote" : null,
+    line.costSource === "estimate" ? "Typical cost, as your EPC gives none" : null,
+    `${upperFirst(line.disruption)} disruption`,
+    line.consents.length > 0 ? `May need ${line.consents.join(" / ")} consent` : null,
+    line.pointsPerThousand === null
+      ? null
+      : `${line.pointsPerThousand.toFixed(1)} points per £1,000`,
+  ].filter((fact): fact is string => fact !== null);
   return (
     <li class="measure-card" data-status={line.status} id={id}>
       <div class="measure-card__head">
-        <div>
-          <h3 class="mt-0">
-            {line.sequence}. {line.title}
-          </h3>
-          <p class="small muted">{line.blurb}</p>
+        <div class="measure-card__title">
+          <h3>{line.title}</h3>
+          {inPlan ? <span class="tag tag--go">In cheapest plan</span> : null}
+          {line.status === "completed" ? <span class="tag">Done</span> : null}
+          {line.status === "excluded" ? <span class="tag">Ruled out</span> : null}
         </div>
         <div class="measure-card__numbers">
-          <span>
-            <strong>{line.uplift === null ? "n/a" : `+${line.uplift}`}</strong> pts
+          <span class="ledger__points">
+            {line.uplift === null ? "No points given" : pointsAdded(line.uplift)}
           </span>
-          <span>
-            <strong>{formatRange(line.cost)}</strong>
-          </span>
-          <span class="muted">
-            {line.pointsPerThousand === null
-              ? "–"
-              : `${line.pointsPerThousand.toFixed(1)} pts / £1k`}
-          </span>
+          <span class="ledger__cost">{formatRange(line.cost)}</span>
         </div>
       </div>
-      <div class="pills">
-        {inPlan ? <span class="pill pill--brand">In cheapest plan</span> : null}
-        {line.status === "completed" ? <span class="pill pill--ok">Done</span> : null}
-        {line.status === "excluded" ? <span class="pill">Ruled out</span> : null}
-        <span class={line.countsTowardCap ? "pill" : "pill pill--warn"}>
-          {line.countsTowardCap ? "Counts towards cap" : "Not counted towards cap"}
-        </span>
-        <span class="pill">
-          {line.costSource === "certificate"
-            ? "Cost from your EPC"
-            : line.costSource === "quote"
-              ? "Your quote"
-              : "Typical cost"}
-        </span>
-        <span class="pill">{line.disruption} disruption</span>
-        {line.consents.length > 0 ? (
-          <span class="pill">May need {line.consents.join(" / ")} consent</span>
-        ) : null}
-      </div>
+      <p>{line.blurb}</p>
+      <p class="measure-card__facts">
+        {line.countsTowardCap ? null : (
+          <>
+            <strong>Doesn't count towards the cap</strong> ·{" "}
+          </>
+        )}
+        {facts.join(" · ")}
+      </p>
       {line.notes.length > 0 ? (
-        <ul class="small muted mt-1">
+        <ul class="measure-card__notes">
           {line.notes.map((n) => (
             <li key={n}>{n}</li>
           ))}
@@ -401,13 +418,13 @@ export function MeasureCard({
 export function ExemptionList({ hints }: { hints: ExemptionHint[] }) {
   if (hints.length === 0) return null;
   return (
-    <section class="card card--flat">
-      <h2>Exemptions to know about</h2>
-      <ul class="plain-list stack mt-1">
+    <section aria-labelledby="exemptions-title">
+      <h2 id="exemptions-title">Exemptions to know about</h2>
+      <ul class="plain-list exemptions">
         {hints.map((h) => (
-          <li key={h.exemption.id} class="notice notice--accent">
+          <li key={h.exemption.id}>
             <strong>
-              {h.exemption.name} <span class="pill">valid {h.exemption.validFor}</span>
+              {h.exemption.name} <span class="tag">Valid {h.exemption.validFor}</span>
             </strong>
             {h.reason} <span class="muted">{h.exemption.when}</span>
           </li>
@@ -420,9 +437,4 @@ export function ExemptionList({ hints }: { hints: ExemptionHint[] }) {
       </p>
     </section>
   );
-}
-
-export function minPointsLabel(sap: number): string {
-  const points = BAND_FLOOR.C - Math.round(sap);
-  return points > 0 ? `${points} points short of C` : "at C or above";
 }

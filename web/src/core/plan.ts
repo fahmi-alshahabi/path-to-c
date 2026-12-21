@@ -21,6 +21,7 @@ import {
   daysBetween,
   EXEMPTIONS,
   type ExemptionInfo,
+  formatLongDate,
   RULES,
 } from "./rules";
 import upliftSlopes from "./uplift-slopes.json" with { type: "json" };
@@ -430,7 +431,7 @@ export function buildPlan(snapshot: PropertySnapshot, options: PlannerOptions): 
       : []),
     "Costs are the indicative ranges printed on your EPC unless you enter your own quotes. They include installation but not making good, scaffolding or access works.",
     "Energy-saving materials and installation are zero-rated for VAT until March 2027.",
-    `Rules as confirmed in the January 2026 government response, last checked ${RULES.lastChecked}. They still need Parliamentary approval.`,
+    `Rules as confirmed in the January 2026 government response, last checked ${formatLongDate(RULES.lastChecked)}. They still need Parliamentary approval.`,
   ];
 
   return {

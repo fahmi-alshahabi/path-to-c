@@ -12,6 +12,7 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
+import { BASE_CSS, BODY, GO, INK, logo, render, SKY, street } from "./brand.mjs";
 
 const site = (process.argv[2] ?? "https://path-to-c.path-to-c-web.workers.dev").replace(/\/$/, "");
 const out = process.argv[3] ?? "../docs/launch";
@@ -24,74 +25,43 @@ const pct = (x) => `${Math.round(x * 100)}%`;
 const escapeHtml = (s) =>
   String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
-// Colours: the brand green, and two shades of one green for the chart (validated for
-// colour-blind separation; the lighter one carries direct labels, as it's below 3:1).
-const BRAND = "#0d5c3c";
+// The chart's two shades of one green are checked for colour-blind separation; the lighter
+// one carries direct labels, as it's below 3:1 on white.
 const PREDICTED = "#5cc68c";
 const ACTUAL = "#0f7a4a";
-const INK = "#191919";
-const INK_2 = "#555555";
-const GRID = "#e3e3e3";
-
-const LOGO = `<div class="brand">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ffffff"/>
-    <path d="M21.6 10.4a8 8 0 1 0 0 11.2" fill="none" stroke="${BRAND}" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M18.6 6.9l3.6 3.4-4 2.6" fill="none" stroke="#f5b301" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  Path to C
-</div>`;
+const INK_2 = BODY;
+const GRID = "#d6dedd";
 
 function page(body, css) {
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { width: 1080px; height: 1350px; overflow: hidden; background: ${BRAND}; color: #fff;
-      font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; padding: 60px 72px 0;
-      display: flex; flex-direction: column; }
-    .brand { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 800; }
-    .brand svg { width: 52px; height: 52px; }
-    h1 { margin-top: 34px; font-size: 66px; line-height: 1.06; font-weight: 800; letter-spacing: -1px; }
-    .lead { margin-top: 18px; font-size: 29px; line-height: 1.35; color: #d5eee0; }
-    .url { font-size: 25px; font-weight: 700; color: #f5b301; }
+    ${BASE_CSS}
+    body { width: 1080px; height: 1350px; background: ${SKY}; padding: 60px 72px 0; }
+    .logo { font-size: 38px; }
+    h1 { margin-top: 38px; font-size: 80px; }
+    .lead { margin-top: 20px; font-size: 32px; line-height: 1.38; text-wrap: balance; }
     ${css}
-  </style></head><body>${LOGO}${body}</body></html>`;
+  </style></head><body>${logo(48)}${body}</body></html>`;
 }
 
 function launchPlan(screenshot) {
   const points = [
-    [
-      "Starts from your real EPC",
-      "Search a postcode. The plan uses the certificate's own figures.",
-    ],
-    ["Honest odds", "Each route shows its chance of a C, tested against real before/after EPCs."],
-    ["The £10,000 cap", "Worked out for you, including the spending that doesn't count."],
-    ["Free and independent", "No sign-up, no installer commissions, open source."],
+    ["Starts from your real EPC", "Search a postcode."],
+    ["Honest odds", "Checked against real before and after EPCs."],
+    ["Free and independent", "No sign-up, no commissions."],
   ];
   return page(
-    `<h1>Is your rental on track for EPC band C?</h1>
-     <p class="lead">A free planner for landlords in England and Wales. It finds the cheapest
-       upgrades likely to get a property to C before the 2029 cut-off.</p>
-     <div class="split">
-       <div class="left">
-         <ul class="points">${points
-           .map(([title, text]) => `<li><b>${escapeHtml(title)}</b>${escapeHtml(text)}</li>`)
-           .join("")}</ul>
-         <p class="url">path-to-c.path-to-c-web.workers.dev</p>
-       </div>
-       <div class="phone"><img alt="" src="data:image/png;base64,${screenshot}"></div>
-     </div>`,
-    `.split { margin-top: 44px; flex: 1; display: flex; gap: 44px; min-height: 0; }
-     .left { flex: 1; display: flex; flex-direction: column; padding-bottom: 60px; }
-     .points { list-style: none; display: flex; flex-direction: column; gap: 30px; }
-     .points li { padding-left: 46px; position: relative; font-size: 26px; line-height: 1.35; color: #d5eee0; }
-     .points li::before { content: ""; position: absolute; left: 0; top: 4px; width: 30px; height: 30px;
-       border-radius: 50%; background: #f5b301; }
-     .points li::after { content: ""; position: absolute; left: 10px; top: 9px; width: 8px; height: 15px;
-       border: solid ${BRAND}; border-width: 0 4px 4px 0; transform: rotate(45deg); }
-     .points b { display: block; color: #fff; font-size: 29px; margin-bottom: 4px; }
-     .url { margin-top: auto; }
-     .phone { flex: 0 0 440px; align-self: flex-start; border: 12px solid #07251a; border-bottom: 0;
-       border-radius: 48px 48px 0 0; overflow: hidden; background: #fff;
-       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); height: 900px; }
-     .phone img { display: block; width: 100%; }`,
+    `<h1>Is your rental on track for EPC&nbsp;C?</h1>
+     <p class="lead">The cheapest upgrades likely to get it there before the 2029 cut-off.</p>
+     ${street}
+     <div class="phone"><img alt="" src="data:image/png;base64,${screenshot}"></div>
+     <ul>${points.map(([title, text]) => `<li><b>${escapeHtml(title)}</b>${escapeHtml(text)}</li>`).join("")}</ul>`,
+    `.street { position: absolute; right: 0; bottom: 0; width: 1240px; }
+     .phone { position: absolute; left: 72px; top: 490px; width: 424px; height: 940px; border: 12px solid #061a21;
+       border-radius: 54px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px rgb(0 0 0 / 45%); }
+     .phone img { display: block; width: 100%; }
+     ul { position: absolute; left: 560px; top: 512px; width: 450px; list-style: none; display: grid; gap: 24px;
+       font-size: 28px; line-height: 1.32; }
+     b { display: block; color: #ffffff; font-size: 32px; font-weight: 700; }`,
   );
 }
 
@@ -107,7 +77,7 @@ function dumbbell(bins) {
   const left = 236;
   const right = 744;
   const top = 58;
-  const row = 80;
+  const row = 76;
   const height = top + row * bins.length + 50;
   const x = (p) => left + (right - left) * p;
   const grid = [0, 0.25, 0.5, 0.75, 1]
@@ -158,8 +128,8 @@ function backtest() {
   ];
   return page(
     `<h1>I tested my EPC planner against reality</h1>
-     <p class="lead">${inOrder.n} homes that did the first steps their EPC recommended, in order.
-       For each, the planner forecast the later EPC from the earlier one.</p>
+     <p class="lead">${inOrder.n} homes did their EPC's first recommended steps, in order. The
+       planner forecast each new EPC from the old one.</p>
      <div class="tiles">${tiles
        .map(([n, text]) => `<div class="tile"><b>${escapeHtml(n)}</b>${escapeHtml(text)}</div>`)
        .join("")}</div>
@@ -169,17 +139,18 @@ function backtest() {
        <p class="caption">In every group, at least as many homes reached C as predicted. It errs
          on the cautious side.</p>
      </div>
-     <p class="source">Data: the EPC register, ${(summary.certificates / 1e6).toFixed(1)} million
+     <p class="source">Data: EPC register, ${(summary.certificates / 1e6).toFixed(1)} million
        certificates (2025–26) · github.com/fahmi-alshahabi/path-to-c</p>`,
-    `.tiles { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-     .tile { background: rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 16px 20px;
-       font-size: 21px; line-height: 1.3; color: #d5eee0; }
-     .tile b { display: block; font-size: 42px; line-height: 1.1; color: #fff; margin-bottom: 6px; }
-     .card { margin-top: 24px; background: #fff; color: ${INK}; border-radius: 28px; padding: 26px 36px 22px; }
-     .card h2 { font-size: 29px; line-height: 1.2; margin-bottom: 16px; }
-     .card svg { display: block; }
-     .caption { margin-top: 10px; font-size: 23px; line-height: 1.35; color: ${INK_2}; }
-     .source { margin-top: 18px; font-size: 20px; line-height: 1.4; color: #b9e3cb; }`,
+    `h1 { font-size: 68px; }
+     .lead { font-size: 30px; }
+     .tiles { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+     .tile { font-size: 25px; line-height: 1.28; }
+     .tile b { display: block; margin-bottom: 4px; font-size: 56px; line-height: 1.05; letter-spacing: -0.04em; color: ${GO}; }
+     .card { margin-top: 28px; background: #fff; color: ${INK}; border-radius: 26px; padding: 28px 36px 24px; }
+     .card h2 { font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 18px; }
+     .card svg { display: block; font-family: "Rethink Sans"; }
+     .caption { margin-top: 8px; font-size: 25px; line-height: 1.35; color: ${INK_2}; }
+     .source { margin-top: 20px; font-size: 21px; line-height: 1.4; }`,
   );
 }
 
@@ -202,6 +173,7 @@ await glance.waitFor();
 const screenshot = (await phone.screenshot({ type: "png" })).toString("base64");
 const summaryText = (await glance.locator("xpath=..").innerText())
   .replace(/\s*See the plan\s*↓?\s*$/, "")
+  .replace(/route to C\s*\n\s*/, "route to C: ")
   .replace(/\s*\n\s*/g, ". ")
   .replace(/\.\./g, ".");
 
@@ -213,8 +185,7 @@ for (const [name, html] of [
   ["launch-plan", launchPlan(screenshot)],
   ["backtest", backtest()],
 ]) {
-  await canvas.setContent(html, { waitUntil: "load" });
-  await canvas.screenshot({ path: `${out}/${name}.png`, type: "png" });
+  await render(canvas, html, `${out}/${name}.png`);
 }
 await browser.close();
 

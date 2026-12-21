@@ -1,7 +1,11 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
+import example from "../src/client/plan/example-terrace.json";
+import { normaliseCertificate } from "../src/core/epc";
 import { EVIDENCE } from "../src/core/evidence";
+import { formatRange } from "../src/core/money";
+import { buildPlan } from "../src/core/plan";
 
 const webRoot = join(import.meta.dirname, "..");
 const SKIP = new Set(["node_modules", "dist", "coverage", "tests", "e2e", ".wrangler", "public"]);
@@ -60,6 +64,30 @@ describe("static pages", () => {
     }
   });
 
+  it("shows the planner's real result in the home page's sample plan", () => {
+    const home = readFileSync(join(webRoot, "index.html"), "utf8");
+    const sample = home.slice(home.indexOf('class="sheet"'), home.indexOf('class="dates"'));
+    const plan = buildPlan(normaliseCertificate(example), { today: "2026-12-21" });
+    const cheapest = plan.cheapest;
+    expect(cheapest).toBeTruthy();
+    if (!cheapest) return;
+    expect(sample).toContain(formatRange(cheapest.cost));
+    expect(sample).toContain(`${Math.round(cheapest.probabilityC * 100)}% chance of C`);
+    expect(sample).toMatch(
+      new RegExp(`${plan.snapshot.sapCurrent} <span class="band" data-band="D">`),
+    );
+    expect(sample).toMatch(
+      new RegExp(`${Math.round(cheapest.expectedSap)} <span class="band" data-band="C">`),
+    );
+    const measures = plan.measures.filter((m) => cheapest.measureIds.includes(m.id));
+    for (const m of measures) {
+      expect(sample).toContain(`+${m.uplift} points`);
+      expect(sample).toContain(formatRange(m.cost));
+    }
+    // The measures, plus the new EPC that records them.
+    expect(sample.match(/ledger__name/g)).toHaveLength(measures.length + plan.fixedCosts.length);
+  });
+
   it("keeps the Google Search Console verification tag on the home page", () => {
     const home = readFileSync(join(webRoot, "index.html"), "utf8");
     expect(home).toMatch(/<meta name="google-site-verification" content="[\w-]{20,}" \/>/);
@@ -81,6 +109,15 @@ describe("static pages", () => {
     it("has no inline styles or inline scripts (strict CSP)", () => {
       expect(html).not.toMatch(/\sstyle="/);
       expect(html).not.toMatch(/<script(?![^>]*\bsrc=)[^>]*>/);
+    });
+
+    it("draws each bar to the figure printed beside it", () => {
+      for (const row of html.match(/<tr>(?:(?!<\/tr>)[\s\S])*<!-- bar:[\s\S]*?<\/tr>/g) ?? []) {
+        const value = /<!-- bar:(\d+) -->/.exec(row)?.[1];
+        expect(row).toContain(`>${value}%<`);
+      }
+      const parts = /<!-- share:([\d,]+) -->/.exec(html)?.[1]?.split(",") ?? [];
+      for (const part of parts) expect(html).toContain(`<strong>${part}%</strong>`);
     });
 
     it("uses the shared header and footer", () => {

@@ -1,7 +1,7 @@
 # PROJECT_STATUS: Path to C
 
 > Living handover file. Read this first when resuming, and update it at every milestone.
-> Last updated: 2026-12-21 (session 3: first-visit review fixes, About page, usage counts)
+> Last updated: 2026-12-21 (session 3: redesign, usage counts, plan feedback)
 
 ## One-line summary
 
@@ -26,7 +26,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 | Live site (Cloudflare Workers, free plan) | ✅ Deployed; smoke test passing (12 pages, the sitemap without the `noindex` plan page, the API, a real lookup, and the usage and feedback counts) |
 | Live EPC lookup | ✅ Token stored as a Worker secret |
 | GitHub repo, CI (web and pipeline jobs), Dependabot | ✅ |
-| Tests | ✅ 384 Vitest, 82 Playwright (desktop and mobile, axe WCAG 2.1 AA), 50 pytest |
+| Tests | ✅ 408 Vitest, 86 Playwright (desktop and mobile, axe WCAG 2.1 AA), 50 pytest |
 | Data study (1.1M certificates) | ✅ docs/DATA_REPORT.md, /insights/ page |
 | **Model backtest** (587 real before/after EPCs) | ✅ In-order median error 1 point; 94% inside the 90% range; Brier 0.096 against 0.195 (DATA_REPORT §5) |
 | **Out-of-order correction** | ✅ 0.25 × measured slope, chosen by backtest (ADR-011) |
@@ -40,6 +40,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 | **First-visit review** (phone and desktop, 2026-12-21) | ✅ Plan page puts the answer (cost and odds) at the top with a jump link; the cap line says whether the whole range or only the middle estimate fits; measure rows readable on phones; search results scroll into view; register addresses lose stray commas; trust list uses ticks and quotes the backtest; "an 80%" grammar; on phones the property header is compact so the summary shows on the first screen, and the insights backtest table fits without sideways scrolling; postcodes with 12 or more certificates (blocks of flats) get a filter box ("12" finds Flat 12 and 12A, not 120) |
 | **Lighthouse** (mobile, live, 2026-12-21) | ✅ 100 for performance, accessibility, best practices and SEO on the home, rules, insights, guide and About pages. Plan page 100/100/100; `noindex` by design, and now left out of the sitemap |
 | **About page** (`/about/`) | ✅ Who makes it, why it's free and the honest catches, accuracy (backtest), data sources, privacy, AI disclosure, how to report a mistake. Linked from every footer and the home page |
+| **Design** (ADR-014) | ✅ Redesigned 2026-12-21 after the owner called it "trashy and ugly": a drawn street with one house per EPC band, a night ground, band-C green for "go to C", Rethink Sans (self-hosted), ledgers instead of boxes, live settings beside the measures, build-time charts, "On this page" lists, new logo, link previews and post images |
 | **Usage counts** (ADR-013) | ✅ Cookie-free daily counts in a SQLite Durable Object: page views by page, where visitors came from (LinkedIn, share pages, Reddit, search engines), example-plan views, searches, empty searches, plans, errors, and Yes/No answers to "Was this plan useful?". No identifiers; honours Global Privacy Control and Do Not Track; explained on the privacy page. Read them with `npm run stats` in `web/` (token in `.secrets/stats_token.txt`, Worker secret `STATS_TOKEN`) |
 | **Post images** | ✅ `docs/launch/`: two 1080×1350 images (the live example plan on a phone; "Did homes reach C as often as the planner said?" from the backtest), with alt text in `docs/launch/README.md`. Made by `web/scripts/post-images.mjs` from the live site and the study's results |
 | Docs | ✅ README, ARCHITECTURE, DECISIONS (12 ADRs), REGULATIONS, DATA_REPORT, DEPLOYMENT, MAINTENANCE, GROWTH, INTERVIEW_GUIDE, WALKTHROUGH, CV |
@@ -83,6 +84,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 - **Live register shapes.** `typical_saving` is `{value, currency}`. RdSAP schema 20 means SAP 9.94, which is not the current methodology.
 - **PV fields nest three ways.** `pv_arrays[]`, `photovoltaic_supply.pv_arrays[]` and `photovoltaic_supply[][]`. `epc.py` `_peak_powers` searches all three.
 - **Generated content.** `uplift-slopes.json`, `evidence.json` and `web/guides/` are written by scripts. Re-run the scripts, don't hand-edit, and review the diffs. `tests/guides.test.ts` fails if guides drift from `data/study`.
+- **One preview at a time.** Vite holds a lock per project, so a second `vite preview` fails, and so do the browser tests, unless they reuse the first one on port 4173.
 - **PowerShell pipes.** `| Select-Object -First N` on a native command can stop it early and return exit code 255. Redirect long outputs to a file instead.
 
 ## Session log
@@ -139,3 +141,4 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
   - The smoke test now also checks the feedback route (8 checks). Run it about 20 seconds after a deploy: a check that ran within seconds hit the previous version.
   - Live version `5b37339c` is the web code of `main` at 2291067; CI green; smoke 8/8.
   - Refreshed the README screenshots from the live site, and corrected a stale README line: detached houses (31%), not bungalows (35%), are the hardest type to bring to C within the cap (DATA_REPORT §6).
+  - **Redesign** (owner: "the website looks trashy and ugly"). Rebuilt the look of every page around one idea, a street climbing to band C (ADR-014). The routes now sit side by side, settings stay beside the measures with a live total, insights use real charts, and the guides have a drawing per property type. Regenerated the logo, link previews, post images, share pages and README screenshots to match.

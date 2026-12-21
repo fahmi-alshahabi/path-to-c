@@ -138,31 +138,33 @@ function head(title: string, description: string): string {
     <meta name="description" content="${escapeHtml(description)}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
-    <meta name="theme-color" content="#0d5c3c" />
+    <meta name="theme-color" content="#0d2f3a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="module" src="/src/client/site.ts"></script>
   </head>
   <body>
     <!-- include:header -->
-    <main id="main" class="section">
-      <article class="container stack stack--lg">
+    <main id="main">
 `;
 }
 
-const FOOT = `      </article>
-    </main>
+const FOOT = `    </main>
     <!-- include:footer -->
   </body>
 </html>
 `;
 
-function fact(value: string, label: string, text: string): string {
-  return `          <div class="fact">
-            <div class="fact__value">${value}</div>
-            <div class="fact__label">${label}</div>
-            <p class="fact__text">${text}</p>
+function figure(value: string, label: string, note: string): string {
+  return `          <div>
+            <dt class="figure__label">${label}</dt>
+            <dd class="figure__value">${value}</dd>
+            <dd class="figure__note">${note}</dd>
           </div>`;
 }
+
+/** The drawings are decoration: the heading beside each one says what it shows. */
+const drawing = (group: string, loading: "eager" | "lazy") =>
+  `<img src="/img/types/${group}.svg" alt="" width="640" height="400" loading="${loading}" />`;
 
 function table(label: string, headers: string[], numeric: boolean[], rows: string[][]): string {
   const th = headers
@@ -238,24 +240,30 @@ export function renderGuide(
   }
   const unreachable = sim.shareUnreachable;
 
-  return `${head(title, description)}        <div class="prose">
-          <span class="eyebrow">Guide · ${escapeHtml(capitalise(copy.plural))}</span>
-          <h1>${escapeHtml(title)}</h1>
-          <p class="lead">
-            In a sample of EPCs lodged in 2025–26, we found ${count(profile.rentals)} privately
-            rented ${copy.plural} assessed under today's method (RdSAP 10). For ${count(sim.n)} of
-            those below band C, we ran our planner to find the cheapest combination of the measures
-            on each home's own EPC with at least an 80% chance of reaching C.
-          </p>
+  return `${head(title, description)}      <div class="page-head page-head--art">
+        <div class="container">
+          <div>
+            <h1>${escapeHtml(title)}</h1>
+            <p class="lead">
+              In a sample of EPCs lodged in 2025–26, we found ${count(profile.rentals)} privately
+              rented ${copy.plural} assessed under today's method (RdSAP 10). For ${count(sim.n)} of
+              those below band C, we ran our planner to find the cheapest combination of the measures
+              on each home's own EPC with at least an 80% chance of reaching C.
+            </p>
+          </div>
+          ${drawing(profile.group, "eager")}
         </div>
-
-        <div class="facts">
-${fact(pct(profile.belowCShare), `of rented ${copy.plural} are below C`, `Median rating ${Math.round(profile.medianSap)}, against 69 for band C.`)}
-${fact(pct(sim.shareWithinCap), "of those can likely reach C within the £10,000 cap", "At least an 80% chance, at the EPCs' own indicative prices.")}
-${fact(sim.medianCheapestCost != null ? gbp(sim.medianCheapestCost) : "–", "median cost of the cheapest likely route", "Where C is reachable. Your own quotes may well be lower.")}
-${fact(`${sim.medianPointsShort ?? "–"} points`, "median shortfall of those below C", `Of those below C, ${pct(unreachable)} are unlikely to reach C even with every recommended measure.`)}
-        </div>
-
+      </div>
+      <div class="figures-band">
+        <dl class="container figures">
+${figure(pct(profile.belowCShare), `of rented ${copy.plural} are below C`, `Median rating ${Math.round(profile.medianSap)}, against 69 for band C.`)}
+${figure(pct(sim.shareWithinCap), "of those can likely reach C within the £10,000 cap", "At least an 80% chance, at the EPCs' own indicative prices.")}
+${figure(sim.medianCheapestCost != null ? gbp(sim.medianCheapestCost) : "–", "median cost of the cheapest likely route", "Where C is reachable. Your own quotes may well be lower.")}
+${figure(`${sim.medianPointsShort ?? "–"} points`, "median shortfall of those below C", `Of those below C, ${pct(unreachable)} are unlikely to reach C even with every recommended measure.`)}
+        </dl>
+      </div>
+      <div class="container article">
+      <article class="sections">
         <section class="prose" aria-labelledby="by-age">
           <h2 id="by-age">By age of the building</h2>
 ${table(
@@ -317,6 +325,9 @@ ${notes.map((n) => `            <li>${escapeHtml(n)}</li>`).join("\n")}
           indicative. Method and caveats: <a href="/insights/">data insights</a> and
           <a href="/methodology/">how estimates work</a>.
         </p>
+      </article>
+      <!-- contents -->
+      </div>
 ${FOOT}`;
 }
 
@@ -325,46 +336,54 @@ export function renderIndex(
   sims: readonly GroupSimulation[],
 ): string {
   const simByGroup = new Map(sims.map((s) => [s.group, s]));
-  const rows = profiles
+  const cards = profiles
     .filter((p) => GROUP_COPY[p.group] && simByGroup.has(p.group))
     .map((p) => {
       const copy = GROUP_COPY[p.group] as GroupCopy;
       const sim = simByGroup.get(p.group) as GroupSimulation;
-      return [
-        `<a href="/guides/${p.group}/">${escapeHtml(capitalise(copy.plural))}</a>`,
-        pct(p.belowCShare),
-        pct(sim.shareWithinCap),
-        sim.medianCheapestCost === null ? "–" : gbp(sim.medianCheapestCost),
-      ];
+      const cost =
+        sim.medianCheapestCost === null
+          ? ""
+          : ` The typical route costs <strong>${gbp(sim.medianCheapestCost)}</strong>.`;
+      return `          <li>
+            <a class="type" href="/guides/${p.group}/">
+              ${drawing(p.group, "lazy")}
+              <h2>${escapeHtml(capitalise(copy.plural))}</h2>
+              <p>
+                ${pct(p.belowCShare)} are below C. Of those, <strong>${pct(sim.shareWithinCap)}</strong> can
+                likely reach it within the cap.${cost}
+              </p>
+            </a>
+          </li>`;
     });
-  const summary = table(
-    "Property types at a glance",
-    ["Property type", "Below C", "Within the cap", "Median cost"],
-    [false, true, true, true],
-    rows,
-  );
   return `${head(
     "EPC C guides for landlords, by property type",
     "How to get a rented terraced house, semi, detached house, flat, maisonette or bungalow to EPC band C: costs and measures from 161,499 rental EPCs.",
-  )}        <div class="prose">
-          <span class="eyebrow">Guides</span>
+  )}      <div class="page-head">
+        <div class="container">
           <h1>EPC C guides for landlords, by property type</h1>
           <p class="lead">
-            What it typically takes to get a rented home to band C, by property type and age.
-            Each guide uses real 2025–26 EPCs and our planner's results for thousands of rentals.
+            What it typically takes to get a rented home to band C, from real 2025–26 EPCs and our
+            planner's results for thousands of rentals.
           </p>
-${summary}
-          <p class="small muted">
+        </div>
+      </div>
+      <section class="section" aria-label="Property types">
+        <div class="container">
+          <ul class="types">
+${cards.join("\n")}
+          </ul>
+          <p class="small muted mt-3">
             "Below C" is the share of private rentals rated below band C. "Within the cap" is the
             share of those with a likely route to C (an 80% chance) whose middle cost estimate
-            fits the £10,000 cap. "Median cost" is the median cost of the cheapest likely route,
-            where there is one, at the indicative prices on the EPCs. Choose a type for its
-            guide.
+            fits the £10,000 cap. The typical cost is the median for the cheapest likely route,
+            where there is one, at the indicative prices on the EPCs.
           </p>
-          <p>
+          <p class="mt-2">
             For your own home, <a href="/">find your EPC</a>. The plan uses your certificate's own
             recommendations, costs and step-by-step ratings.
           </p>
         </div>
+      </section>
 ${FOOT}`;
 }

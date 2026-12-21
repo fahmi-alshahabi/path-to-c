@@ -132,3 +132,21 @@ Over-promising is the costly error in a compliance tool, so the unbiased setting
 - There are no unique-visitor counts, by design: that would need an identifier.
 - One object serialises every write. That is far beyond today's traffic; shard by day if it ever isn't.
 - The privacy page explains the counts, and a test keeps the explanation in place.
+
+## ADR-014: A visual identity drawn from the subject
+
+**Context.** The first design worked, but the owner's verdict was that it looked "trashy and ugly", and it did look like a template: a washed-out gradient, the system font, grey-bordered cards inside cards, and content pages that left half the screen empty. Nothing in it said homes or energy ratings. Visitors from a post decide in seconds whether a tool is credible.
+
+**Decision.** Build one identity from the product's own subject, still in hand-written CSS (ADR-010).
+- **One picture:** a hillside terrace at dusk with a house per EPC band, climbing from G to A in the certificate's colours. C has its lights on and its door open. `web/scripts/illustrations.mjs` draws it, the rooftops behind page titles and one drawing per property type from the same few shapes, so they match and cost nothing to change.
+- **Colour with meaning:** a deep night ground frames every page. Band C's green means "go to C" (the main button, the answer, the goal). The other band colours appear only as data. Bad news is never green.
+- **Type:** Rethink Sans (SIL Open Font License), self-hosted as one 35 KB variable font and preloaded, with a size-matched fallback so text doesn't jump. No request goes to a font service.
+- **Rules and space, not boxes:** plans are ledgers with hairlines. The two routes sit side by side, and the settings stay beside the measures, showing the plan's cost and odds as you tick.
+- **Charts drawn at build time** (`web/scripts/charts.ts`) as attribute-only SVG, so they pass the strict CSP and need no script.
+- **Long pages get an "On this page" list**, built from their headings (`web/scripts/page-shell.ts`).
+
+**Consequences.**
+- CSS grew from about 4 KB to 6 KB gzipped, plus the font. The home page is about 60 KB in total before the browser's own work.
+- The phone menu is an HTML popover, so it needs no JavaScript. Browsers from before mid-2024 show the links in full instead.
+- Link previews, post images and README screenshots share the brand module (`web/scripts/brand.mjs`), so they change together.
+- Every page is still checked for WCAG 2.1 AA, sideways scrolling and printing. New tests keep the home page's sample plan equal to the planner's real output, and every bar equal to the figure beside it.

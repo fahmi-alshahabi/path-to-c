@@ -54,6 +54,25 @@ test("no WCAG 2.1 AA violations in a long list of search results with its filter
   expect(summary, summary.join("\n")).toEqual([]);
 });
 
+test("the phone menu opens, works by keyboard and has no WCAG 2.1 AA violations", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const rules = page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "The 2030 rules" });
+  await expect(rules).toBeHidden();
+  await page.getByRole("button", { name: "Menu" }).press("Enter");
+  await expect(rules).toBeVisible();
+  const axe = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(axe.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(rules).toBeHidden();
+});
+
 test("keyboard users can skip to the main content", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");

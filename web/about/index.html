@@ -5,123 +5,128 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>About Path to C: who makes it, why it's free and how accurate it is</title>
     <meta name="description" content="Who makes Path to C, why it's free, how accurate its estimates are, where the data comes from, and how it was built." />
-    <meta name="theme-color" content="#0d5c3c" />
+    <meta name="theme-color" content="#0d2f3a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="module" src="/src/client/site.ts"></script>
   </head>
   <body>
     <!-- include:header -->
-    <main id="main" class="section">
-      <article class="container container--narrow prose">
-        <span class="eyebrow">About</span>
-        <h1>About Path to C</h1>
-        <p class="lead">
-          Path to C is a free, independent planner for landlords in England and Wales. It reads a
-          rental's own energy certificate and works out the cheapest set of upgrades that is likely
-          to reach EPC band C before the 2030 rules start.
-        </p>
+    <main id="main">
+      <div class="page-head">
+        <div class="container">
+          <h1>About Path to C</h1>
+          <p class="lead">
+            Path to C is a free, independent planner for landlords in England and Wales. It reads a
+            rental's own energy certificate and works out the cheapest set of upgrades that is likely
+            to reach EPC band C before the 2030 rules start.
+          </p>
+        </div>
+      </div>
+      <div class="container article">
+        <article class="prose">
+          <h2>Why it exists</h2>
+          <p>
+            From 1 October 2030, every private tenancy will need the higher standard, with a cap of
+            £10,000 on what a landlord must spend. An EPC lists recommended measures, but it doesn't
+            tell you which combination is cheapest, how likely it is to work, or what happens if the
+            cost runs past the cap. Path to C does that sum for your property, and shows its working.
+          </p>
 
-        <h2>Why it exists</h2>
-        <p>
-          From 1 October 2030, every private tenancy will need the higher standard, with a cap of
-          £10,000 on what a landlord must spend. An EPC lists recommended measures, but it doesn't
-          tell you which combination is cheapest, how likely it is to work, or what happens if the
-          cost runs past the cap. Path to C does that sum for your property, and shows its working.
-        </p>
+          <h2>Who makes it</h2>
+          <p>
+            Path to C is made and run by Fahmi Alshahabi, a software engineer and data scientist
+            based in Bristol. It isn't connected to any installer, lender, letting agent or
+            government body.
+          </p>
 
-        <h2>Who makes it</h2>
-        <p>
-          Path to C is made and run by Fahmi Alshahabi, a software engineer and data scientist
-          based in Bristol. It isn't connected to any installer, lender, letting agent or
-          government body.
-        </p>
+          <h2>Why it's free, and what the catch is</h2>
+          <p>
+            It costs very little to run, so there are no adverts, no sign-ups and no installer
+            commissions. Nobody pays to be recommended, which means there's no reason to oversell
+            you work.
+          </p>
+          <!-- support:about -->
+          <p>The honest catches are about certainty, not money:</p>
+          <ul>
+            <li>
+              It gives estimates, not a new rating. Only an accredited assessor can lodge an EPC, and
+              two assessments of the same home rarely agree exactly. That's why every plan shows its
+              chance of reaching C.
+            </li>
+            <li>
+              Costs start from the ranges on your certificate. Real quotes vary, so enter yours and
+              the plan updates.
+            </li>
+            <li>
+              The 2030 rules come from the government's January 2026 response. They still need
+              Parliament's approval, and details could change.
+              <a href="/rules/">Read the rules in plain English</a>.
+            </li>
+          </ul>
 
-        <h2>Why it's free, and what the catch is</h2>
-        <p>
-          It costs very little to run, so there are no adverts, no sign-ups and no installer
-          commissions. Nobody pays to be recommended, which means there's no reason to oversell
-          you work.
-        </p>
-        <!-- support:about -->
-        <p>The honest catches are about certainty, not money:</p>
-        <ul>
-          <li>
-            It gives estimates, not a new rating. Only an accredited assessor can lodge an EPC, and
-            two assessments of the same home rarely agree exactly. That's why every plan shows its
-            chance of reaching C.
-          </li>
-          <li>
-            Costs start from the ranges on your certificate. Real quotes vary, so enter yours and
-            the plan updates.
-          </li>
-          <li>
-            The 2030 rules come from the government's January 2026 response. They still need
-            Parliament's approval, and details could change.
-            <a href="/rules/">Read the rules in plain English</a>.
-          </li>
-        </ul>
+          <h2>How accurate is it?</h2>
+          <p>
+            We tested the planner against what really happened. In the EPC register, 143 homes did
+            their certificate's first recommended steps and then had a new EPC. The planner's
+            prediction was off by a median of 1 point, and 94% of the new ratings landed inside the
+            planner's 90% range.
+            <a href="/insights/#backtest">See the full test</a>, including where the planner is
+            less sure.
+          </p>
 
-        <h2>How accurate is it?</h2>
-        <p>
-          We tested the planner against what really happened. In the EPC register, 143 homes did
-          their certificate's first recommended steps and then had a new EPC. The planner's
-          prediction was off by a median of 1 point, and 94% of the new ratings landed inside the
-          planner's 90% range.
-          <a href="/insights/#backtest">See the full test</a>, including where the planner is
-          less sure.
-        </p>
+          <h2>Where the data comes from</h2>
+          <ul>
+            <li>
+              Certificates come live from the government's Energy Performance of Buildings Register,
+              under the Open Government Licence v3.0.
+            </li>
+            <li>
+              The research behind the guides and the accuracy test used about 1.1 million
+              certificates lodged in 2025 and 2026. <a href="/insights/">See what the data shows</a>.
+            </li>
+            <li>
+              Addresses are © Ordnance Survey and Royal Mail.
+              <a href="/data-licence/">Copyright notice</a>.
+            </li>
+          </ul>
 
-        <h2>Where the data comes from</h2>
-        <ul>
-          <li>
-            Certificates come live from the government's Energy Performance of Buildings Register,
-            under the Open Government Licence v3.0.
-          </li>
-          <li>
-            The research behind the guides and the accuracy test used about 1.1 million
-            certificates lodged in 2025 and 2026. <a href="/insights/">See what the data shows</a>.
-          </li>
-          <li>
-            Addresses are © Ordnance Survey and Royal Mail.
-            <a href="/data-licence/">Copyright notice</a>.
-          </li>
-        </ul>
+          <h2>Your privacy</h2>
+          <p>
+            There are no accounts and no tracking cookies, and we don't store what you look up. Your
+            plan is worked out in your browser. We count page views, searches and plans as plain
+            daily totals, with nothing that identifies you.
+            <a href="/privacy/">Read the privacy notice</a>.
+          </p>
 
-        <h2>Your privacy</h2>
-        <p>
-          There are no accounts and no tracking cookies, and we don't store what you look up. Your
-          plan is worked out in your browser. We count page views, searches and plans as plain
-          daily totals, with nothing that identifies you.
-          <a href="/privacy/">Read the privacy notice</a>.
-        </p>
+          <h2>Accessibility</h2>
+          <p>
+            Path to C aims to meet WCAG 2.1 AA. Every page is checked automatically with axe at
+            desktop and phone sizes, works with a keyboard (with a skip link to the main content),
+            and fits small screens without sideways scrolling. Automated checks can't catch
+            everything, so if something doesn't work for you, please
+            <a href="https://github.com/fahmi-alshahabi/path-to-c/issues" rel="noopener">tell us on GitHub</a>.
+          </p>
 
-        <h2>Accessibility</h2>
-        <p>
-          Path to C aims to meet WCAG 2.1 AA. Every page is checked automatically with axe at
-          desktop and phone sizes, works with a keyboard (with a skip link to the main content),
-          and fits small screens without sideways scrolling. Automated checks can't catch
-          everything, so if something doesn't work for you, please
-          <a href="https://github.com/fahmi-alshahabi/path-to-c/issues" rel="noopener">tell us on GitHub</a>.
-        </p>
+          <h2>How it was built</h2>
+          <p>
+            Path to C was designed and built with substantial help from AI: Anthropic's Claude,
+            working as a coding agent. Fahmi set the goals and constraints, and owns and runs the
+            service. The methodology, data analysis and design decisions are published, and the
+            source code is public, so anyone can check them.
+            <a href="/methodology/">How the estimates work</a> ·
+            <a href="https://github.com/fahmi-alshahabi/path-to-c" rel="noopener">Source code</a>.
+          </p>
 
-        <h2>How it was built</h2>
-        <p>
-          Path to C was designed and built with substantial help from AI: Anthropic's Claude,
-          working as a coding agent. Fahmi set the goals and constraints, and owns and runs the
-          service. The methodology, data analysis and design decisions are published, and the
-          source code is public, so anyone can check them.
-          <a href="/methodology/">How the estimates work</a> ·
-          <a href="https://github.com/fahmi-alshahabi/path-to-c" rel="noopener">Source code</a>.
-        </p>
-
-        <h2>Spotted a mistake?</h2>
-        <p>
-          If a plan looks wrong, a page is unclear, or the rules change, please
-          <a href="https://github.com/fahmi-alshahabi/path-to-c/issues" rel="noopener">open an issue on GitHub</a>.
-          Don't include your address or other personal details: a postcode district such as "BS6"
-          is plenty.
-        </p>
-      </article>
+          <h2>Spotted a mistake?</h2>
+          <p>
+            If a plan looks wrong, a page is unclear, or the rules change, please
+            <a href="https://github.com/fahmi-alshahabi/path-to-c/issues" rel="noopener">open an issue on GitHub</a>.
+            Don't include your address or other personal details: a postcode district such as "BS6"
+            is plenty.
+          </p>
+        </article>
+        <!-- contents -->
+      </div>
     </main>
     <!-- include:footer -->
   </body>
