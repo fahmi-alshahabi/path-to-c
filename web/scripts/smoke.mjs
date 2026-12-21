@@ -67,6 +67,7 @@ await check("sitemap", async () => {
   const xml = await res.text();
   const urls = xml.match(/<loc>/g)?.length ?? 0;
   assert(xml.includes("/guides/terraced-house/"), "sitemap is missing the guides");
+  assert(!xml.includes("/plan/"), "sitemap lists the noindex plan page");
   return `${urls} URLs`;
 });
 

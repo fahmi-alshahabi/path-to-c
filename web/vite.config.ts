@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import preact from "@preact/preset-vite";
 import { defineConfig, type Plugin } from "vite";
+import { sitemapXml } from "./scripts/sitemap.ts";
 import { addSocialMeta, pagePath } from "./scripts/social-meta.ts";
 import { SITE_URL, SUPPORT_URL } from "./src/site-config.ts";
 
@@ -71,21 +72,20 @@ function socialMeta(): Plugin {
   };
 }
 
-/** Emits sitemap.xml listing every page except the 404. */
+/** Emits sitemap.xml listing every indexable page (scripts/sitemap.ts). */
 function sitemap(): Plugin {
   return {
     name: "sitemap",
     apply: "build",
     generateBundle() {
-      const urls = Object.values(pages)
-        .filter((file) => file.endsWith("index.html"))
-        .map((file) => `${SITE_URL}/${file.replace(/index\.html$/, "")}`)
-        .map((loc) => `  <url><loc>${loc}</loc></url>`)
-        .join("\n");
       this.emitFile({
         type: "asset",
         fileName: "sitemap.xml",
-        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+        source: sitemapXml(
+          Object.values(pages),
+          (file) => readFileSync(resolve(root, file), "utf8"),
+          SITE_URL,
+        ),
       });
     },
   };

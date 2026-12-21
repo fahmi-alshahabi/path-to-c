@@ -26,7 +26,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 | Live site (Cloudflare Workers, free plan) | ✅ Deployed; smoke test passing (now includes the guides and the sitemap) |
 | Live EPC lookup | ✅ Token stored as a Worker secret |
 | GitHub repo, CI (web and pipeline jobs), Dependabot | ✅ |
-| Tests | ✅ 279 Vitest, 76 Playwright (desktop and mobile, axe WCAG 2.1 AA), 50 pytest |
+| Tests | ✅ 282 Vitest, 76 Playwright (desktop and mobile, axe WCAG 2.1 AA), 50 pytest |
 | Data study (1.1M certificates) | ✅ docs/DATA_REPORT.md, /insights/ page |
 | **Model backtest** (587 real before/after EPCs) | ✅ In-order median error 1 point; 94% inside the 90% range; Brier 0.096 against 0.195 (DATA_REPORT §5) |
 | **Out-of-order correction** | ✅ 0.25 × measured slope, chosen by backtest (ADR-011) |
@@ -38,6 +38,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 | **Live robustness sweep** | ✅ 44 real certificates from 22 postcodes through the live API and the production planner: 0 problems (`web/scripts/live-sweep.ts`) |
 | **Ko-fi tips** | ✅ Live: <https://ko-fi.com/fahmi_alshahabi>, linked from the footer and each plan; Sponsor button on the repo (`.github/FUNDING.yml`). Ko-fi account: Stripe connected, location confirmed (UK), currency GBP, **Standard off (0% fee on one-off tips)**, About text, website and thank-you message set |
 | **First-visit review** (phone and desktop, 2026-12-21) | ✅ Plan page puts the answer (cost and odds) at the top with a jump link; the cap line says whether the whole range or only the middle estimate fits; measure rows readable on phones; search results scroll into view; register addresses lose stray commas; trust list uses ticks and quotes the backtest; "an 80%" grammar; on phones the property header is compact so the summary shows on the first screen, and the insights backtest table fits without sideways scrolling; postcodes with 12 or more certificates (blocks of flats) get a filter box ("12" finds Flat 12 and 12A, not 120) |
+| **Lighthouse** (mobile, live, 2026-12-21) | ✅ 100 for performance, accessibility, best practices and SEO on the home, rules, insights, guide and About pages. Plan page 100/100/100; `noindex` by design, and now left out of the sitemap |
 | **About page** (`/about/`) | ✅ Who makes it, why it's free and the honest catches, accuracy (backtest), data sources, privacy, AI disclosure, how to report a mistake. Linked from every footer and the home page |
 | Docs | ✅ README, ARCHITECTURE, DECISIONS (12 ADRs), REGULATIONS, DATA_REPORT, DEPLOYMENT, MAINTENANCE, GROWTH, INTERVIEW_GUIDE, WALKTHROUGH, CV |
 | Public repo | ✅ Public since 2026-12-20, with the live site as its homepage and topics set |
@@ -120,4 +121,5 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
   - Checked the pages the post drafts link to (example plan, insights `#backtest`, About) on a phone: kept the plan summary on the first screen and made the backtest table fit.
   - GROWTH.md now says how to count searches and plans after a post: Workers Logs, filtered on `route` (kept 3 days on the free plan).
   - Added a filter box for long address lists (blocks of flats).
+  - Ran Lighthouse on six live pages (all 100s on the content pages). It showed the sitemap listed the `noindex` plan page, which Search Console reports as an error; the sitemap now skips any `noindex` page (`web/scripts/sitemap.ts`), and the smoke test checks it.
   - Refreshed the README screenshots from the live site, and corrected a stale README line: detached houses (31%), not bungalows (35%), are the hardest type to bring to C within the cap (DATA_REPORT §6).

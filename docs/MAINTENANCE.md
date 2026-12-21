@@ -20,6 +20,7 @@ Path to C is built to need very little attention. Expect about **1 hour a month*
 | Refresh the data study | `pathtoc sample 2026 --megabytes 400`, then `pathtoc build 2026`, `pathtoc study` and `pathtoc pairs`. Then re-run the simulation, the backtest and `build-guides` (commands at the end of `docs/DATA_REPORT.md`), and `node scripts/og-images.mjs` so link previews show the new numbers. Review the diffs of `uplift-slopes.json`, `evidence.json` and `web/guides/` before committing, because they change what the site says. |
 | Re-check the out-of-order correction | In `data/study/backtest.json`, compare `bySlopeFactor` for `outOfOrderHeating`. If the mean error at the current factor (0.25) has drifted far from 0 and the group has grown well beyond 28 homes, revisit ADR-011. |
 | Re-run the smoke test | `node web/scripts/smoke.mjs https://path-to-c.path-to-c-web.workers.dev` |
+| Re-run Lighthouse | With the environment loaded, point `CHROME_PATH` at Playwright's Chromium (`.cache\ms-playwright\chromium-*\chrome-win64\chrome.exe`) and `TEMP`/`TMP` at `.cache\tmp`, then run `npx lighthouse <url> --chrome-flags="--headless=new" --only-categories=performance,accessibility,best-practices,seo`. On 21 December 2026 the content pages scored 100 in all four on mobile. The plan page is `noindex` on purpose, so its SEO score is lower. |
 
 ## When the EPC token changes or leaks
 
