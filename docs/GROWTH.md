@@ -170,7 +170,7 @@ Posts with an image get more attention. [docs/launch/](launch/README.md) has two
 
 ### Reddit, r/uklandlords (data post)
 
-The group's rules (checked 21 December 2026): no spam, and no direct advertising or soliciting business. Informative, community-specific content may include a link to your own site, and unsure posters should message the moderators. So this post leads with findings landlords can use, says plainly that the site is yours, and has one link. Message the moderators first and wait for their answer.
+The group's rules (checked 21 December 2026): no spam, and no direct advertising or soliciting business. Informative, community-specific content may include a link to your own site, and unsure posters should message the moderators. So this post leads with findings landlords can use, says plainly that the site is yours, and leaves the link out until someone asks (then reply with <https://path-to-c.path-to-c-web.workers.dev/insights/>). New accounts can't message these moderators, and spam filters are hard on new accounts that post links. Once the account has some history, the message below can go to them.
 
 > **Message to the moderators:** Hi, I'd like to post some findings on how many rentals below EPC C can get there within the £10k cap, from 1.1 million public EPCs. It would include one link to the full numbers on my own site, which is free with no sign-up. Is that OK under rules 4 and 5? Happy to change it or leave the link out.
 
@@ -193,7 +193,7 @@ The group's rules (checked 21 December 2026): no spam, and no direct advertising
 >
 > The costs are the EPCs' own estimates, so real quotes will differ, and it's a big sample rather than every home.
 >
-> Full numbers and method are on my own site (free, no sign-up): https://path-to-c.path-to-c-web.workers.dev/insights/
+> The full numbers and method are on a free site I made. I've left the link out so this isn't an advert, but I'm happy to share it if anyone wants it.
 >
 > Does this match what you're seeing with yours? I'm curious what people have been quoted.
 
