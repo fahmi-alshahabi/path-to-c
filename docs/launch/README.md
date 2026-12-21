@@ -11,7 +11,7 @@ get the same information.
 
 For the launch post. Alt text:
 
-> Path to C on a phone, showing an example plan for a fictitious terraced house in Bristol rated D. Cheapest likely route to C: £3,510–£5,120. An 85% chance that a fresh assessment rates the home C or above.
+> Path to C on a phone, showing an example plan for a fictitious terraced house in Bristol rated D. Cheapest likely route to C: £3,510–£5,120. 85%. An 85% chance that a fresh assessment rates the home C or above.
 
 ## backtest.png
 

@@ -2,13 +2,12 @@
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="logo" href="/">
-      <svg class="logo__mark" viewBox="0 0 44 32" aria-hidden="true" focusable="false">
-        <path d="M4 0h24.5L44 16 28.5 32H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="#9ad750" />
-        <path d="M23 10.6a7.6 7.6 0 1 0 0 10.8" fill="none" stroke="#0d2f3a" stroke-width="4.6" stroke-linecap="round" />
+      <svg class="logo__mark" viewBox="0 4 32 24" aria-hidden="true" focusable="false">
+        <path d="M4 4h15.6a3 3 0 0 1 2.2 1L31.3 15a1.5 1.5 0 0 1 0 2L21.8 27a3 3 0 0 1-2.2 1H4a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="#0b7350" />
+        <path d="M16.9 12a5.7 5.7 0 1 0 0 8" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" />
       </svg>
       Path to C
     </a>
-    <button class="menu-button" type="button" popovertarget="site-nav">Menu</button>
     <nav class="nav" id="site-nav" popover aria-label="Main">
       <ul>
         <li><a href="/">Find your EPC</a></li>
@@ -18,5 +17,27 @@
         <li><a href="/methodology/">How estimates work</a></li>
       </ul>
     </nav>
+    <search class="header-search" aria-label="Find an EPC">
+      <form action="/">
+      <label class="visually-hidden" for="header-postcode">Postcode</label>
+      <input
+        id="header-postcode"
+        name="postcode"
+        type="text"
+        placeholder="Postcode"
+        autocomplete="postal-code"
+        autocapitalize="characters"
+        spellcheck="false"
+        enterkeyhint="search"
+      />
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="M12.8 12.8 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+      </form>
+    </search>
+    <button class="menu-button" type="button" popovertarget="site-nav">Menu</button>
   </div>
 </header>

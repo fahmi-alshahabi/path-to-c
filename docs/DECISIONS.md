@@ -135,6 +135,8 @@ Over-promising is the costly error in a compliance tool, so the unbiased setting
 
 ## ADR-014: A visual identity drawn from the subject
 
+*The colours, typeface and first screen described here were replaced by ADR-015 the same day. The rest stands.*
+
 **Context.** The first design worked, but the owner's verdict was that it looked "trashy and ugly", and it did look like a template: a washed-out gradient, the system font, grey-bordered cards inside cards, and content pages that left half the screen empty. Nothing in it said homes or energy ratings. Visitors from a post decide in seconds whether a tool is credible.
 
 **Decision.** Build one identity from the product's own subject, still in hand-written CSS (ADR-010).
@@ -150,3 +152,23 @@ Over-promising is the costly error in a compliance tool, so the unbiased setting
 - The phone menu is an HTML popover, so it needs no JavaScript. Browsers from before mid-2024 show the links in full instead.
 - Link previews, post images and README screenshots share the brand module (`web/scripts/brand.mjs`), so they change together.
 - Every page is still checked for WCAG 2.1 AA, sideways scrolling and printing. New tests keep the home page's sample plan equal to the planner's real output, and every bar equal to the figure beside it.
+
+## ADR-015: Calm and precise, with the product as the hero
+
+**Context.** ADR-014 gave the site a character: a dusk street in seven colours on dark grounds. The owner then asked for the polish of the best consumer brands, and for it to look "professional and trustworthy". A colourful drawing on the first screen worked against that. People weighing thousands of pounds of work want calm, clarity and proof.
+
+**Decision.** Keep what ADR-014 got right (generated drawings, build-time charts, ledgers, one meaning for green) and change the register.
+- **Light and quiet:** near-black type on white, soft grey surfaces instead of borders, one deep green for actions and the goal. One dark section on the home page gives the deadline its weight. The certificate's band colours appear only on the rating ladder and band tags.
+- **The product is the picture:** the home page shows a real plan straight after the search. The drawings became grey elevations, like an architect's model, with only the home that matters in green. The street now closes the home page.
+- **Proof beside the claim:** the data source, the 143-home test and independence sit under the search. Every real plan names its certificate and links to the official record on GOV.UK.
+- **Search everywhere:** each page's header has a postcode search, a plain GET form that works before any script runs.
+- **A running total:** a panel follows the reader down the list of measures, with the odds as a ring and the cap as a meter, and updates as they tick.
+- **Type:** Inter (SIL Open Font License), self-hosted, with optical sizes so large headings and small print are each drawn for their size.
+
+The aim was a standard, not a likeness: no other brand's typeface, artwork, icons or layouts were copied.
+
+**Consequences.**
+- CSS is about 8 KB gzipped and the font 71 KB (Rethink Sans was 35 KB). It's preloaded, with a size-matched fallback, so text doesn't jump.
+- The rating ladder is defined once (`web/src/client/ladder.ts`) and drawn by both the planner and the build.
+- The home page's sample figures (cost, odds, cap, combinations, ladder) are all checked against the planner's real output by a test.
+- The link to GOV.UK depends on that service's address format, so it's on the monthly link check.

@@ -6,12 +6,14 @@ import { RULES } from "../../core/rules";
 import { ApiError, fetchCertificate } from "../api";
 import { formatDate, percentWithArticle, todayIso } from "../format";
 import {
+  CapMeter,
   Deadlines,
   EpcChart,
   ExemptionList,
   MeasureCard,
   PlanAnswer,
   PlanCard,
+  Ring,
 } from "./components";
 import exampleTerrace from "./example-terrace.json";
 import { Feedback } from "./Feedback";
@@ -152,34 +154,49 @@ export function App() {
               some out or add quotes to see it change. <a href="/">Find your own EPC</a>.
             </p>
           ) : null}
-          <div class="plan-top__grid">
+          <h1 id="plan-address" tabIndex={-1} ref={headingRef}>
+            {snapshot.address ?? "Your property"}
+          </h1>
+          <ul class="meta-list">
+            <li>
+              Rating {Math.round(snapshot.sapCurrent)} (band {snapshot.bandCurrent})
+            </li>
+            {snapshot.dwellingType ? <li>{snapshot.dwellingType}</li> : null}
+            {snapshot.floorAreaM2 ? <li>{Math.round(snapshot.floorAreaM2)} m²</li> : null}
+            <li>EPC lodged {formatDate(snapshot.lodgedOn)}</li>
+            {compliance.epcExpiresOn ? (
+              <li>
+                {compliance.epcExpiresOn < today ? "Expired" : "Expires"}{" "}
+                {formatDate(compliance.epcExpiresOn)}
+              </li>
+            ) : null}
+          </ul>
+          <div class="overview">
             <div>
-              <h1 id="plan-address" tabIndex={-1} ref={headingRef}>
-                {snapshot.address ?? "Your property"}
-              </h1>
-              <ul class="meta-list">
-                <li>
-                  Rating {Math.round(snapshot.sapCurrent)} (band {snapshot.bandCurrent})
-                </li>
-                {snapshot.dwellingType ? <li>{snapshot.dwellingType}</li> : null}
-                {snapshot.floorAreaM2 ? <li>{Math.round(snapshot.floorAreaM2)} m²</li> : null}
-                <li>EPC lodged {formatDate(snapshot.lodgedOn)}</li>
-                {compliance.epcExpiresOn ? (
-                  <li>Expires {formatDate(compliance.epcExpiresOn)}</li>
-                ) : null}
-              </ul>
               <PlanAnswer plan={plan} />
               <p class={statusClass}>
                 <strong>{compliance.headline}</strong>
                 {compliance.detail}
               </p>
             </div>
-            <EpcChart current={snapshot.sapCurrent} planned={headlineOption?.expectedSap ?? null} />
+            <div class="overview__ladder">
+              <EpcChart
+                current={snapshot.sapCurrent}
+                planned={headlineOption?.expectedSap ?? null}
+              />
+            </div>
+            <Deadlines deadlines={compliance.deadlines} />
           </div>
-          <Deadlines deadlines={compliance.deadlines} />
-          {snapshot.address && !load.example ? (
-            <p class="small mt-1">
-              Address © Ordnance Survey and Royal Mail.{" "}
+          {snapshot.certificateNumber && !load.example ? (
+            <p class="plan-top__source">
+              From certificate {snapshot.certificateNumber} on the official register.{" "}
+              <a
+                href={`https://find-energy-certificate.service.gov.uk/energy-certificate/${snapshot.certificateNumber}`}
+                rel="noopener"
+              >
+                Check it on GOV.UK
+              </a>
+              . Address © Ordnance Survey and Royal Mail.{" "}
               <a href="/data-licence/">Copyright notice</a>.
             </p>
           ) : null}
@@ -243,7 +260,19 @@ export function App() {
         {plan.measures.length > 0 ? (
           <div class="workbench">
             <section class="settings no-print" aria-labelledby="settings-title">
-              <h2 id="settings-title">Fine-tune your plan</h2>
+              <h2 id="settings-title">Your plan</h2>
+              {headlineOption ? (
+                <div class="settings__result" aria-live="polite">
+                  <div class="settings__total">
+                    <Ring value={headlineOption.probabilityC} />
+                    <p>
+                      <strong>{formatRange(headlineOption.cost)}</strong>
+                      {percentWithArticle(headlineOption.probabilityC)} chance of C
+                    </p>
+                  </div>
+                  <CapMeter counted={headlineOption.capCounted.mid} cap={plan.cap.remaining} />
+                </div>
+              ) : null}
               <div class="field">
                 <label class="label" for="value">
                   Property value (£)
@@ -306,7 +335,7 @@ export function App() {
                 </span>
               </div>
               {hasHeatPump ? (
-                <label class="check">
+                <label class="toggle">
                   <input
                     type="checkbox"
                     checked={state.useBus}
@@ -314,12 +343,6 @@ export function App() {
                   />
                   Include the £7,500 Boiler Upgrade Scheme grant for heat pumps
                 </label>
-              ) : null}
-              {headlineOption ? (
-                <p class="settings__result" aria-live="polite">
-                  Your plan now costs <strong>{formatRange(headlineOption.cost)}</strong>
-                  with {percentWithArticle(headlineOption.probabilityC)} chance of C
-                </p>
               ) : null}
             </section>
             <section class="measures" aria-labelledby="measures-title">

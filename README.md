@@ -13,7 +13,7 @@ From 1 October 2030, every private tenancy must meet a higher energy-efficiency 
 - **Exemptions:** high cost, cost cap, solid wall insulation, consent and the others.
 - **Shareable plans:** the URL holds every setting, nothing is stored server-side, and plans print to PDF.
 
-![Home page: a street of terraced houses, one per EPC band, climbing to A, with the C house lit](docs/images/home.jpg)
+![Home page: a postcode search under the heading "The cheapest realistic route to EPC C", with an example plan below](docs/images/home.jpg)
 
 | Your EPC, the answer and the deadlines | The cheapest likely route beside a safer one |
 |---|---|
@@ -63,7 +63,7 @@ From 1,126,300 certificates lodged in 2025–26, and the production planner run 
 | Document | What it covers |
 |---|---|
 | [Architecture](docs/ARCHITECTURE.md) | How the system fits together |
-| [Decision records](docs/DECISIONS.md) | 14 design decisions and their trade-offs |
+| [Decision records](docs/DECISIONS.md) | 15 design decisions and their trade-offs |
 | [Regulations](docs/REGULATIONS.md) | The rules the planner implements |
 | [Data report](docs/DATA_REPORT.md) | The study's method, numbers and limitations |
 | [Deployment](docs/DEPLOYMENT.md) | Deploying, rolling back and free-plan limits |
@@ -79,7 +79,7 @@ From 1,126,300 certificates lodged in 2025–26, and the production planner run 
 |---|---|---|
 | Hosting | Cloudflare Workers with static assets | £0 with hard limits (no surprise bills), served at the edge |
 | API | Hono 5 on Workers, TypeScript | Express-like and tiny; testable in Node |
-| UI | Vite 8 multi-page build, Preact 11, hand-written CSS | About 22 KB gzipped of planner JS and 6 KB of CSS; one self-hosted 35 KB font; strict CSP |
+| UI | Vite 8 multi-page build, Preact 11, hand-written CSS | About 22 KB gzipped of planner JS and 8 KB of CSS; one self-hosted 71 KB font; strict CSP |
 | Core logic | Pure TypeScript | One implementation shared by browser and Worker |
 | Data | Python 3.11, httpx, pandas, pyarrow | Bounded bulk sampling, Parquet, statistics |
 | Quality | Vitest, fast-check, Playwright, axe, Biome, `tsc`, pytest, Ruff, strict mypy | Correctness, accessibility, consistency |
@@ -102,7 +102,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\dev.ps1
 
 Then open <http://127.0.0.1:8787/plan/?example=terrace>. For live postcode lookups, save a GOV.UK EPC API token in `.secrets/epc_api_token.txt`, which is git-ignored.
 
-## Tests (544 automated)
+## Tests (547 automated)
 
 Run the web suites with:
 
@@ -116,13 +116,13 @@ Run the pipeline suite with:
 cd pipeline; pytest -q
 ```
 
-- **408 Vitest tests:**
+- **410 Vitest tests:**
   - domain logic, checked against the government's own sample certificates;
   - the optimiser, compared with brute force on 300 random cases (fast-check), plus a property test that the out-of-order correction never overshoots the certificate's own path;
   - the Worker: validation, error mapping, rate limiting, and a test that no full postcode or token is ever logged;
   - the usage counter: event names built only from fixed patterns, the beacon's validation and rate limit, the locked stats route, and the Durable Object's SQL run against Node's built-in SQLite;
   - every page: CSP compliance, encoding and metadata. The generated guide pages must match the data they were built from, and every page that quotes the backtest must match `evidence.json`. The home page's sample plan must equal the planner's real output, and every chart bar must match the figure beside it.
-- **86 Playwright tests** on desktop and mobile: search, planner, quotes, plan feedback, errors, print, small screens under a wide-font stress test, results, plan summary (within the cap, over it, or out of reach) and tables in view on a phone, and **axe WCAG 2.1 AA** checks on 12 pages, the open phone menu and a long, filtered results list.
+- **87 Playwright tests** on desktop and mobile: search, planner, quotes, plan feedback, errors, print, small screens under a wide-font stress test, results, plan summary (within the cap, over it, or out of reach) and tables in view on a phone, and **axe WCAG 2.1 AA** checks on 12 pages, the open phone menu and a long, filtered results list.
 - **50 pytest tests:** cross-language contract tests ensuring Python reads certificates exactly as the web app does, solar PV parsing, before/after pair detection, and the guide aggregates.
 - **Post-deploy smoke test:** `node web/scripts/smoke.mjs <url>`.
 - **Lighthouse** (mobile, live site, 21 December 2026): 100 for performance, accessibility, best practices and SEO on the home, rules, insights, guide and About pages. The plan page scores 100 on the first three; it's deliberately `noindex`, because plans are per certificate.

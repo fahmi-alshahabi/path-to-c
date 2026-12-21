@@ -1,27 +1,26 @@
 /** The brand's parts for rendered images: colours, typeface, logo and drawings. */
 import { readFileSync } from "node:fs";
 
-export const NIGHT = "#0d2f3a";
-export const NIGHT_SOFT = "#17444f";
-export const ON_NIGHT = "#d3e2e3";
-export const GO = "#9ad750";
-export const INK = "#0f272f";
-export const BODY = "#344a51";
-export const WASH = "#f4f5ef";
-export const SKY = "linear-gradient(#0d2f3a 0%, #1b4e5b 62%, #2f6874 100%)";
+export const INK = "#15191b";
+export const TEXT = "#3a4347";
+export const MUTED = "#5a6469";
+export const LINE = "#e1e5e6";
+export const SURFACE = "#f4f6f6";
+export const ACCENT = "#0b7350";
 
-const font = readFileSync("public/fonts/rethink-sans-v1.woff2").toString("base64");
+const font = readFileSync("public/fonts/inter-v1.woff2").toString("base64");
 
-export const BASE_CSS = `@font-face { font-family: "Rethink Sans"; font-weight: 400 800;
+export const BASE_CSS = `@font-face { font-family: "Inter"; font-weight: 100 900;
     src: url(data:font/woff2;base64,${font}) format("woff2"); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Rethink Sans", sans-serif; color: ${ON_NIGHT}; overflow: hidden; position: relative; }
-  h1 { color: #ffffff; font-weight: 700; line-height: 1.04; letter-spacing: -0.028em; text-wrap: balance; }
+  body { font-family: "Inter", sans-serif; font-optical-sizing: auto; letter-spacing: -0.012em; color: ${TEXT};
+    background: ${SURFACE}; overflow: hidden; position: relative; }
+  h1 { color: ${INK}; font-weight: 600; line-height: 1.05; letter-spacing: -0.032em; text-wrap: balance; }
   .street { overflow: visible; }
-  .logo { display: flex; align-items: center; gap: 16px; color: #ffffff; font-weight: 700; letter-spacing: -0.02em; }`;
+  .logo { display: flex; align-items: center; gap: 14px; color: ${INK}; font-weight: 600; letter-spacing: -0.025em; }`;
 
 export const logo = (height) =>
-  `<div class="logo"><svg height="${height}" viewBox="0 0 44 32"><path d="M4 0h24.5L44 16 28.5 32H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="${GO}"/><path d="M23 10.6a7.6 7.6 0 1 0 0 10.8" fill="none" stroke="${NIGHT}" stroke-width="4.6" stroke-linecap="round"/></svg>Path to C</div>`;
+  `<div class="logo"><svg height="${height}" viewBox="0 4 32 24"><path d="M4 4h15.6a3 3 0 0 1 2.2 1L31.3 15a1.5 1.5 0 0 1 0 2L21.8 27a3 3 0 0 1-2.2 1H4a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="${ACCENT}"/><path d="M16.9 12a5.7 5.7 0 1 0 0 8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>Path to C</div>`;
 
 export const street = readFileSync("src/partials/street.html", "utf8");
 

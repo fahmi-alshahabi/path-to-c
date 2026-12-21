@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import example from "../src/client/plan/example-terrace.json";
 import { normaliseCertificate } from "../src/core/epc";
 import { EVIDENCE } from "../src/core/evidence";
-import { formatRange } from "../src/core/money";
+import { formatGbp, formatRange } from "../src/core/money";
 import { buildPlan } from "../src/core/plan";
 
 const webRoot = join(import.meta.dirname, "..");
@@ -66,19 +66,25 @@ describe("static pages", () => {
 
   it("shows the planner's real result in the home page's sample plan", () => {
     const home = readFileSync(join(webRoot, "index.html"), "utf8");
-    const sample = home.slice(home.indexOf('class="sheet"'), home.indexOf('class="dates"'));
+    const sample = home.slice(home.indexOf('class="window"'), home.indexOf('class="stage__link"'));
     const plan = buildPlan(normaliseCertificate(example), { today: "2026-12-21" });
     const cheapest = plan.cheapest;
     expect(cheapest).toBeTruthy();
     if (!cheapest) return;
+    const odds = Math.round(cheapest.probabilityC * 100);
+    const counted = Math.round(cheapest.capCounted.mid);
     expect(sample).toContain(formatRange(cheapest.cost));
-    expect(sample).toContain(`${Math.round(cheapest.probabilityC * 100)}% chance of C`);
-    expect(sample).toMatch(
-      new RegExp(`${plan.snapshot.sapCurrent} <span class="band" data-band="D">`),
+    expect(sample).toContain(`${odds}% chance of C`);
+    expect(sample).toContain(`<!-- ring:${odds} -->`);
+    expect(sample).toContain(
+      `<!-- ladder:${plan.snapshot.sapCurrent},${Math.round(cheapest.expectedSap)} -->`,
     );
-    expect(sample).toMatch(
-      new RegExp(`${Math.round(cheapest.expectedSap)} <span class="band" data-band="C">`),
-    );
+    expect(sample).toContain(`<strong>${formatGbp(counted)}</strong> of your £10,000 cap`);
+    // The four tiles below reuse the same figures.
+    expect(home.match(new RegExp(`<!-- ring:${odds} -->`, "g"))).toHaveLength(2);
+    expect(home.match(new RegExp(`<!-- cap:${counted},10000 -->`, "g"))).toHaveLength(2);
+    expect(home).toContain(`<!-- dots:${plan.evaluatedPlans} -->`);
+    expect(home.replace(/\s+/g, " ")).toContain(`We test them all: ${plan.evaluatedPlans} for`);
     const measures = plan.measures.filter((m) => cheapest.measureIds.includes(m.id));
     for (const m of measures) {
       expect(sample).toContain(`+${m.uplift} points`);

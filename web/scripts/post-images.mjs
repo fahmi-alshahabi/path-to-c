@@ -12,7 +12,7 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
-import { BASE_CSS, BODY, GO, INK, logo, render, SKY, street } from "./brand.mjs";
+import { ACCENT, BASE_CSS, INK, LINE, logo, MUTED, render, street } from "./brand.mjs";
 
 const site = (process.argv[2] ?? "https://path-to-c.path-to-c-web.workers.dev").replace(/\/$/, "");
 const out = process.argv[3] ?? "../docs/launch";
@@ -28,17 +28,17 @@ const escapeHtml = (s) =>
 // The chart's two shades of one green are checked for colour-blind separation; the lighter
 // one carries direct labels, as it's below 3:1 on white.
 const PREDICTED = "#5cc68c";
-const ACTUAL = "#0f7a4a";
-const INK_2 = BODY;
-const GRID = "#d6dedd";
+const ACTUAL = ACCENT;
+const INK_2 = MUTED;
+const GRID = LINE;
 
 function page(body, css) {
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><style>
     ${BASE_CSS}
-    body { width: 1080px; height: 1350px; background: ${SKY}; padding: 60px 72px 0; }
+    body { width: 1080px; height: 1350px; padding: 64px 72px 0; }
     .logo { font-size: 38px; }
     h1 { margin-top: 38px; font-size: 80px; }
-    .lead { margin-top: 20px; font-size: 32px; line-height: 1.38; text-wrap: balance; }
+    .lead { margin-top: 20px; font-size: 32px; line-height: 1.38; color: ${MUTED}; text-wrap: balance; }
     ${css}
   </style></head><body>${logo(48)}${body}</body></html>`;
 }
@@ -56,12 +56,12 @@ function launchPlan(screenshot) {
      <div class="phone"><img alt="" src="data:image/png;base64,${screenshot}"></div>
      <ul>${points.map(([title, text]) => `<li><b>${escapeHtml(title)}</b>${escapeHtml(text)}</li>`).join("")}</ul>`,
     `.street { position: absolute; right: 0; bottom: 0; width: 1240px; }
-     .phone { position: absolute; left: 72px; top: 490px; width: 424px; height: 940px; border: 12px solid #061a21;
-       border-radius: 54px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px rgb(0 0 0 / 45%); }
+     .phone { position: absolute; left: 72px; top: 490px; width: 424px; height: 940px; border: 12px solid #15191b;
+       border-radius: 54px; overflow: hidden; background: #fff; box-shadow: 0 40px 80px -20px rgb(21 25 27 / 40%); }
      .phone img { display: block; width: 100%; }
      ul { position: absolute; left: 560px; top: 512px; width: 450px; list-style: none; display: grid; gap: 24px;
        font-size: 28px; line-height: 1.32; }
-     b { display: block; color: #ffffff; font-size: 32px; font-weight: 700; }`,
+     b { display: block; color: ${INK}; font-size: 31px; font-weight: 600; letter-spacing: -0.02em; }`,
   );
 }
 
@@ -145,10 +145,10 @@ function backtest() {
      .lead { font-size: 30px; }
      .tiles { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
      .tile { font-size: 25px; line-height: 1.28; }
-     .tile b { display: block; margin-bottom: 4px; font-size: 56px; line-height: 1.05; letter-spacing: -0.04em; color: ${GO}; }
-     .card { margin-top: 28px; background: #fff; color: ${INK}; border-radius: 26px; padding: 28px 36px 24px; }
-     .card h2 { font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 18px; }
-     .card svg { display: block; font-family: "Rethink Sans"; }
+     .tile b { display: block; margin-bottom: 4px; font-size: 56px; font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; color: ${ACCENT}; }
+     .card { margin-top: 28px; background: #fff; color: ${INK}; border-radius: 32px; padding: 30px 36px 26px; box-shadow: 0 30px 60px -30px rgb(21 25 27 / 25%); }
+     .card h2 { font-size: 31px; font-weight: 600; line-height: 1.2; letter-spacing: -0.024em; margin-bottom: 18px; }
+     .card svg { display: block; font-family: "Inter"; letter-spacing: -0.012em; }
      .caption { margin-top: 8px; font-size: 25px; line-height: 1.35; color: ${INK_2}; }
      .source { margin-top: 20px; font-size: 21px; line-height: 1.4; }`,
   );
@@ -163,6 +163,8 @@ const phone = await browser.newPage({
   viewport: { width: 412, height: 915 },
   deviceScaleFactor: 2,
   isMobile: true,
+  // The rating pointer slides into place; the picture needs it already there.
+  reducedMotion: "reduce",
   hasTouch: true,
   extraHTTPHeaders: { "X-No-Count": "1" },
 });

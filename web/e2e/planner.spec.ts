@@ -16,6 +16,10 @@ test.describe("postcode search", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("12 Example Terrace, Bristol");
     await expect(page.getByText("Your cheapest likely route to C")).toBeVisible();
     await expect(page.getByText(/\d+% chance of C/).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "Check it on GOV.UK" })).toHaveAttribute(
+      "href",
+      `https://find-energy-certificate.service.gov.uk/energy-certificate/${TERRACE_CERT}`,
+    );
   });
 
   test("brings the results into view on a phone", async ({ page }) => {
@@ -98,6 +102,15 @@ test.describe("postcode search", () => {
     await page.getByRole("button", { name: "Find my EPC" }).click();
     await expect(page.getByRole("alert")).toHaveText(/full UK postcode/);
     await expect(input).toHaveAttribute("aria-invalid", "true");
+  });
+
+  test("searches from the header search on any other page", async ({ page, isMobile }) => {
+    test.skip(isMobile, "Phones reach the search through the menu.");
+    await mockApi(page);
+    await page.goto("/rules/");
+    await page.getByRole("search").getByLabel("Postcode").fill("bs0 0xx");
+    await page.getByRole("search").getByRole("button", { name: "Search" }).click();
+    await expect(page.getByText("2 properties with an EPC at BS0 0XX")).toBeVisible();
   });
 
   test("explains when live lookup is unavailable", async ({ page }) => {
@@ -219,6 +232,9 @@ test.describe("planner", () => {
     await page.goto("/plan/?example=terrace");
     await expect(page.locator(".measure-card__controls").first()).toBeVisible();
     await page.emulateMedia({ media: "print" });
+    // The sliding pointer must print where the plan ends up, on band C's row.
+    const plan = page.locator(".ladder__plan").first();
+    expect(await plan.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
     await expect(page.locator(".measure-card__controls").first()).toBeHidden();
     await expect(page.getByText("Your cheapest likely route to C")).toBeVisible();
   });

@@ -1,7 +1,15 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { addCharts, bar, calibrationChart, loadStudy, share } from "../scripts/charts";
+import {
+  addCharts,
+  bar,
+  calibrationChart,
+  dots,
+  ladderChart,
+  loadStudy,
+  share,
+} from "../scripts/charts";
 import { addContents, addFontPreload, FONT_PATH } from "../scripts/page-shell";
 
 const web = join(import.meta.dirname, "..");
@@ -44,7 +52,7 @@ describe("typeface", () => {
 describe("charts", () => {
   it("draws bars and shares in proportion", () => {
     expect(bar(43)).toContain('<rect width="43" height="10"');
-    expect(bar(140)).toContain('<rect width="100" height="10" fill="#9ad750"/>');
+    expect(bar(140)).toContain('<rect width="100" height="10" fill="#0b7350"/>');
     const widths = [...share([50, 30, 20]).matchAll(/ width="([\d.]+)" height/g)].map((m) =>
       Number(m[1]),
     );
@@ -57,10 +65,26 @@ describe("charts", () => {
     expect(svg).toMatch(/aria-label="Predicted chance of C[^"]+100% reached C\."/);
   });
 
+  it("draws one dot per combination, with one picked out", () => {
+    const svg = dots(127);
+    expect(svg.match(/<circle/g)).toHaveLength(127);
+    expect(svg.match(/r="9"/g)).toHaveLength(1);
+  });
+
+  it("puts each pointer on its band's row of the ladder", () => {
+    const svg = ladderChart(58, 72);
+    expect(svg).toContain('aria-label="Energy rating now 58 (band D); plan estimate 72 (band C)"');
+    const row = (text: string) =>
+      Number(new RegExp(` y="(\\d+)"[^>]*>${text}</text>`).exec(svg)?.[1]);
+    expect(Math.abs(row("58") - row("D"))).toBeLessThan(5);
+    expect(Math.abs(row("72") - row("C"))).toBeLessThan(5);
+    expect(row("72")).toBeLessThan(row("58"));
+  });
+
   it("fails the build on a chart it doesn't know, and uses no inline styles", () => {
     expect(() => addCharts("<!-- chart:nope -->", study)).toThrow(/Unknown chart/);
     const html = addCharts(
-      "<!-- bar:5 --><!-- key:1 --><!-- share:1,1 --><!-- chart:calibration -->",
+      "<!-- bar:5 --><!-- key:1 --><!-- share:1,1 --><!-- ring:85 --><!-- cap:1,2 --><!-- dots:9 --><!-- ladder:58,72 --><!-- chart:calibration -->",
       study,
     );
     expect(html).not.toContain("<!--");

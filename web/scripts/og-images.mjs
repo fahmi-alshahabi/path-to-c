@@ -7,7 +7,7 @@
  */
 import { mkdirSync, readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
-import { BASE_CSS, drawing, GO, logo, NIGHT, render, SKY, street } from "./brand.mjs";
+import { ACCENT, BASE_CSS, drawing, logo, render, street } from "./brand.mjs";
 
 const out = process.argv[2] ?? "public/og";
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -75,16 +75,16 @@ function html({ name, title, chips }) {
   const type = name.startsWith("guide-") ? name.slice("guide-".length) : null;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
     ${BASE_CSS}
-    body { width: 1200px; height: 630px; background: ${type ? NIGHT : SKY}; }
+    body { width: 1200px; height: 630px; ${type ? "background: #ffffff;" : ""} }
     .street { position: absolute; right: 0; bottom: 0; width: 1200px; }
-    .copy { position: absolute; inset: 52px auto auto 64px; width: ${type ? 560 : 700}px; }
-    .logo { font-size: 34px; }
-    h1 { margin-top: ${type ? 56 : 40}px; font-size: ${type ? 60 : 64}px; }
-    ul { margin-top: 26px; width: 520px; list-style: none; font-size: ${type ? 27 : 24}px; line-height: 32px; }
-    li { position: relative; padding: 6px 0 6px 34px; }
-    li::before { content: ""; position: absolute; left: 0; top: 15px; width: 20px; height: 15px; background: ${GO};
-      clip-path: polygon(0 0, 60% 0, 100% 50%, 60% 100%, 0 100%); }
-    .art { position: absolute; right: 56px; top: 135px; width: 500px; height: 360px; border-radius: 22px; overflow: hidden; }
+    .copy { position: absolute; inset: 54px auto auto 64px; width: ${type ? 540 : 720}px; }
+    .logo { font-size: 32px; }
+    h1 { margin-top: ${type ? 74 : 42}px; font-size: ${type ? 58 : 66}px; }
+    ul { margin-top: 26px; width: 520px; list-style: none; font-size: ${type ? 26 : 24}px; line-height: 32px; }
+    li { position: relative; padding: 6px 0 6px 36px; }
+    li::before { content: ""; position: absolute; left: 4px; top: 11px; width: 9px; height: 17px;
+      border: solid ${ACCENT}; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+    .art { position: absolute; right: 56px; top: 132px; width: 512px; height: 366px; border-radius: 32px; overflow: hidden; }
     .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
   </style></head><body>
     ${type ? `<div class="art">${drawing(type)}</div>` : street}

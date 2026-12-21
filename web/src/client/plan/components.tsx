@@ -1,5 +1,5 @@
 import type { ComponentChildren } from "preact";
-import { BANDS, type Band, sapToBand } from "../../core/bands";
+import type { Band } from "../../core/bands";
 import { formatGbp, formatRange } from "../../core/money";
 import {
   CAP_FIT_TEXT,
@@ -11,6 +11,7 @@ import {
 } from "../../core/plan";
 import type { Deadline } from "../../core/rules";
 import { formatDate, formatPercent, percentWithArticle, plural, upperFirst } from "../format";
+import { ladder } from "../ladder";
 
 export function BandBadge({ band }: { band: Band | string }) {
   return (
@@ -21,110 +22,105 @@ export function BandBadge({ band }: { band: Band | string }) {
   );
 }
 
-const BAND_RANGES: Record<Band, string> = {
-  A: "92+",
-  B: "81–91",
-  C: "69–80",
-  D: "55–68",
-  E: "39–54",
-  F: "21–38",
-  G: "1–20",
-};
-
-const BAND_FILL: Record<Band, string> = {
-  A: "#008054",
-  B: "#19b459",
-  C: "#8dce46",
-  D: "#ffd500",
-  E: "#fcaa65",
-  F: "#ef8023",
-  G: "#e9153b",
-};
-
-const LIGHT_TEXT = new Set<Band>(["A", "G"]);
-
-/** The certificate's rating chart as SVG (attributes only, so it works under a strict CSP). */
+/** The certificate's rating ladder, from the same shapes as the home page's (../ladder). */
 export function EpcChart({ current, planned }: { current: number; planned: number | null }) {
-  const rowH = 36;
-  const gap = 5;
-  const top = 30;
-  const pointerW = 66;
-  const markers: Array<{ label: string; sap: number; x: number }> = [
-    { label: "Now", sap: current, x: 316 },
-  ];
-  if (planned !== null) markers.push({ label: "Plan", sap: planned, x: 394 });
-  const rowOf = (sap: number) => BANDS.indexOf(sapToBand(sap));
-  const title =
-    planned === null
-      ? `Energy rating ${Math.round(current)}, band ${sapToBand(current)}`
-      : `Energy rating now ${Math.round(current)} (band ${sapToBand(current)}); plan estimate ${Math.round(planned)} (band ${sapToBand(planned)})`;
+  const { viewBox, title, bars, pointers } = ladder(current, planned);
   return (
-    <svg
-      class="epc-chart"
-      viewBox={`0 0 460 ${top + BANDS.length * (rowH + gap)}`}
-      role="img"
-      aria-label={title}
-    >
-      {BANDS.map((band, i) => {
-        const y = top + i * (rowH + gap);
-        const width = 122 + i * 28;
-        const ink = LIGHT_TEXT.has(band) ? "#ffffff" : "#111111";
-        return (
-          <g key={band}>
-            <polygon
-              points={`0,${y} ${width - 14},${y} ${width},${y + rowH / 2} ${width - 14},${y + rowH} 0,${y + rowH}`}
-              fill={BAND_FILL[band]}
-            />
-            <text x={10} y={y + 24} font-size="15" font-weight="500" fill={ink}>
-              {BAND_RANGES[band]}
-            </text>
+    <svg class="ladder" viewBox={viewBox} role="img" aria-label={title}>
+      {bars.map((b) => (
+        <g key={b.band}>
+          <polygon points={b.points} fill={b.fill} />
+          <text x={11} y={b.y + 23} font-size="14" font-weight="500" fill={b.ink}>
+            {b.range}
+          </text>
+          <text
+            x={b.letterX}
+            y={b.y + 25}
+            font-size="21"
+            font-weight="700"
+            text-anchor="end"
+            fill={b.ink}
+          >
+            {b.band}
+          </text>
+        </g>
+      ))}
+      {pointers.map((p) => (
+        <g key={p.label}>
+          <text
+            x={p.x}
+            y={18}
+            text-anchor="middle"
+            font-size="15"
+            font-weight="500"
+            fill="currentColor"
+          >
+            {p.label}
+          </text>
+          <g class={`ladder__${p.label.toLowerCase()}`}>
+            <polygon points={p.points} fill={p.fill} />
             <text
-              x={width - 20}
-              y={y + 26}
-              font-size="22"
-              font-weight="800"
-              text-anchor="end"
-              fill={ink}
+              x={p.x}
+              y={p.y + 24}
+              font-size="19"
+              font-weight="700"
+              text-anchor="middle"
+              fill={p.ink}
             >
-              {band}
+              {p.value}
             </text>
           </g>
-        );
-      })}
-      {markers.map((m) => {
-        const band = sapToBand(m.sap);
-        const y = top + rowOf(m.sap) * (rowH + gap);
-        const ink = LIGHT_TEXT.has(band) ? "#ffffff" : "#111111";
-        return (
-          <g key={m.label}>
-            <text
-              x={m.x + pointerW / 2 + 5}
-              y={16}
-              text-anchor="middle"
-              font-size="16"
-              font-weight="600"
-              fill="currentColor"
-            >
-              {m.label}
-            </text>
-            <polygon
-              points={`${m.x},${y + rowH / 2} ${m.x + 14},${y} ${m.x + pointerW},${y} ${m.x + pointerW},${y + rowH} ${m.x + 14},${y + rowH}`}
-              fill={BAND_FILL[band]}
-            />
-            <text
-              x={m.x + pointerW / 2 + 5}
-              y={y + 26}
-              font-size="21"
-              font-weight="800"
-              text-anchor="middle"
-              fill={ink}
-            >
-              {Math.round(m.sap)}
-            </text>
-          </g>
-        );
-      })}
+        </g>
+      ))}
     </svg>
+  );
+}
+
+/** A probability as a filled ring. The words beside it always say the same thing. */
+export function Ring({ value }: { value: number }) {
+  const percent = Math.round(value * 100);
+  const tone = value >= 0.7 ? "good" : value >= 0.4 ? "fair" : "low";
+  const label = percent < 1 ? "<1%" : percent > 99 ? ">99%" : `${percent}%`;
+  return (
+    <svg class="ring" data-tone={tone} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <circle class="ring__track" cx="50" cy="50" r="44" />
+      <circle
+        class="ring__value"
+        cx="50"
+        cy="50"
+        r="44"
+        stroke-dasharray={`${(percent * 2.7646).toFixed(1)} 276.5`}
+        transform="rotate(-90 50 50)"
+      />
+      <text x="50" y="59" text-anchor="middle">
+        {label}
+      </text>
+    </svg>
+  );
+}
+
+/** How much of the cap a plan uses, as a sentence with a bar under it. */
+export function CapMeter({ counted, cap }: { counted: number; cap: number }) {
+  const share = cap > 0 ? Math.min(100, (100 * counted) / cap) : 100;
+  return (
+    <div class="settings__cap">
+      <strong>{formatGbp(counted)}</strong>{" "}
+      {counted > cap ? `counts, over your ${formatGbp(cap)} cap` : `of your ${formatGbp(cap)} cap`}
+      <svg
+        class="cap-bar"
+        viewBox="0 0 100 4"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <rect width="100" height="4" fill="#e9edee" />
+        <rect
+          width={Math.max(1.5, share).toFixed(1)}
+          height="4"
+          fill={counted > cap ? "#c24a3d" : "#0b7350"}
+        />
+      </svg>
+    </div>
   );
 }
 
@@ -191,7 +187,11 @@ export function PlanCard({
       ? `${formatGbp(option.capCounted.mid)} counts towards your cap`
       : "All of it counts towards your cap";
   return (
-    <section class="route" id={id} aria-labelledby={`${id}-title`}>
+    <section
+      class={primary ? "route route--main" : "route"}
+      id={id}
+      aria-labelledby={`${id}-title`}
+    >
       <div class="route__head">
         <h2 id={`${id}-title`}>{title}</h2>
         <span class={primary ? "tag tag--go" : "tag"}>
@@ -258,9 +258,8 @@ export function PlanCard({
 export function PlanAnswer({ plan }: { plan: PlanResult }) {
   const target = plan.cheapest ? "route-cheapest" : "route-cap";
   const link = (text: string) => (
-    <a class="nowrap" href={`#${target}`}>
+    <a class="more nowrap" href={`#${target}`}>
       {text}
-      <span aria-hidden="true"> ↓</span>
     </a>
   );
   if (plan.route === "works-within-cap" && plan.cheapest) {
@@ -268,10 +267,13 @@ export function PlanAnswer({ plan }: { plan: PlanResult }) {
       <div class="answer">
         <p class="answer__label">Cheapest likely route to C</p>
         <p class="answer__value">{formatRange(plan.cheapest.cost)}</p>
-        <p class="answer__detail">
-          {upperFirst(percentWithArticle(plan.cheapest.probabilityC))} chance that a fresh
-          assessment rates the home C or above. {link("See the plan")}
-        </p>
+        <div class="answer__odds">
+          <Ring value={plan.cheapest.probabilityC} />
+          <p>
+            {upperFirst(percentWithArticle(plan.cheapest.probabilityC))} chance that a fresh
+            assessment rates the home C or above. {link("See the plan")}
+          </p>
+        </div>
       </div>
     );
   }
@@ -359,7 +361,7 @@ export function MeasureCard({
           <span class="ledger__cost">{formatRange(line.cost)}</span>
         </div>
       </div>
-      <p>{line.blurb}</p>
+      <p class="measure-card__blurb">{line.blurb}</p>
       <p class="measure-card__facts">
         {line.countsTowardCap ? null : (
           <>
@@ -376,7 +378,7 @@ export function MeasureCard({
         </ul>
       ) : null}
       <div class="measure-card__controls">
-        <label class="check">
+        <label class="toggle">
           <input
             type="checkbox"
             checked={line.status === "completed"}
@@ -385,7 +387,7 @@ export function MeasureCard({
           />
           Already done since this EPC
         </label>
-        <label class="check">
+        <label class="toggle">
           <input
             type="checkbox"
             checked={line.status === "excluded"}
@@ -394,7 +396,7 @@ export function MeasureCard({
           />
           Rule this out
         </label>
-        <label class="quote-field">
+        <label class="quote">
           My quote £
           <input
             type="number"

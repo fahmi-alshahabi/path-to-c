@@ -4,10 +4,15 @@
  *
  *   <!-- bar:43 -->            one horizontal bar, 43% long (the figure sits beside it as text)
  *   <!-- share:53,30,17 -->    one bar split into three parts of a whole
+ *   <!-- ring:85 -->           a ring filled to 85%, with the figure inside
+ *   <!-- cap:1715,10000 -->    how much of the cost cap a plan uses
+ *   <!-- dots:127 -->          every combination tried, with the chosen one picked out
+ *   <!-- ladder:58,72 -->      the certificate's rating ladder, now and planned
  *   <!-- chart:calibration --> predicted against actual, from data/study/backtest.json
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { ladder } from "../src/client/ladder.ts";
 
 export interface CalibrationBin {
   from: number;
@@ -28,20 +33,22 @@ export function loadStudy(dir: string): Study {
   return { calibration: backtest.calibration.inSequence.bins };
 }
 
-const INK = "#0f272f";
-const MUTED = "#566a70";
-const RULE = "#d6dedd";
+const INK = "#15191b";
+const MUTED = "#5d676c";
+const RULE = "#e1e5e6";
+const TRACK = "#e9edee";
+const ACCENT = "#0b7350";
 /** Two shades of one green, checked for colour-blind separation; both carry labels. */
 const PREDICTED = "#5cc68c";
 const ACTUAL = "#0f7a4a";
 /** Within the cap, over the cap, out of reach. */
-export const SHARE_COLOURS = ["#9ad750", "#f3cb3a", "#e08a7c"] as const;
+export const SHARE_COLOURS = ["#0b7350", "#e5b53c", "#cf6f63"] as const;
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
 export function bar(percent: number): string {
   const width = Math.max(0, Math.min(100, percent));
-  return `<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="100" height="10" fill="#eef1ec"/><rect width="${width}" height="10" fill="#9ad750"/></svg>`;
+  return `<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="100" height="10" fill="${TRACK}"/><rect width="${width}" height="10" fill="${ACCENT}"/></svg>`;
 }
 
 export function share(parts: readonly number[]): string {
@@ -60,6 +67,43 @@ export function share(parts: readonly number[]): string {
 /** The small colour key beside each part's text. */
 export function key(index: number): string {
   return `<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect width="10" height="10" fill="${SHARE_COLOURS[index % SHARE_COLOURS.length]}"/></svg>`;
+}
+
+/** A ring that fills clockwise from the top. The figure inside is real text in the image. */
+export function ring(percent: number): string {
+  return `<svg class="ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="ring__track" cx="50" cy="50" r="44"/><circle class="ring__value" cx="50" cy="50" r="44" stroke-dasharray="${(percent * 2.7646).toFixed(1)} 276.5" transform="rotate(-90 50 50)"/><text x="50" y="59" text-anchor="middle">${percent}%</text></svg>`;
+}
+
+export function capBar(used: number, cap: number): string {
+  const width = Math.max(1.5, Math.min(100, (100 * used) / cap));
+  return `<svg class="cap-bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="100" height="4" fill="${TRACK}"/><rect width="${width.toFixed(1)}" height="4" fill="${ACCENT}"/></svg>`;
+}
+
+/** One dot per combination tried, with the cheapest likely one picked out. */
+export function dots(total: number): string {
+  const columns = 16;
+  const chosen = 57;
+  const circles = Array.from({ length: total }, (_, i) => {
+    const x = 10 + (i % columns) * 20;
+    const y = 10 + Math.floor(i / columns) * 20;
+    return i === chosen
+      ? `<circle cx="${x}" cy="${y}" r="9" fill="${ACCENT}"/>`
+      : `<circle cx="${x}" cy="${y}" r="4.5" fill="#c9d0d2"/>`;
+  });
+  return `<svg class="dots" viewBox="0 0 ${columns * 20} ${Math.ceil(total / columns) * 20}" aria-hidden="true" focusable="false">${circles.join("")}</svg>`;
+}
+
+export function ladderChart(current: number, planned: number): string {
+  const { viewBox, title, bars, pointers } = ladder(current, planned);
+  const barShapes = bars.map(
+    (b) =>
+      `<polygon points="${b.points}" fill="${b.fill}"/><text x="11" y="${b.y + 23}" font-size="14" font-weight="500" fill="${b.ink}">${b.range}</text><text x="${b.letterX}" y="${b.y + 25}" font-size="21" font-weight="700" text-anchor="end" fill="${b.ink}">${b.band}</text>`,
+  );
+  const pointerShapes = pointers.map(
+    (p) =>
+      `<text x="${p.x}" y="18" text-anchor="middle" font-size="15" font-weight="500" fill="currentColor">${p.label}</text><g class="ladder__${p.label.toLowerCase()}"><polygon points="${p.points}" fill="${p.fill}"/><text x="${p.x}" y="${p.y + 24}" font-size="19" font-weight="700" text-anchor="middle" fill="${p.ink}">${p.value}</text></g>`,
+  );
+  return `<svg class="ladder" viewBox="${viewBox}" role="img" aria-label="${title}" focusable="false">${barShapes.join("")}${pointerShapes.join("")}</svg>`;
 }
 
 function binLabel({ from, to }: CalibrationBin): string {
@@ -104,6 +148,14 @@ export function addCharts(html: string, study: Study): string {
     .replace(/<!--\s*key:(\d)\s*-->/g, (_match, index: string) => key(Number(index)))
     .replace(/<!--\s*share:([\d.,]+)\s*-->/g, (_match, list: string) =>
       share(list.split(",").map(Number)),
+    )
+    .replace(/<!--\s*ring:(\d+)\s*-->/g, (_match, percent: string) => ring(Number(percent)))
+    .replace(/<!--\s*cap:(\d+),(\d+)\s*-->/g, (_match, used: string, cap: string) =>
+      capBar(Number(used), Number(cap)),
+    )
+    .replace(/<!--\s*dots:(\d+)\s*-->/g, (_match, total: string) => dots(Number(total)))
+    .replace(/<!--\s*ladder:(\d+),(\d+)\s*-->/g, (_match, now: string, plan: string) =>
+      ladderChart(Number(now), Number(plan)),
     )
     .replace(/<!--\s*chart:([\w-]+)\s*-->/g, (_match, name: string) => {
       if (name !== "calibration") throw new Error(`Unknown chart: ${name}`);

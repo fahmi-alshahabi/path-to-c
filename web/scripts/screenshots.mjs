@@ -15,6 +15,7 @@ async function open(path) {
   const page = await browser.newPage({
     viewport: { width: 1280, height: 800 },
     deviceScaleFactor: 1,
+    reducedMotion: "reduce",
     extraHTTPHeaders: { "X-No-Count": "1" },
   });
   await page.route("**/api/visit", (route) => route.abort());

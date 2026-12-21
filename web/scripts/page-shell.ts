@@ -1,6 +1,6 @@
 /** Build-time helpers that every page shares: the typeface preload and the contents list. */
 
-export const FONT_PATH = "/fonts/rethink-sans-v1.woff2";
+export const FONT_PATH = "/fonts/inter-v1.woff2";
 
 /** Fetches the typeface with the page, so text settles in one paint. */
 export function addFontPreload(html: string): string {
