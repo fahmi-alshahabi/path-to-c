@@ -381,9 +381,16 @@ export function App() {
             </li>
           ) : null}
           <li>
-            Check grants: the Warm Homes: Local Grant (through your council, if your tenant is
-            eligible) and the Boiler Upgrade Scheme for heat pumps. See GOV.UK's "Find energy grants
-            for your home".
+            Check grants. GOV.UK's{" "}
+            <a href="https://www.gov.uk/get-home-energy-advice" rel="noopener">
+              Get Home Energy Advice
+            </a>{" "}
+            service checks eligibility for the Warm Homes: Local Grant (if your tenant qualifies),
+            and the{" "}
+            <a href="https://www.gov.uk/apply-boiler-upgrade-scheme" rel="noopener">
+              Boiler Upgrade Scheme
+            </a>{" "}
+            gives £7,500 towards a heat pump.
           </li>
           <li>
             Agree access and timings with your tenant; check freeholder or planning consent where
@@ -394,8 +401,11 @@ export function App() {
             cap.
           </li>
           <li>
-            Book a new EPC from an accredited assessor once the work is done, and no later than 30
-            September 2029.
+            Book a new EPC from an accredited assessor (
+            <a href="https://www.gov.uk/get-new-energy-certificate" rel="noopener">
+              find one on GOV.UK
+            </a>
+            ) once the work is done, and no later than 30 September 2029.
           </li>
           {plan.bestWithinCap || plan.route === "unreachable" ? (
             <li>
