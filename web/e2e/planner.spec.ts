@@ -103,7 +103,17 @@ test.describe("planner", () => {
 
   test("fits small screens without sideways scrolling", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
-    for (const path of ["/", "/plan/?example=terrace", "/rules/"]) {
+    const paths = [
+      "/",
+      "/plan/?example=terrace",
+      "/rules/",
+      "/insights/",
+      "/guides/",
+      "/guides/detached-house/",
+      "/methodology/",
+      "/about/",
+    ];
+    for (const path of paths) {
       await page.goto(path);
       // Stress with a deliberately wide font so the result doesn't depend on the OS's fonts
       // (CI on Linux caught a 33px overflow that Windows fonts hid).

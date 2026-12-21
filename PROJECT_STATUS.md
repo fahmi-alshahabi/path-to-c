@@ -1,7 +1,7 @@
 # PROJECT_STATUS: Path to C
 
 > Living handover file. Read this first when resuming, and update it at every milestone.
-> Last updated: 2026-12-20 (session 2: backtest, model correction, guides)
+> Last updated: 2026-12-21 (session 3: first-visit review fixes, About page)
 
 ## One-line summary
 
@@ -26,7 +26,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 | Live site (Cloudflare Workers, free plan) | ✅ Deployed; smoke test passing (now includes the guides and the sitemap) |
 | Live EPC lookup | ✅ Token stored as a Worker secret |
 | GitHub repo, CI (web and pipeline jobs), Dependabot | ✅ |
-| Tests | ✅ 208 Vitest, 40 Playwright (desktop and mobile, axe WCAG 2.1 AA), 50 pytest |
+| Tests | ✅ 262 Vitest, 64 Playwright (desktop and mobile, axe WCAG 2.1 AA), 50 pytest |
 | Data study (1.1M certificates) | ✅ docs/DATA_REPORT.md, /insights/ page |
 | **Model backtest** (587 real before/after EPCs) | ✅ In-order median error 1 point; 94% inside the 90% range; Brier 0.096 against 0.195 (DATA_REPORT §5) |
 | **Out-of-order correction** | ✅ 0.25 × measured slope, chosen by backtest (ADR-011) |
@@ -37,6 +37,8 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 | **LinkedIn share links** | ✅ LinkedIn can't fetch `*.workers.dev`, so share pages are served from GitHub Pages (<https://fahmi-alshahabi.github.io/path-to-c/>; `gh-pages` branch, `scripts/publish-share-pages.ps1`). They were checked in LinkedIn's Post Inspector: full preview, no warnings. **Use these links on LinkedIn** (GROWTH.md). |
 | **Live robustness sweep** | ✅ 44 real certificates from 22 postcodes through the live API and the production planner: 0 problems (`web/scripts/live-sweep.ts`) |
 | **Ko-fi tips** | ✅ Live: <https://ko-fi.com/fahmi_alshahabi>, linked from the footer and each plan; Sponsor button on the repo (`.github/FUNDING.yml`). Ko-fi account: Stripe connected, location confirmed (UK), currency GBP, **Standard off (0% fee on one-off tips)**, About text, website and thank-you message set |
+| **First-visit review** (phone and desktop, 2026-12-21) | ✅ Plan page puts the answer (cost and odds) at the top with a jump link; the cap line says whether the whole range or only the middle estimate fits; measure rows readable on phones; search results scroll into view; register addresses lose stray commas; trust list uses ticks and quotes the backtest; "an 80%" grammar |
+| **About page** (`/about/`) | ✅ Who makes it, why it's free and the honest catches, accuracy (backtest), data sources, privacy, AI disclosure, how to report a mistake. Linked from every footer and the home page |
 | Docs | ✅ README, ARCHITECTURE, DECISIONS (12 ADRs), REGULATIONS, DATA_REPORT, DEPLOYMENT, MAINTENANCE, GROWTH, INTERVIEW_GUIDE, WALKTHROUGH, CV |
 | Public repo | ✅ Public since 2026-12-20, with the live site as its homepage and topics set |
 
@@ -110,3 +112,8 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
     - ran the live test, which passed.
 
     The manual indexing request hit Google's daily quota; retry it later.
+  - Added branded link-preview images, LinkedIn share pages on GitHub Pages, the Scotland and Northern Ireland search messages, and a live sweep of 44 real certificates (0 problems).
+- **2026-12-21, session 3** (owner: "keep improving so tomorrow's posts have a good thing to share"):
+  - Reviewed the live site as a first-time visitor on a phone (375 px) and desktop, through a real search (BS6 5BH) to a real plan, and fixed what got in the way (see "First-visit review" above).
+  - Found that the Worker's cache stored *processed* responses, so a formatting change could hide behind old output; cache keys now carry a schema version (`CACHE_SCHEMA` in `web/src/worker/index.ts`; bump it when processing changes).
+  - Added the About page, and a content test that keeps the backtest figures on the home, About, insights and methodology pages in step with `evidence.json`.

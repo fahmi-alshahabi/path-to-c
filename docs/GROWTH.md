@@ -106,6 +106,8 @@ The share links show the branded preview image, title and description, then forw
 
 On Reddit and in forums, text posts don't show previews, so the direct `workers.dev` links are fine and look more trustworthy. To check how any link will look on LinkedIn, paste it into [LinkedIn's Post Inspector](https://www.linkedin.com/post-inspector/). That also refreshes LinkedIn's cached preview.
 
+**For "who's behind this?" and "what's the catch?" replies**, link the About page: <https://path-to-c.path-to-c-web.workers.dev/about/>. It covers who makes it, why it's free, the honest limits, the accuracy test, the data sources and the AI disclosure, so one link answers most trust questions in a thread.
+
 ## Ready-to-post drafts (for the owner to post; Claude doesn't post as you)
 
 ### LinkedIn, launch
@@ -147,7 +149,9 @@ On Reddit and in forums, text posts don't show previews, so the direct `workers.
 >
 > It also handles the £10k cap rules: a new gas boiler doesn't count, the Boiler Upgrade Scheme grant doesn't count, and homes under £100k have a lower cap. It flags when the cost-cap exemption is the realistic route.
 >
-> It's free, with no sign-up and no installer referrals. Example plan: https://path-to-c.path-to-c-web.workers.dev/plan/?example=terrace
+> I checked it against reality too: the EPC register has homes with a before and after certificate. For 143 that did their certificate's first steps, its forecast of the new rating was off by a median of 1 point (details: https://path-to-c.path-to-c-web.workers.dev/insights/#backtest).
+>
+> It's free, with no sign-up and no installer referrals. Example plan: https://path-to-c.path-to-c-web.workers.dev/plan/?example=terrace (who's behind it and the catches: https://path-to-c.path-to-c-web.workers.dev/about/)
 >
 > Honest limits: it's an estimate, not an assessment, so always get a new EPC before spending. What would make it more useful to you?
 

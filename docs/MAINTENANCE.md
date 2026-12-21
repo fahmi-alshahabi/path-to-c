@@ -37,7 +37,8 @@ Path to C is built to need very little attention. Expect about **1 hour a month*
 | Search says "isn't switched on yet" | The Worker secret is missing | Re-run `wrangler secret put EPC_API_TOKEN` |
 | Search says "temporarily unavailable" (`upstream_auth`) | The token expired or was revoked | Regenerate it and update the secret |
 | Search says "busy" (`upstream_busy`) | The register is rate-limiting | It clears by itself. Our own limit is 30 lookups per IP per minute. |
-| The register changed its JSON shape | Schema change | Add a fixture to `web/tests/fixtures`, adjust `core/epc.ts`, and mirror the change in `pipeline/src/pathtoc/epc.py`. The contract tests keep the two in step. |
+| The register changed its JSON shape | Schema change | Add a fixture to `web/tests/fixtures`, adjust `core/epc.ts`, and mirror the change in `pipeline/src/pathtoc/epc.py`. The contract tests keep the two in step. Then bump `CACHE_SCHEMA` (below). |
+| A fix to addresses or certificate parsing doesn't show | The Worker caches *processed* responses (24 hours for searches, 7 days for certificates) where a cache exists, such as on a custom domain or under `wrangler dev` | Bump `CACHE_SCHEMA` in `web/src/worker/index.ts` whenever that processing changes. Browsers also keep search results for up to 24 hours. |
 | A bad deploy | — | `npx wrangler rollback` |
 
 ## Costs
