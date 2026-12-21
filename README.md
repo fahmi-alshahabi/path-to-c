@@ -100,7 +100,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\dev.ps1
 
 Then open <http://127.0.0.1:8787/plan/?example=terrace>. For live postcode lookups, save a GOV.UK EPC API token in `.secrets/epc_api_token.txt`, which is git-ignored.
 
-## Tests (408 automated)
+## Tests (413 automated)
 
 Run the web suites with:
 
@@ -114,12 +114,12 @@ Run the pipeline suite with:
 cd pipeline; pytest -q
 ```
 
-- **282 Vitest tests:**
+- **285 Vitest tests:**
   - domain logic, checked against the government's own sample certificates;
   - the optimiser, compared with brute force on 300 random cases (fast-check), plus a property test that the out-of-order correction never overshoots the certificate's own path;
   - the Worker: validation, error mapping, rate limiting, and a test that no full postcode or token is ever logged;
   - every page: CSP compliance, encoding and metadata. The generated guide pages must match the data they were built from, and every page that quotes the backtest must match `evidence.json`.
-- **76 Playwright tests** on desktop and mobile: search, planner, quotes, errors, print, small screens under a wide-font stress test, results, plan summary (within the cap, over it, or out of reach) and tables in view on a phone, and **axe WCAG 2.1 AA** checks on 12 pages and on a long, filtered results list.
+- **78 Playwright tests** on desktop and mobile: search, planner, quotes, errors, print, small screens under a wide-font stress test, results, plan summary (within the cap, over it, or out of reach) and tables in view on a phone, and **axe WCAG 2.1 AA** checks on 12 pages and on a long, filtered results list.
 - **50 pytest tests:** cross-language contract tests ensuring Python reads certificates exactly as the web app does, solar PV parsing, before/after pair detection, and the guide aggregates.
 - **Post-deploy smoke test:** `node web/scripts/smoke.mjs <url>`.
 - **Lighthouse** (mobile, live site, 21 December 2026): 100 for performance, accessibility, best practices and SEO on the home, rules, insights, guide and About pages. The plan page scores 100 on the first three; it's deliberately `noindex`, because plans are per certificate.

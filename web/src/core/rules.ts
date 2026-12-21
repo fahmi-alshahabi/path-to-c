@@ -60,6 +60,18 @@ export function epcExpiry(lodgedOn: string): string {
   return addYears(lodgedOn, RULES.epcValidityYears);
 }
 
+const LONG_DATE = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+/** "2033-05-01" → "1 May 2033", for messages people read. */
+export function formatLongDate(iso: string): string {
+  return LONG_DATE.format(parseIsoDate(iso));
+}
+
 export interface CostCap {
   capGbp: number;
   basis: "standard" | "property-value-adjustment";
@@ -167,7 +179,7 @@ export function assessCompliance(snapshot: PropertySnapshot, today: string): Com
         status: "locked-in",
         urgent: false,
         headline: "Already band C: compliant until this EPC expires",
-        detail: `An EPC showing C on today's rating, lodged before 1 October 2029, counts as meeting the higher standard until it expires on ${expires}. After that, a new EPC will use the reformed metrics.`,
+        detail: `An EPC showing C on today's rating, lodged before 1 October 2029, counts as meeting the higher standard until it expires on ${formatLongDate(expires)}. After that, a new EPC will use the reformed metrics.`,
       };
     }
     return {
@@ -191,11 +203,12 @@ export function assessCompliance(snapshot: PropertySnapshot, today: string): Com
     };
   }
 
+  const short = RULES.targetSap - sap;
   return {
     ...base,
     status: "below-c",
     urgent: false,
-    headline: `Band ${snapshot.bandCurrent} today: ${RULES.targetSap - sap} SAP points short of C`,
+    headline: `Band ${snapshot.bandCurrent} today: ${short} SAP ${short === 1 ? "point" : "points"} short of C`,
     detail:
       "Reach C and lodge a new EPC by 30 September 2029, and the property counts as compliant until that EPC expires, potentially into 2039.",
   };

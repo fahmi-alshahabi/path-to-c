@@ -2,8 +2,9 @@ import "./site";
 import { addressMatches } from "../core/address";
 import { isBand } from "../core/bands";
 import { normalisePostcode } from "../core/postcode";
+import { epcExpiry } from "../core/rules";
 import { ApiError, type SearchHit, searchPostcode } from "./api";
-import { formatDate } from "./format";
+import { formatDate, todayIso } from "./format";
 import { searchErrorMessage } from "./search-errors";
 
 const errorText = (error: unknown) => (error instanceof ApiError ? error.message : null);
@@ -47,6 +48,12 @@ function link(text: string, href: string): HTMLAnchorElement {
   a.href = href;
   a.textContent = text;
   return a;
+}
+
+/** EPCs last 10 years. A malformed date counts as not expired rather than breaking the list. */
+function isExpired(lodgedOn: string | null): boolean {
+  if (!lodgedOn || !/^\d{4}-\d{2}-\d{2}$/.test(lodgedOn)) return false;
+  return epcExpiry(lodgedOn) < todayIso();
 }
 
 /** Lists this long get a filter box: blocks of flats can have dozens of certificates. */
@@ -132,7 +139,7 @@ function renderResults(hits: SearchHit[], postcode: string): void {
     text.textContent = hit.address;
     const meta = document.createElement("span");
     meta.className = "result__meta";
-    meta.textContent = ` EPC lodged ${formatDate(hit.lodgedOn)}`;
+    meta.textContent = ` EPC lodged ${formatDate(hit.lodgedOn)}${isExpired(hit.lodgedOn) ? " · expired" : ""}`;
     text.append(document.createElement("br"), meta);
 
     a.append(band, text);

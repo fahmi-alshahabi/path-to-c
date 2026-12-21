@@ -26,7 +26,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 | Live site (Cloudflare Workers, free plan) | ✅ Deployed; smoke test passing (now includes the guides and the sitemap) |
 | Live EPC lookup | ✅ Token stored as a Worker secret |
 | GitHub repo, CI (web and pipeline jobs), Dependabot | ✅ |
-| Tests | ✅ 282 Vitest, 76 Playwright (desktop and mobile, axe WCAG 2.1 AA), 50 pytest |
+| Tests | ✅ 285 Vitest, 78 Playwright (desktop and mobile, axe WCAG 2.1 AA), 50 pytest |
 | Data study (1.1M certificates) | ✅ docs/DATA_REPORT.md, /insights/ page |
 | **Model backtest** (587 real before/after EPCs) | ✅ In-order median error 1 point; 94% inside the 90% range; Brier 0.096 against 0.195 (DATA_REPORT §5) |
 | **Out-of-order correction** | ✅ 0.25 × measured slope, chosen by backtest (ADR-011) |
@@ -122,4 +122,5 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
   - GROWTH.md now says how to count searches and plans after a post: Workers Logs, filtered on `route` (kept 3 days on the free plan).
   - Added a filter box for long address lists (blocks of flats).
   - Ran Lighthouse on six live pages (all 100s on the content pages). It showed the sitemap listed the `noindex` plan page, which Search Console reports as an error; the sitemap now skips any `noindex` page (`web/scripts/sitemap.ts`), and the smoke test checks it.
+  - Copy fixes: a locked-in C showed its expiry as a raw ISO date, and a home 1 point short read "1 SAP points"; a sweep test now checks every status message for both. Expired certificates are marked in the address list.
   - Refreshed the README screenshots from the live site, and corrected a stale README line: detached houses (31%), not bungalows (35%), are the hardest type to bring to C within the cap (DATA_REPORT §6).

@@ -55,6 +55,35 @@ test.describe("postcode search", () => {
     await expect(visible).toHaveCount(30);
   });
 
+  test("marks expired certificates in the list", async ({ page }) => {
+    await page.route("**/api/epc/search?**", (route) =>
+      route.fulfill({
+        json: {
+          postcode: "BS0 0XX",
+          results: [
+            {
+              certificateNumber: "1000-2000-3000-4000-5001",
+              address: "1 Old Lane, Bristol",
+              band: "E",
+              lodgedOn: "2009-04-20",
+            },
+            {
+              certificateNumber: "1000-2000-3000-4000-5002",
+              address: "2 Old Lane, Bristol",
+              band: "C",
+              lodgedOn: "2024-03-14",
+            },
+          ],
+        },
+      }),
+    );
+    await page.goto("/?postcode=BS0%200XX");
+    await expect(page.getByRole("link", { name: /1 Old Lane/ })).toContainText(
+      "EPC lodged 20 Apr 2009 · expired",
+    );
+    await expect(page.getByRole("link", { name: /2 Old Lane/ })).not.toContainText("expired");
+  });
+
   test("keeps short lists simple, with no filter", async ({ page }) => {
     await mockApi(page);
     await page.goto("/?postcode=BS0%200XX");

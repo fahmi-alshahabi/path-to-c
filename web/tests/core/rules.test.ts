@@ -104,4 +104,28 @@ describe("assessCompliance", () => {
     expect(a.status).toBe("legacy-route-closed");
     expect(a.deadlines.map((d) => d.date)).not.toContain("2029-09-30");
   });
+
+  it("writes a locked-in C's expiry date in words", () => {
+    const a = assessCompliance(snapshot(72, "2023-05-01"), today);
+    expect(a.detail).toContain("until it expires on 1 May 2033");
+  });
+
+  it("says 1 SAP point, not 1 SAP points", () => {
+    expect(assessCompliance(snapshot(68, "2022-01-01"), today).headline).toContain(
+      "1 SAP point short of C",
+    );
+  });
+
+  it("never shows a raw ISO date or a wrong plural in its messages", () => {
+    for (const day of [today, "2029-10-01"]) {
+      for (const lodged of ["2008-05-01", "2015-01-01", "2018-03-01", "2023-05-01", "2026-11-30"]) {
+        for (const sap of [10, 40, 60, 68, 69, 72, 85]) {
+          const { headline, detail } = assessCompliance(snapshot(sap, lodged), day);
+          const text = `${headline} ${detail}`;
+          expect(text, `${sap} ${lodged} ${day}`).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+          expect(text, `${sap} ${lodged} ${day}`).not.toMatch(/\b1 SAP points\b/);
+        }
+      }
+    }
+  });
 });
