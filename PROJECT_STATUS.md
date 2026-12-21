@@ -23,7 +23,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 
 | Area | Status |
 |---|---|
-| Live site (Cloudflare Workers, free plan) | ✅ Deployed; smoke test passing (now includes the guides and the sitemap) |
+| Live site (Cloudflare Workers, free plan) | ✅ Deployed; smoke test passing (12 pages, the sitemap without the `noindex` plan page, the API and a real lookup) |
 | Live EPC lookup | ✅ Token stored as a Worker secret |
 | GitHub repo, CI (web and pipeline jobs), Dependabot | ✅ |
 | Tests | ✅ 285 Vitest, 78 Playwright (desktop and mobile, axe WCAG 2.1 AA), 50 pytest |
@@ -59,7 +59,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 1. **Owner:** post the launch drafts in [docs/GROWTH.md](docs/GROWTH.md): LinkedIn, then r/uklandlords. Then post the new "I tested my planner against reality" data post, the strongest CV story.
 2. ~~Google Search Console~~ Done 2026-12-20: verified (HTML tag on the home page) and sitemap submitted; Google's live test says "Page can be indexed".
    - **Follow-up, any later day:** in Search Console's URL Inspection, click "Request indexing" for `/`, `/guides/` and the new `/about/`. The first try hit Google's daily quota; a retry on 2026-12-21 couldn't run because Claude in Chrome wasn't connected.
-   - Check that the Sitemaps status changes from "Couldn't fetch" (normal right after submitting) to "Success".
+   - Check that the Sitemaps status changes from "Couldn't fetch" (normal right after submitting) to "Success". The sitemap changed on 2026-12-21: it now lists 15 pages, adding `/about/` and dropping the `noindex` plan page. Google re-reads it on its own, but you can resubmit it from the same screen.
    - Optional: import the site into Bing Webmaster Tools.
 3. ~~Create the Ko-fi page~~ Done 2026-12-20. Tips are live. Share the page in posts where it fits, and add a profile picture or cover on Ko-fi if you like.
 4. **Owner:** do the two guided changes in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md), so the CV claims include hands-on work.
@@ -67,7 +67,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 6. **Paid landlord report (£9).** Build once usage shows 100 or more plans a week. Needs a Lemon Squeezy or Polar account 🧑.
 7. Solar PV: work out *why* real installs beat the certificate (battery, orientation, assessor inputs) before modelling it. That needs more fields from the raw JSON, such as array orientation and pitch.
 8. Re-run the backtest when the register grows. The out-of-order heating group has only 28 pairs.
-9. **Optional:** a custom domain (about £10 a year, outside the zero budget). It enables the Cache API and adds trust; update `SITE_URL` in `web/vite.config.ts` and `robots.txt`.
+9. **Optional:** a custom domain (about £10 a year, outside the zero budget). It enables the Cache API, adds trust, and lets LinkedIn fetch previews directly (no share pages needed). Update `SITE_URL` in `web/src/site-config.ts` and the sitemap line in `web/public/robots.txt`, then add the domain in Search Console.
 10. When reformed EPCs (Home Energy Model metrics) appear, model Route 2.
 
 ## Gotchas learned
