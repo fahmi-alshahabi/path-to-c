@@ -30,6 +30,15 @@ The planner runs in the browser, and the URL holds the state (ADR-006). We store
 **Why does the plan run client-side?**
 Privacy (quotes and property value never leave the browser), zero server CPU, and instant re-planning when a checkbox changes.
 
+**How did you decide what to fix before launch?**
+By walking the real journey as a first-time visitor on a 375 px phone and on desktop: a real postcode, a real address, a real plan. Four things stood out:
+- The answer (cost and odds) was two screens down on a phone, so the plan now opens with a two-line summary and a jump link.
+- "This plan fits within your cap" was judged on the middle estimate even when the top of the range went over, so the label now says how firm the fit is (`capFit()`, property-tested against the planner's own rule).
+- Search results landed below the fold, inside a nested scroll box, so they now scroll into view, and long lists for blocks of flats get a filter.
+- A table on the insights page hid its key column off-screen.
+
+Each fix came with a test that would have caught it. Several came from looking, not from metrics: there were no users yet to measure.
+
 ### Algorithms
 
 **How does the optimiser work, and what's its complexity?**
@@ -90,7 +99,7 @@ Selection: post-works EPCs are often grant-scheme jobs, sometimes lodged by the 
 
 **How is it tested?**
 - About 260 Vitest tests: unit, property-based, worker and page tests. One checks that the generated guide pages still match the data, another that every page quoting the backtest matches its results file;
-- 72 Playwright tests on desktop and mobile;
+- 76 Playwright tests on desktop and mobile;
 - axe WCAG 2.1 AA checks on every page type;
 - 50 pytest tests, plus strict mypy;
 - a post-deploy smoke test, including the sitemap.

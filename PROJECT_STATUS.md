@@ -26,7 +26,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 | Live site (Cloudflare Workers, free plan) | ✅ Deployed; smoke test passing (now includes the guides and the sitemap) |
 | Live EPC lookup | ✅ Token stored as a Worker secret |
 | GitHub repo, CI (web and pipeline jobs), Dependabot | ✅ |
-| Tests | ✅ 278 Vitest, 72 Playwright (desktop and mobile, axe WCAG 2.1 AA), 50 pytest |
+| Tests | ✅ 279 Vitest, 76 Playwright (desktop and mobile, axe WCAG 2.1 AA), 50 pytest |
 | Data study (1.1M certificates) | ✅ docs/DATA_REPORT.md, /insights/ page |
 | **Model backtest** (587 real before/after EPCs) | ✅ In-order median error 1 point; 94% inside the 90% range; Brier 0.096 against 0.195 (DATA_REPORT §5) |
 | **Out-of-order correction** | ✅ 0.25 × measured slope, chosen by backtest (ADR-011) |
@@ -57,7 +57,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 
 1. **Owner:** post the launch drafts in [docs/GROWTH.md](docs/GROWTH.md): LinkedIn, then r/uklandlords. Then post the new "I tested my planner against reality" data post, the strongest CV story.
 2. ~~Google Search Console~~ Done 2026-12-20: verified (HTML tag on the home page) and sitemap submitted; Google's live test says "Page can be indexed".
-   - **Follow-up, any later day:** in Search Console's URL Inspection, click "Request indexing" for `/` and `/guides/`. The first try hit Google's daily quota.
+   - **Follow-up, any later day:** in Search Console's URL Inspection, click "Request indexing" for `/`, `/guides/` and the new `/about/`. The first try hit Google's daily quota; a retry on 2026-12-21 couldn't run because Claude in Chrome wasn't connected.
    - Check that the Sitemaps status changes from "Couldn't fetch" (normal right after submitting) to "Success".
    - Optional: import the site into Bing Webmaster Tools.
 3. ~~Create the Ko-fi page~~ Done 2026-12-20. Tips are live. Share the page in posts where it fits, and add a profile picture or cover on Ko-fi if you like.

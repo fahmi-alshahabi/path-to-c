@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { mockApi, TERRACE_CERT } from "./helpers";
+import { mockApi, snapshotFixture, TERRACE_CERT } from "./helpers";
 
 test.describe("postcode search", () => {
   test("finds a property and opens its plan", async ({ page }) => {
@@ -103,6 +103,35 @@ test.describe("planner", () => {
     await glance.getByRole("link", { name: "See the plan" }).click();
     await expect(page).toHaveURL(/#route-cheapest$/);
     await expect(page.locator("#route-cheapest")).toBeInViewport();
+  });
+
+  test("sums up a plan that goes over the cap", async ({ page }) => {
+    const cert = "1111-2222-3333-4444-5555";
+    await page.route(`**/api/epc/certificate/${cert}`, (route) =>
+      route.fulfill({ json: snapshotFixture("live-shape-semi-d61.json", cert) }),
+    );
+    await page.goto(`/plan/?cert=${cert}&spent=8000`);
+    const glance = page.locator(".notice", {
+      hasText: "Reaching C likely costs more than your £2,000 cap",
+    });
+    await expect(glance).toContainText("You're not required to spend more than the cap");
+    await glance.getByRole("link", { name: "See your options" }).click();
+    await expect(page).toHaveURL(/#route-cheapest$/);
+  });
+
+  test("says plainly when C looks out of reach", async ({ page }) => {
+    const cert = "2222-3333-4444-5555-6666";
+    await page.route(`**/api/epc/certificate/${cert}`, (route) =>
+      route.fulfill({ json: snapshotFixture("mhclg-rdsap-20.0.0-sample.json", cert) }),
+    );
+    await page.goto(`/plan/?cert=${cert}`);
+    const glance = page.locator(".notice:not(.notice--danger)", {
+      hasText: "Reaching C looks unlikely with the measures on this EPC",
+    });
+    await glance.getByRole("link", { name: "See your options" }).click();
+    await expect(page).toHaveURL(/#route-cap$/);
+    await expect(page.locator("#route-cap")).toBeInViewport();
+    await expect(page.locator("#route-unreachable")).toBeVisible();
   });
 
   test("uses the landlord's own quote", async ({ page }) => {
