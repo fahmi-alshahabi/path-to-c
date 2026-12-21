@@ -205,6 +205,39 @@ The group's rules (checked 21 December 2026): no spam, and no direct advertising
 - **Picture:** `docs/launch/avatar.png`
 - Confirm the email address, join r/uklandlords and read its rules. Leave a few helpful comments first: many groups hide posts from brand-new accounts. If the rules ask, message the moderators before posting.
 
-### Property118 or Facebook group reply (to "how do I get to C cheaply?" threads)
+### Property118, readers' article
 
-> One thing worth knowing: under the confirmed 2030 rules, if your EPC shows C on today's rating and was lodged before 1 Oct 2029, you're compliant until it expires. So it's worth getting there before the cut-off. Your existing EPC already lists the rating after each recommended step. I made a free tool that works out the cheapest combination from those figures, if it helps: https://path-to-c.path-to-c-web.workers.dev (no sign-up).
+Submitted through <https://www.property118.com/readers-questions-2/>; no account needed, and editors review it within two working days. Their rules ban links to, and contact details for, any site you have an interest in, so it declares the interest without a link or a name. It answers a question asked in their April 2026 thread on the cost of EPC C (68 comments).
+
+> **Title:** Do EPC upgrades really add the points they promise? I checked
+>
+> Do EPC upgrades really add the points the certificate promises? A reader asked that here in April, in "What's the true cost for landlords to get properties to EPC C by 2030?", so I checked it against the public EPC register.
+>
+> I'm a software developer and data scientist, not a landlord. I went through 1.1 million certificates lodged in 2025 and 2026. Then I looked for homes with two EPCs, where some of the recommended measures had gone from the second one and nothing else recorded had changed.
+>
+> Did the points turn up?
+>
+> - Mostly, yes. 143 homes had done the first steps on their certificate, in the order listed. The typical gap between the new rating and the figure printed on the old EPC was 1 point.
+> - Solar did better than promised. In 252 homes where solar panels were the only recorded change, the rating rose by a typical 14 points, against 6 on the certificate. I can't say for certain why. Batteries and the details of the real system are likely reasons.
+> - The order matters. The points printed beside each measure assume you've already done the ones above it.
+> - Aim past the line. I also found 404 homes assessed twice with nothing recorded as changed. About 1 in 6 landed in a different band, so a plan that lands exactly on 69 is a gamble.
+>
+> Can a typical rental get to C for £10,000?
+>
+> 36% of the private rentals I looked at are below C. For 20,000 of them, I worked out the cheapest mix of their own EPC's recommendations that's likely to reach C:
+>
+> - 53% can probably do it within the £10,000 cap.
+> - 30% can probably do it, but only by spending more.
+> - 17% probably can't, even with everything on the certificate.
+>
+> Terraces do best (58% within the cap), then flats and maisonettes (56%) and semis (51%). Bungalows (35%) and detached houses (31%) are hardest.
+>
+> Some cautions. The costs are the EPCs' own estimates. They won't include making good, or the damp problems several of you described in April. It's a large sample rather than every home. And the rule that a C lodged by 30 September 2029 counts until that EPC expires is the government's January plan, which still needs Parliament's approval.
+>
+> I should declare an interest: I've built a free planner from this data. The rules here don't allow links to your own website, so I've left it out.
+>
+> What I'd really like to know is what the data can't show me. If you've done upgrades and had a new EPC since, did you get the points you were promised? Was anyone's result far off, in either direction?
+
+### Facebook group reply (to "how do I get to C cheaply?" threads)
+
+> One thing worth knowing: under the government's January plans for 2030 (still to go through Parliament), if your EPC shows C on today's rating and was lodged before 1 Oct 2029, you'd be compliant until it expires. So it's worth getting there before the cut-off. Your existing EPC already lists the rating after each recommended step. I made a free tool that works out the cheapest combination from those figures, if it helps: https://path-to-c.path-to-c-web.workers.dev (no sign-up).
