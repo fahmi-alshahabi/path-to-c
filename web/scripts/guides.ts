@@ -325,17 +325,24 @@ export function renderIndex(
   sims: readonly GroupSimulation[],
 ): string {
   const simByGroup = new Map(sims.map((s) => [s.group, s]));
-  const items = profiles
+  const rows = profiles
     .filter((p) => GROUP_COPY[p.group] && simByGroup.has(p.group))
     .map((p) => {
       const copy = GROUP_COPY[p.group] as GroupCopy;
       const sim = simByGroup.get(p.group) as GroupSimulation;
-      return `            <li>
-              <a href="/guides/${p.group}/">${escapeHtml(capitalise(copy.plural))}</a>:
-              ${pct(p.belowCShare)} below C; ${pct(sim.shareWithinCap)} of those can likely reach C within the cap.
-            </li>`;
-    })
-    .join("\n");
+      return [
+        `<a href="/guides/${p.group}/">${escapeHtml(capitalise(copy.plural))}</a>`,
+        pct(p.belowCShare),
+        pct(sim.shareWithinCap),
+        sim.medianCheapestCost === null ? "–" : gbp(sim.medianCheapestCost),
+      ];
+    });
+  const summary = table(
+    "Property types at a glance",
+    ["Property type", "Below C", "Within the cap", "Median cost"],
+    [false, true, true, true],
+    rows,
+  );
   return `${head(
     "EPC C guides for landlords, by property type",
     "How to get a rented terraced house, semi, detached house, flat, maisonette or bungalow to EPC band C: costs and measures from 161,499 rental EPCs.",
@@ -346,9 +353,14 @@ export function renderIndex(
             What it typically takes to get a rented home to band C, by property type and age.
             Each guide uses real 2025–26 EPCs and our planner's results for thousands of rentals.
           </p>
-          <ul>
-${items}
-          </ul>
+${summary}
+          <p class="small muted">
+            "Below C" is the share of private rentals rated below band C. "Within the cap" is the
+            share of those with a likely route to C (an 80% chance) whose middle cost estimate
+            fits the £10,000 cap. "Median cost" is the median cost of the cheapest likely route,
+            where there is one, at the indicative prices on the EPCs. Choose a type for its
+            guide.
+          </p>
           <p>
             For your own home, <a href="/">find your EPC</a>. The plan uses your certificate's own
             recommendations, costs and step-by-step ratings.
