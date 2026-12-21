@@ -10,7 +10,7 @@ import {
   type PlanResult,
 } from "../../core/plan";
 import type { Deadline } from "../../core/rules";
-import { formatDate, formatPercent, plural } from "../format";
+import { formatDate, formatPercent, percentWithArticle, plural, upperFirst } from "../format";
 
 export function BandBadge({ band, large = false }: { band: Band | string; large?: boolean }) {
   return (
@@ -262,7 +262,7 @@ export function PlanGlance({ plan }: { plan: PlanResult }) {
   let linkText = "See your options";
   if (plan.route === "works-within-cap" && plan.cheapest) {
     headline = `Cheapest likely route to C: ${formatRange(plan.cheapest.cost)}`;
-    detail = `A ${formatPercent(plan.cheapest.probabilityC)} chance that a fresh assessment rates the home C or above.`;
+    detail = `${upperFirst(percentWithArticle(plan.cheapest.probabilityC))} chance that a fresh assessment rates the home C or above.`;
     linkText = "See the plan";
   } else if (plan.route === "works-exceed-cap" && plan.cheapest) {
     headline =

@@ -23,6 +23,7 @@ describe("static pages", () => {
   it("finds every page", () => {
     expect(pages.map((p) => relative(webRoot, p).replaceAll("\\", "/")).sort()).toEqual([
       "404.html",
+      "about/index.html",
       "data-licence/index.html",
       "guides/bungalow/index.html",
       "guides/detached-house/index.html",
@@ -45,7 +46,13 @@ describe("static pages", () => {
     const inSequence = EVIDENCE.backtest?.inSequence;
     expect(inSequence).toBeDefined();
     if (!inSequence) return;
-    for (const page of ["index.html", "insights/index.html", "methodology/index.html"]) {
+    const pages = [
+      "index.html",
+      "about/index.html",
+      "insights/index.html",
+      "methodology/index.html",
+    ];
+    for (const page of pages) {
       const html = readFileSync(join(webRoot, page), "utf8");
       expect(html, page).toContain(String(inSequence.n));
       expect(html, page).toContain(`${Math.round(inSequence.within90 * 100)}%`);

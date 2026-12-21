@@ -20,6 +20,20 @@ export function formatPercent(probability: number): string {
   return `${pct}%`;
 }
 
+/**
+ * A percentage with the article that fits how it's read aloud: "a 70%" but "an 80%", "an 8%",
+ * "an 11%" and "an 18%". Followed by a noun: `${percentWithArticle(p)} chance`.
+ */
+export function percentWithArticle(probability: number): string {
+  const text = formatPercent(probability);
+  if (text.startsWith("under")) return "less than a 1%";
+  return `${/^(8|11%|18%)/.test(text) ? "an" : "a"} ${text}`;
+}
+
+export function upperFirst(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 export function plural(n: number, one: string, many: string): string {
   return `${n.toLocaleString("en-GB")} ${n === 1 ? one : many}`;
 }

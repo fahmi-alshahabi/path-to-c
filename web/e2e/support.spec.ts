@@ -28,4 +28,11 @@ test.describe("support links", () => {
       await expect(page.getByRole("heading", { name: "Tips" })).toHaveCount(SUPPORT_URL ? 1 : 0);
     }
   });
+
+  test("mention the optional tip on the about page when configured", async ({ page }) => {
+    await page.goto("/about/");
+    const tip = page.locator("main").getByRole("link", { name: "Ko-fi" });
+    await expect(tip).toHaveCount(SUPPORT_URL ? 1 : 0);
+    if (SUPPORT_URL) await expect(tip).toHaveAttribute("rel", /noreferrer/);
+  });
 });

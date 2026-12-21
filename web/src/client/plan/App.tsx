@@ -5,7 +5,7 @@ import { buildPlan, type PlanResult, UNCERTAINTY } from "../../core/plan";
 import { RULES } from "../../core/rules";
 import { SUPPORT_URL } from "../../site-config";
 import { ApiError, fetchCertificate } from "../api";
-import { formatDate, formatPercent, todayIso } from "../format";
+import { formatDate, percentWithArticle, todayIso } from "../format";
 import {
   BandBadge,
   Deadlines,
@@ -229,7 +229,7 @@ export function App() {
               ? "Your cheapest likely route to C"
               : "Cheapest likely route to C (over your cap)"
           }
-          intro={`The lowest-cost combination of your EPC's measures with at least a ${formatPercent(plan.confidence)} chance that a fresh assessment rates the home C or above. We checked ${plan.evaluatedPlans.toLocaleString("en-GB")} combinations.`}
+          intro={`The lowest-cost combination of your EPC's measures with at least ${percentWithArticle(plan.confidence)} chance that a fresh assessment rates the home C or above. We checked ${plan.evaluatedPlans.toLocaleString("en-GB")} combinations.`}
         />
       ) : null}
 
@@ -256,8 +256,8 @@ export function App() {
       {plan.route === "unreachable" ? (
         <div class="notice notice--danger" id="route-unreachable">
           <strong>Reaching C looks unlikely with the measures on this EPC.</strong>
-          The best combination has about a {formatPercent(plan.maxProbability)} chance. A new EPC
-          may recommend different measures, and the exemptions below may apply.
+          The best combination has {percentWithArticle(plan.maxProbability)} chance. A new EPC may
+          recommend different measures, and the exemptions below may apply.
         </div>
       ) : null}
 

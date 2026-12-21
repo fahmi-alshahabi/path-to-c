@@ -47,6 +47,7 @@ await check("static pages", async () => {
     "/guides/terraced-house/",
     "/guides/flat/",
     "/methodology/",
+    "/about/",
     "/privacy/",
     "/terms/",
     "/data-licence/",
