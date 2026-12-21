@@ -89,6 +89,7 @@ Tips usually convert worse than a paid product, but they cost nothing to build a
 | Example-plan views | `npm run stats`, the "Example plan" column | The main LinkedIn link, so it should track LinkedIn posts |
 | Lookups (postcode searches) | `npm run stats`, the "Searches" column | 100+ a week by week 6 |
 | Plans viewed (real properties) | `npm run stats`, the "Plans" column | 40%+ of lookups |
+| "Was this plan useful?" (Yes / No at the end of each plan) | `npm run stats`, the last table | Mostly Yes on real properties. If Nos build up, open a few plans yourself, look for what's missing, and read the posts' comments |
 | Tips | Ko-fi dashboard | £10 in total (the goal) |
 | Paid reports (if built) | Merchant of record dashboard | At least one |
 

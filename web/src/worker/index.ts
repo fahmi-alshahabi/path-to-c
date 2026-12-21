@@ -4,7 +4,7 @@ import { CertificateParseError, normaliseCertificate } from "../core/epc";
 import { isCertificateNumber, normalisePostcode, outwardCode } from "../core/postcode";
 import type { Env } from "./env";
 import { fetchCertificate, searchByPostcode, UpstreamError } from "./epcClient";
-import { apiEvents, utcDay, visitEvents } from "./usage";
+import { apiEvents, feedbackEvents, utcDay, visitEvents } from "./usage";
 
 export { UsageCounter } from "./counter";
 
@@ -147,32 +147,42 @@ app.use("/api/epc/*", async (c, next) => {
 });
 
 /**
- * The page-view beacon (src/client/visit.ts): a page key and the referring site's host,
- * reduced to a coarse label before it is counted. Always answers without a body.
+ * Registers a beacon route: a small JSON body from this site's own pages, turned into event
+ * names and counted. It always answers without a body.
  */
-app.post("/api/visit", async (c) => {
-  // Browsers mark requests sent from other sites; only this site's own pages are counted.
-  const fetchSite = c.req.header("Sec-Fetch-Site");
-  if (fetchSite && fetchSite !== "same-origin") return c.body(null, 204);
-  if (AUTOMATED.test(c.req.header("User-Agent") ?? "")) return c.body(null, 204);
-  const limiter = c.env.RATE_LIMITER;
-  if (limiter) {
-    const ip = c.req.header("CF-Connecting-IP") ?? "unknown";
-    if (!(await limiter.limit({ key: `visit:${ip}` })).success) return c.body(null, 429);
-  }
-  const text = await c.req.text();
-  let events: string[] | null = null;
-  if (text.length <= MAX_BEACON_BYTES) {
-    try {
-      events = visitEvents(JSON.parse(text));
-    } catch {
-      events = null;
+function beaconRoute(
+  name: "visit" | "feedback",
+  toEvents: (payload: unknown) => string[] | null,
+): void {
+  app.post(`/api/${name}`, async (c) => {
+    // Browsers mark requests sent from other sites; only this site's own pages are counted.
+    const fetchSite = c.req.header("Sec-Fetch-Site");
+    if (fetchSite && fetchSite !== "same-origin") return c.body(null, 204);
+    if (AUTOMATED.test(c.req.header("User-Agent") ?? "")) return c.body(null, 204);
+    const limiter = c.env.RATE_LIMITER;
+    if (limiter) {
+      const ip = c.req.header("CF-Connecting-IP") ?? "unknown";
+      if (!(await limiter.limit({ key: `${name}:${ip}` })).success) return c.body(null, 429);
     }
-  }
-  if (!events) return c.body(null, 400);
-  count(c, events);
-  return c.body(null, 204);
-});
+    const text = await c.req.text();
+    let events: string[] | null = null;
+    if (text.length <= MAX_BEACON_BYTES) {
+      try {
+        events = toEvents(JSON.parse(text));
+      } catch {
+        events = null;
+      }
+    }
+    if (!events) return c.body(null, 400);
+    count(c, events);
+    return c.body(null, 204);
+  });
+}
+
+/** Page views (src/client/visit.ts): a page key and the referring site's host. */
+beaconRoute("visit", visitEvents);
+/** Answers to "Was this plan useful?" (src/client/plan/Feedback.tsx). */
+beaconRoute("feedback", feedbackEvents);
 
 /** Usage counts for the owner (scripts/stats.mjs). Hidden unless STATS_TOKEN is set. */
 app.get("/api/stats", async (c) => {

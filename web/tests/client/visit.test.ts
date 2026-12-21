@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shouldCount, visitPayload } from "../../src/client/visit";
+import { feedbackPayload, shouldCount, visitPayload } from "../../src/client/visit";
 import { SITE_URL } from "../../src/site-config";
 
 const live = new URL(SITE_URL).origin;
@@ -47,5 +47,12 @@ describe("shouldCount", () => {
     expect(shouldCount(live, { globalPrivacyControl: true })).toBe(false);
     expect(shouldCount(live, { doNotTrack: "1" })).toBe(false);
     expect(shouldCount(live, { doNotTrack: "0", globalPrivacyControl: false })).toBe(true);
+  });
+});
+
+describe("feedbackPayload", () => {
+  it("sends the answer and the kind of plan, never the property", () => {
+    expect(feedbackPayload("yes", false)).toEqual({ answer: "yes", plan: "property" });
+    expect(feedbackPayload("no", true)).toEqual({ answer: "no", plan: "example" });
   });
 });

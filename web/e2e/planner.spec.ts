@@ -186,6 +186,26 @@ test.describe("planner", () => {
     await expect(page.getByRole("alert")).toContainText("Nothing found");
   });
 
+  test("asks whether the plan was useful, and thanks a Yes", async ({ page }) => {
+    await page.goto("/plan/?example=terrace");
+    const section = page.getByRole("region", { name: "Was this plan useful?" });
+    await section.getByRole("button", { name: "Yes" }).click();
+    // The buttons go, so focus must land on the reply, not be lost.
+    await expect(section.getByText("Thank you, that's good to hear.")).toBeFocused();
+    await expect(section.getByRole("button")).toHaveCount(0);
+  });
+
+  test("offers a way to say what was wrong after a No, and drops the tip", async ({ page }) => {
+    await page.goto("/plan/?example=terrace");
+    const section = page.getByRole("region", { name: "Was this plan useful?" });
+    await section.getByRole("button", { name: "No", exact: true }).click();
+    await expect(section.getByRole("link", { name: "tell us on GitHub" })).toHaveAttribute(
+      "href",
+      "https://github.com/fahmi-alshahabi/path-to-c/issues/new",
+    );
+    await expect(section.getByRole("link", { name: /Ko-fi/ })).toHaveCount(0);
+  });
+
   test("hides interactive controls when printed", async ({ page }) => {
     await page.goto("/plan/?example=terrace");
     await expect(page.locator(".measure-card__controls").first()).toBeVisible();

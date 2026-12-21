@@ -58,3 +58,17 @@ export function countVisit(): void {
   const payload = visitPayload(window.location, document.referrer, document.body.dataset.countAs);
   nav.sendBeacon("/api/visit", JSON.stringify(payload));
 }
+
+export type FeedbackAnswer = "yes" | "no";
+
+/** An answer to "Was this plan useful?" It says which kind of plan it was, not which property. */
+export function feedbackPayload(answer: FeedbackAnswer, example: boolean) {
+  return { answer, plan: example ? "example" : "property" };
+}
+
+/** Sends an answer the visitor chose to give. Counted as a daily total, like page views. */
+export function sendFeedback(answer: FeedbackAnswer, example: boolean): void {
+  const live = window.location.origin === new URL(SITE_URL).origin;
+  if (!live || typeof navigator.sendBeacon !== "function") return;
+  navigator.sendBeacon("/api/feedback", JSON.stringify(feedbackPayload(answer, example)));
+}

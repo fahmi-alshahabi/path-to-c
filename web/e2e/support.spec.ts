@@ -9,7 +9,6 @@ test.describe("support links", () => {
     const koFi = page.locator('a[href*="ko-fi.com"]');
     if (!SUPPORT_URL) {
       await expect(koFi).toHaveCount(0);
-      await expect(page.getByRole("heading", { name: "Was this plan useful?" })).toHaveCount(0);
       return;
     }
     await expect(koFi).toHaveCount(2); // the plan's box and the footer

@@ -222,10 +222,10 @@ await browser.close();
 const inOrder = evidence.backtest.inSequence;
 const alts = {
   "launch-plan": `Path to C on a phone, showing an example plan for a fictitious terraced house in Bristol rated D. ${summaryText}`,
-  backtest: `Chart of ${inOrder.n} homes in ${calibration.bins.length} groups by the planner's predicted chance of band C. In every group at least as many reached C as predicted: ${calibration.bins
-    .map((b) => `${pct(b.meanPredicted)} predicted, ${pct(b.observedShareC)} reached`)
+  backtest: `Chart of ${inOrder.n} homes in ${calibration.bins.length} groups by the planner's predicted chance of band C. In every group, at least as many reached C as predicted. Predicted vs reached: ${calibration.bins
+    .map((b) => `${pct(b.meanPredicted)} vs ${pct(b.observedShareC)}`)
     .join(
-      "; ",
+      ", ",
     )}. Median error ${inOrder.medianAbsError} point; ${pct(inOrder.within90)} inside the 90% range.`,
 };
 for (const [name, alt] of Object.entries(alts)) {

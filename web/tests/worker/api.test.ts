@@ -421,6 +421,27 @@ describe("usage counts (ADR-013)", () => {
     expect(added).toEqual([]);
   });
 
+  it('counts answers to "Was this plan useful?" under their own rate limit', async () => {
+    const keys: string[] = [];
+    const { env, added } = counterEnv({
+      RATE_LIMITER: {
+        limit: async ({ key }) => {
+          keys.push(key);
+          return { success: true };
+        },
+      },
+    });
+    const { ctx, settled } = executionContext();
+    const send = (body: string) =>
+      app.request("/api/feedback", beacon(body, { "CF-Connecting-IP": "203.0.113.9" }), env, ctx);
+    expect((await send('{"answer":"yes","plan":"property"}')).status).toBe(204);
+    expect((await send('{"answer":"no","plan":"example"}')).status).toBe(204);
+    expect((await send('{"answer":"yes","plan":"0000-1111-2222-3333-4444"}')).status).toBe(400);
+    await settled();
+    expect(added).toEqual([["useful:yes"], ["useful:no:example"]]);
+    expect(new Set(keys)).toEqual(new Set(["feedback:203.0.113.9"]));
+  });
+
   it("accepts beacons when no counter is bound (local builds)", async () => {
     const res = await app.request("/api/visit", beacon('{"page":"/"}'), ENV);
     expect(res.status).toBe(204);

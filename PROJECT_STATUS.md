@@ -26,7 +26,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 | Live site (Cloudflare Workers, free plan) | ✅ Deployed; smoke test passing (12 pages, the sitemap without the `noindex` plan page, the API and a real lookup) |
 | Live EPC lookup | ✅ Token stored as a Worker secret |
 | GitHub repo, CI (web and pipeline jobs), Dependabot | ✅ |
-| Tests | ✅ 367 Vitest, 78 Playwright (desktop and mobile, axe WCAG 2.1 AA), 50 pytest |
+| Tests | ✅ 384 Vitest, 82 Playwright (desktop and mobile, axe WCAG 2.1 AA), 50 pytest |
 | Data study (1.1M certificates) | ✅ docs/DATA_REPORT.md, /insights/ page |
 | **Model backtest** (587 real before/after EPCs) | ✅ In-order median error 1 point; 94% inside the 90% range; Brier 0.096 against 0.195 (DATA_REPORT §5) |
 | **Out-of-order correction** | ✅ 0.25 × measured slope, chosen by backtest (ADR-011) |
@@ -40,7 +40,8 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 | **First-visit review** (phone and desktop, 2026-12-21) | ✅ Plan page puts the answer (cost and odds) at the top with a jump link; the cap line says whether the whole range or only the middle estimate fits; measure rows readable on phones; search results scroll into view; register addresses lose stray commas; trust list uses ticks and quotes the backtest; "an 80%" grammar; on phones the property header is compact so the summary shows on the first screen, and the insights backtest table fits without sideways scrolling; postcodes with 12 or more certificates (blocks of flats) get a filter box ("12" finds Flat 12 and 12A, not 120) |
 | **Lighthouse** (mobile, live, 2026-12-21) | ✅ 100 for performance, accessibility, best practices and SEO on the home, rules, insights, guide and About pages. Plan page 100/100/100; `noindex` by design, and now left out of the sitemap |
 | **About page** (`/about/`) | ✅ Who makes it, why it's free and the honest catches, accuracy (backtest), data sources, privacy, AI disclosure, how to report a mistake. Linked from every footer and the home page |
-| **Usage counts** (ADR-013) | ✅ Cookie-free daily counts in a SQLite Durable Object: page views by page, where visitors came from (LinkedIn, share pages, Reddit, search engines), example-plan views, searches, empty searches, plans and errors. No identifiers; honours Global Privacy Control and Do Not Track; explained on the privacy page. Read them with `npm run stats` in `web/` (token in `.secrets/stats_token.txt`, Worker secret `STATS_TOKEN`) |
+| **Usage counts** (ADR-013) | ✅ Cookie-free daily counts in a SQLite Durable Object: page views by page, where visitors came from (LinkedIn, share pages, Reddit, search engines), example-plan views, searches, empty searches, plans, errors, and Yes/No answers to "Was this plan useful?". No identifiers; honours Global Privacy Control and Do Not Track; explained on the privacy page. Read them with `npm run stats` in `web/` (token in `.secrets/stats_token.txt`, Worker secret `STATS_TOKEN`) |
+| **Post images** | ✅ `docs/launch/`: two 1080×1350 images (the live example plan on a phone; "Did homes reach C as often as the planner said?" from the backtest), with alt text in `docs/launch/README.md`. Made by `web/scripts/post-images.mjs` from the live site and the study's results |
 | Docs | ✅ README, ARCHITECTURE, DECISIONS (12 ADRs), REGULATIONS, DATA_REPORT, DEPLOYMENT, MAINTENANCE, GROWTH, INTERVIEW_GUIDE, WALKTHROUGH, CV |
 | Public repo | ✅ Public since 2026-12-20, with the live site as its homepage and topics set |
 
@@ -131,4 +132,8 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
   - End of session 3: live version `0fcdab0a` matches `main` (6345403); CI green; smoke 7/7.
   - The owner chose to keep improving rather than freeze before the posts.
   - Added cookie-free usage counts (ADR-013), so the launch can be measured beyond Workers Logs' 3-day window. The example plan (the main LinkedIn link) runs in the browser and never reached the logs; now it does. The deploy-only Cloudflare login can't create D1 or KV, so the counts live in a SQLite-backed Durable Object that deploys with the Worker. Checked end to end on a local Worker before deploying.
+  - Made ready-to-post images for LinkedIn (`docs/launch/`), each with alt text. The phone screenshot showed two awkward line breaks on the live site ("short of / C", "£3,510– / £5,120"); headings and notice headlines now use `text-wrap: balance`, and the summary keeps its cost range on one line.
+  - Page views from crawlers, Lighthouse and headless browsers aren't counted, so test runs don't inflate the launch numbers.
+  - Checked the live counter with one real browser journey (home, search, plan), so **21 December's counts include one test visit by Claude**.
+  - Added "Was this plan useful?" Yes / No buttons to each plan, counted anonymously. A No swaps the Ko-fi tip for a link to report what was wrong.
   - Refreshed the README screenshots from the live site, and corrected a stale README line: detached houses (31%), not bungalows (35%), are the hardest type to bring to C within the cap (DATA_REPORT §6).

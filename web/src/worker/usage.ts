@@ -2,7 +2,7 @@ import { SHARE_URL } from "../site-config";
 
 /**
  * Cookie-free usage counts (ADR-013). A count is a number per UTC day and event name, such
- * as "view:/guides/flat/", "from:linkedin", "search" or "plan". No postcode, address,
+ * as "view:/guides/flat/", "from:linkedin", "search", "plan" or "useful:yes". No postcode, address,
  * certificate number, IP address, cookie or identifier is ever part of an event name.
  */
 
@@ -58,6 +58,16 @@ export function visitEvents(payload: unknown): string[] | null {
   if (key === null || (from !== undefined && typeof from !== "string")) return null;
   const source = sourceLabel(from);
   return source === null ? [`view:${key}`] : [`view:${key}`, `from:${source}`];
+}
+
+/** The event for one answer to "Was this plan useful?", or null if the payload isn't one. */
+export function feedbackEvents(payload: unknown): string[] | null {
+  if (typeof payload !== "object" || payload === null) return null;
+  const { answer, plan } = payload as { answer?: unknown; plan?: unknown };
+  if (answer !== "yes" && answer !== "no") return null;
+  if (plan === "property") return [`useful:${answer}`];
+  if (plan === "example") return [`useful:${answer}:example`];
+  return null;
 }
 
 /** The events for one EPC API response: a search (and whether it found nothing), a plan, or an error. */

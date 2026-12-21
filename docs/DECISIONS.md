@@ -121,6 +121,7 @@ Over-promising is the costly error in a compliance tool, so the unbiased setting
 - The Worker counts what it already sees: `search`, `search:empty`, `plan` and `error:<status>` for the EPC API.
 - Each page sends one `navigator.sendBeacon` to `/api/visit` with its page key and the referring site's host name. The Worker reduces the host to a coarse label (`linkedin`, `reddit`, `share-page`, `google`, `other`, `direct`) before counting. A click within the site sends no source.
 - Event names come only from fixed patterns (`web/src/worker/usage.ts`), so no postcode, address, certificate number, IP address or identifier can enter a count.
+- At the end of each plan, "Was this plan useful?" (Yes / No) is counted as `useful:yes` or `useful:no`, with the example plan kept apart (`/api/feedback`). After a No, a link to report what was wrong replaces the tip.
 - Counting runs in `waitUntil` after the response, and a failure is only logged.
 - The beacon runs only on the live site, never when the browser sends Global Privacy Control or Do Not Track, and is rate-limited under its own key. Cross-site requests and requests marked `X-No-Count` (the smoke test and the live sweep) are ignored.
 - `GET /api/stats` returns the counts to the owner with a bearer token (`STATS_TOKEN`, a Worker secret); `web/scripts/stats.mjs` prints them as tables.

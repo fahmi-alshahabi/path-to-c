@@ -32,7 +32,7 @@ describe("site config", () => {
     for (const name of ["support-footer.html"]) {
       expect(read("src", "partials", name)).toMatch(/rel="noopener noreferrer"/);
     }
-    expect(read("src", "client", "plan", "App.tsx")).toMatch(
+    expect(read("src", "client", "plan", "Feedback.tsx")).toMatch(
       /href=\{SUPPORT_URL\}\s+rel="noopener noreferrer"/,
     );
   });

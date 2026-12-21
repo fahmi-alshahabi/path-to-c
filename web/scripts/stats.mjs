@@ -28,6 +28,7 @@ const COLUMNS = ["Page views", "Example plan", "Searches", "No results", "Plans"
 const perDay = new Map();
 const sources = new Map();
 const pages = new Map();
+const feedback = new Map();
 const bump = (map, key, n) => map.set(key, (map.get(key) ?? 0) + n);
 
 for (const { day, event, count } of rows) {
@@ -43,6 +44,7 @@ for (const { day, event, count } of rows) {
   else if (event === "search:empty") totals["No results"] += count;
   else if (event === "plan") totals.Plans += count;
   else if (event.startsWith("error:")) totals.Errors += count;
+  else if (event.startsWith("useful:")) bump(feedback, event.slice("useful:".length), count);
 }
 
 function table(headers, body) {
@@ -82,3 +84,14 @@ console.log(
 table(["Source", "Visits"], sorted(sources));
 console.log("\nMost viewed pages\n");
 table(["Page", "Views"], sorted(pages).slice(0, 12));
+
+if (feedback.size > 0) {
+  const line = (label, yes, no) => {
+    const share = yes + no > 0 ? ` (${Math.round((100 * yes) / (yes + no))}% yes)` : "";
+    console.log(`${label.padEnd(16)}  ${yes} yes, ${no} no${share}`);
+  };
+  const n = (key) => feedback.get(key) ?? 0;
+  console.log('\n"Was this plan useful?"\n');
+  line("Real properties", n("yes"), n("no"));
+  line("Example plan", n("yes:example"), n("no:example"));
+}

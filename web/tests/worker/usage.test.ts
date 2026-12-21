@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { apiEvents, pageKey, sourceLabel, utcDay, visitEvents } from "../../src/worker/usage";
+import {
+  apiEvents,
+  feedbackEvents,
+  pageKey,
+  sourceLabel,
+  utcDay,
+  visitEvents,
+} from "../../src/worker/usage";
 
 describe("pageKey", () => {
   it.each([
@@ -108,8 +115,29 @@ describe("apiEvents", () => {
 });
 
 describe("utcDay", () => {
-  it("uses the UTC date, so late-evening British summer time counts as the next day", () => {
+  it("uses the UTC date, so just after midnight in British summer time is still the day before", () => {
     expect(utcDay(Date.UTC(2026, 11, 21, 23, 59))).toBe("2026-12-21");
     expect(utcDay(Date.UTC(2027, 5, 1, 23, 30))).toBe("2027-06-01");
+  });
+});
+
+describe("feedbackEvents", () => {
+  it.each([
+    [{ answer: "yes", plan: "property" }, ["useful:yes"]],
+    [{ answer: "no", plan: "property" }, ["useful:no"]],
+    [{ answer: "yes", plan: "example" }, ["useful:yes:example"]],
+    [{ answer: "no", plan: "example" }, ["useful:no:example"]],
+  ])("counts %j as %j", (payload, events) => {
+    expect(feedbackEvents(payload)).toEqual(events);
+  });
+
+  it.each([
+    [null],
+    [{ answer: "maybe", plan: "property" }],
+    [{ answer: "yes" }],
+    [{ answer: "yes", plan: "0000-1111-2222-3333-4444" }],
+    [{ answer: "YES", plan: "property" }],
+  ])("rejects %j", (payload) => {
+    expect(feedbackEvents(payload)).toBeNull();
   });
 });

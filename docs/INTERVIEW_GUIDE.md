@@ -98,8 +98,8 @@ Selection: post-works EPCs are often grant-scheme jobs, sometimes lodged by the 
 ### Quality, security and operations
 
 **How is it tested?**
-- About 370 Vitest tests: unit, property-based, worker and page tests. One checks that the generated guide pages still match the data, another that every page quoting the backtest matches its results file;
-- 78 Playwright tests on desktop and mobile;
+- About 380 Vitest tests: unit, property-based, worker and page tests. One checks that the generated guide pages still match the data, another that every page quoting the backtest matches its results file;
+- 82 Playwright tests on desktop and mobile;
 - axe WCAG 2.1 AA checks on every page type;
 - 50 pytest tests, plus strict mypy;
 - a post-deploy smoke test, including the sitemap.
@@ -125,6 +125,7 @@ Structured JSON logs with request IDs, Workers Observability, `/api/health`, and
 - Event names come only from fixed patterns, so a postcode, address or IP address can't end up in one. A referrer is reduced to a label like "linkedin" before it's counted. The beacon respects Global Privacy Control and Do Not Track.
 - The counts live in a SQLite-backed Durable Object. The Cloudflare login I'd set up was deliberately deploy-only, so it couldn't create a D1 database or KV namespace. A Durable Object deploys with the Worker, so least privilege stayed intact.
 - Counting happens after the response (`waitUntil`), and a failure is only logged. A test proves a broken counter can't break a search.
+- Each plan also asks "Was this plan useful?" and counts the Yes or No the same way, so I get a quality signal, not just traffic.
 - The trade-off: no unique visitors, and page views are a floor. I chose that over adding an identifier.
 
 **What would you do next?**
