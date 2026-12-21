@@ -168,23 +168,34 @@ Posts with an image get more attention. [docs/launch/](launch/README.md) has two
 >
 > #DataScience #EPC #Landlords #Python #TypeScript
 
-### Reddit, r/uklandlords (feedback post)
+### Reddit, r/uklandlords (data post)
 
-One link only: forums often hold back posts with several links, especially from new accounts. Put the other links in replies when someone asks (accuracy: `/insights/#backtest`; who's behind it and the catches: `/about/`).
+The group's rules (checked 21 December 2026): no spam, and no direct advertising or soliciting business. Informative, community-specific content may include a link to your own site, and unsure posters should message the moderators. So this post leads with findings landlords can use, says plainly that the site is yours, and has one link. Message the moderators first and wait for their answer.
 
-> **Title:** I built a free tool that finds the cheapest route to EPC C from your actual certificate. What's missing?
+> **Message to the moderators:** Hi, I'd like to post some findings on how many rentals below EPC C can get there within the £10k cap, from 1.1 million public EPCs. It would include one link to the full numbers on my own site, which is free with no sign-up. Is that OK under rules 4 and 5? Happy to change it or leave the link out.
+
+> **Title:** I analysed 1.1 million EPCs: about half of rentals below C can likely get there within the £10k cap
 >
-> I'm not a landlord, I'm a developer. The government's January plans say a rental rated C on today's EPC, lodged by 30 Sept 2029, counts as compliant until that EPC expires. It still needs to go through Parliament, but it's a good reason to know where your property stands.
+> I wanted to know how realistic EPC C is for ordinary rentals, so I went through 1.1 million certificates from the public register (2025–26). For 20,000 private rentals below C, I worked out the cheapest mix of their own EPC's recommendations that's likely to reach it.
 >
-> Your EPC lists upgrades, but not which mix is cheapest. So I built a planner that reads your existing certificate, tries every combination of its recommendations, and shows the cheapest one with at least an 80% chance of a new assessment giving C.
+> **What I found**
 >
-> It also handles the £10k cap: a new gas boiler doesn't count towards it, and homes under £100k have a lower cap. If C costs more than the cap, it shows the best you can do within it and which exemptions may apply.
+> - 36% of private rentals are below C. The typical one is 6 points short.
+> - 53% of those can likely reach C within £10,000. Another 30% could, but only by spending more. For 17%, it's unlikely even with everything on the certificate.
+> - Terraces do best (58% within the cap), then flats (56%) and semis (51%). Bungalows (35%) and detached houses (31%) are hardest.
+> - Solar panels, solid wall insulation and floor insulation came up most in the cheapest routes.
 >
-> I checked it against 143 homes that had an EPC before and after doing the work. It was typically off by 1 point.
+> **Worth knowing before you spend**
 >
-> It's free, with no sign-up and no installer referrals: https://path-to-c.path-to-c-web.workers.dev
+> - A new gas boiler can raise your rating, but it doesn't count towards the £10,000.
+> - Two EPCs on the same unchanged home can differ. About 1 in 6 landed in a different band, so aim a few points above the line, not exactly 69.
+> - Under the government's January plans, a C on today's rating, lodged by 30 September 2029, counts until that EPC expires. That still needs to go through Parliament.
 >
-> Honest limits: it's an estimate, not an assessment, so talk to an assessor before you spend. If you try it on one of yours, does the plan look right? What would make it more useful?
+> The costs are the EPCs' own estimates, so real quotes will differ, and it's a big sample rather than every home.
+>
+> Full numbers and method are on my own site (free, no sign-up): https://path-to-c.path-to-c-web.workers.dev/insights/
+>
+> Does this match what you're seeing with yours? I'm curious what people have been quoted.
 
 **Setting up the Reddit account** (done by the owner; Reddit doesn't let Claude in):
 
