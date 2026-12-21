@@ -23,7 +23,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 
 | Area | Status |
 |---|---|
-| Live site (Cloudflare Workers, free plan) | ✅ Deployed; smoke test passing (12 pages, the sitemap without the `noindex` plan page, the API and a real lookup) |
+| Live site (Cloudflare Workers, free plan) | ✅ Deployed; smoke test passing (12 pages, the sitemap without the `noindex` plan page, the API, a real lookup, and the usage and feedback counts) |
 | Live EPC lookup | ✅ Token stored as a Worker secret |
 | GitHub repo, CI (web and pipeline jobs), Dependabot | ✅ |
 | Tests | ✅ 384 Vitest, 82 Playwright (desktop and mobile, axe WCAG 2.1 AA), 50 pytest |
@@ -135,5 +135,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
   - Made ready-to-post images for LinkedIn (`docs/launch/`), each with alt text. The phone screenshot showed two awkward line breaks on the live site ("short of / C", "£3,510– / £5,120"); headings and notice headlines now use `text-wrap: balance`, and the summary keeps its cost range on one line.
   - Page views from crawlers, Lighthouse and headless browsers aren't counted, so test runs don't inflate the launch numbers.
   - Checked the live counter with one real browser journey (home, search, plan), so **21 December's counts include one test visit by Claude**.
-  - Added "Was this plan useful?" Yes / No buttons to each plan, counted anonymously. A No swaps the Ko-fi tip for a link to report what was wrong.
+  - Added "Was this plan useful?" Yes / No buttons to each plan, counted anonymously. A No swaps the Ko-fi tip for a link to report what was wrong. The answers are read with `npm run stats`, like the other counts.
+  - The smoke test now also checks the feedback route (8 checks). Run it about 20 seconds after a deploy: a check that ran within seconds hit the previous version.
+  - Live version `5b37339c` is the web code of `main` at 2291067; CI green; smoke 8/8.
   - Refreshed the README screenshots from the live site, and corrected a stale README line: detached houses (31%), not bungalows (35%), are the hardest type to bring to C within the cap (DATA_REPORT §6).

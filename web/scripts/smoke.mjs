@@ -116,9 +116,14 @@ await check("usage counter", async () => {
   assert(beacon.status === 204, `page-view beacon → ${beacon.status}`);
   const junk = await api("/api/visit", { method: "POST", body: "not json" });
   assert(junk.status === 400, `malformed beacon → ${junk.status}`);
+  const feedback = await api("/api/feedback", {
+    method: "POST",
+    body: JSON.stringify({ answer: "yes", plan: "example" }),
+  });
+  assert(feedback.status === 204, `plan feedback → ${feedback.status}`);
   const stats = await api("/api/stats");
   assert(stats.status === 401, `stats without a token → ${stats.status}`);
-  return "beacon 204, malformed 400, stats locked";
+  return "beacons 204, malformed 400, stats locked";
 });
 
 for (const r of results) {
