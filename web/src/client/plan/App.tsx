@@ -151,8 +151,8 @@ export function App() {
     <div class="stack stack--lg">
       {load.example ? (
         <div class="notice notice--accent no-print">
-          <strong>This is an example plan for a fictitious house.</strong>
-          Try ticking measures as done, ruling some out or entering quotes to see the plan change.{" "}
+          <strong>An example plan for a fictitious house.</strong>
+          Tick measures as done, rule some out or add quotes to see it change.{" "}
           <a href="/">Find your own EPC</a>.
         </div>
       ) : null}
