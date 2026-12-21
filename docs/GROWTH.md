@@ -238,6 +238,33 @@ Submitted through <https://www.property118.com/readers-questions-2/>; no account
 >
 > What I'd really like to know is what the data can't show me. If you've done upgrades and had a new EPC since, did you get the points you were promised? Was anyone's result far off, in either direction?
 
+### Press pitch: landlord news sites
+
+Landlord news sites run data stories often, and an article links back to its source. **Landlord Today** takes story ideas at press@landlordtoday.co.uk; **LandlordZONE's** newsroom uses the form at <https://www.landlordzone.co.uk/contact>. (LandlordZONE's *forum* is off limits: it bans promoting your own product.)
+
+> **Subject:** EPC data story: about half of below-C rentals can reach C within the £10,000 cap
+>
+> Hello,
+>
+> I've analysed 1.1 million EPCs from the government's register to see how realistic EPC C is for rentals:
+>
+> - 36% of private rentals are below band C.
+> - Of those, 53% can probably reach C within the £10,000 cost cap. Another 30% probably could, but only by spending more. 17% are unlikely to, even with every measure on their certificate.
+> - Terraced houses do best (58% within the cap) and detached houses worst (31%).
+> - About 1 in 6 homes that were assessed twice, with nothing recorded as changed, landed in a different band.
+> - In 252 homes where solar panels were the only recorded change, the rating rose by a typical 14 points, against 6 on the certificate.
+>
+> It's a large sample of certificates lodged in 2025 and 2026, not every home, and the costs are the certificates' own estimates. The full numbers, method and caveats are here: https://path-to-c.path-to-c-web.workers.dev/insights/
+>
+> I'm an independent developer in Bristol, and I also made the free planner on that site. It has no sign-up and no installer commissions. You're welcome to use the figures with a link to the source, and I'm happy to answer questions.
+>
+> Best wishes,
+
+### Other places, checked 21 December 2026
+
+- **OpenRent Community** (landlords and tenants): genuinely useful posts are fine, and links aren't banned. It needs an account. Best used by answering EPC questions.
+- **Hacker News, "Show HN"** (developers): free tools without a sign-up are welcome, and it's good for a CV. Post it only after doing the WALKTHROUGH.md changes, because readers ask the author detailed technical questions, and say openly that it was built with an AI coding agent.
+
 ### Facebook group reply (to "how do I get to C cheaply?" threads)
 
 > One thing worth knowing: under the government's January plans for 2030 (still to go through Parliament), if your EPC shows C on today's rating and was lodged before 1 Oct 2029, you'd be compliant until it expires. So it's worth getting there before the cut-off. Your existing EPC already lists the rating after each recommended step. I made a free tool that works out the cheapest combination from those figures, if it helps: https://path-to-c.path-to-c-web.workers.dev (no sign-up).
