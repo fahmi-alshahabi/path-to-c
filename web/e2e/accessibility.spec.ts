@@ -30,6 +30,30 @@ for (const path of PAGES) {
   });
 }
 
+test("no WCAG 2.1 AA violations in a long list of search results with its filter", async ({
+  page,
+}) => {
+  const results = Array.from({ length: 20 }, (_, i) => ({
+    certificateNumber: `1000-2000-3000-4000-${5000 + i}`,
+    address: `Flat ${i + 1}, Park House, Bristol`,
+    band: i % 2 ? "D" : "E",
+    lodgedOn: "2024-03-14",
+  }));
+  await page.route("**/api/epc/search?**", (route) =>
+    route.fulfill({ json: { postcode: "BS0 0XX", results } }),
+  );
+  await page.goto("/?postcode=BS0%200XX");
+  await page.getByLabel("Filter by number or street").fill("flat 1");
+  await expect(page.getByText(/Showing \d+ of 20 addresses/)).toBeVisible();
+  const axe = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  const summary = axe.violations.map(
+    (v) => `${v.id} (${v.impact}): ${v.nodes.length} node(s) – ${v.help}`,
+  );
+  expect(summary, summary.join("\n")).toEqual([]);
+});
+
 test("keyboard users can skip to the main content", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");

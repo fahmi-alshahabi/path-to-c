@@ -27,6 +27,41 @@ test.describe("postcode search", () => {
     await expect(page.getByRole("link", { name: /12 Example Terrace/ })).toBeInViewport();
   });
 
+  test("narrows a long list of addresses with a filter", async ({ page }) => {
+    const results = Array.from({ length: 30 }, (_, i) => ({
+      certificateNumber: `1000-2000-3000-4000-${5000 + i}`,
+      address: `Flat ${i + 1}, Park House, Bristol`,
+      band: "D",
+      lodgedOn: "2024-03-14",
+    }));
+    await page.route("**/api/epc/search?**", (route) =>
+      route.fulfill({ json: { postcode: "BS0 0XX", results } }),
+    );
+    await page.goto("/?postcode=BS0%200XX");
+    const filter = page.getByLabel("Filter by number or street");
+    const visible = page.locator("#search-results a.result:visible");
+    await expect(visible).toHaveCount(30);
+
+    await filter.fill("flat 12");
+    await expect(visible).toHaveCount(1);
+    await expect(visible).toContainText("Flat 12, Park House");
+    await expect(page.getByText("Showing 1 of 30 addresses.")).toBeVisible();
+
+    await filter.fill("flat 99");
+    await expect(visible).toHaveCount(0);
+    await expect(page.getByText("No addresses match")).toBeVisible();
+
+    await filter.fill("");
+    await expect(visible).toHaveCount(30);
+  });
+
+  test("keeps short lists simple, with no filter", async ({ page }) => {
+    await mockApi(page);
+    await page.goto("/?postcode=BS0%200XX");
+    await expect(page.getByText("2 properties with an EPC at BS0 0XX")).toBeVisible();
+    await expect(page.getByLabel("Filter by number or street")).toHaveCount(0);
+  });
+
   test("rejects an invalid postcode accessibly", async ({ page }) => {
     await page.goto("/");
     const input = page.getByLabel("Your rental's postcode");

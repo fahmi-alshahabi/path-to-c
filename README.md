@@ -100,7 +100,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\dev.ps1
 
 Then open <http://127.0.0.1:8787/plan/?example=terrace>. For live postcode lookups, save a GOV.UK EPC API token in `.secrets/epc_api_token.txt`, which is git-ignored.
 
-## Tests (376 automated)
+## Tests (400 automated)
 
 Run the web suites with:
 
@@ -114,12 +114,12 @@ Run the pipeline suite with:
 cd pipeline; pytest -q
 ```
 
-- **262 Vitest tests:**
+- **278 Vitest tests:**
   - domain logic, checked against the government's own sample certificates;
   - the optimiser, compared with brute force on 300 random cases (fast-check), plus a property test that the out-of-order correction never overshoots the certificate's own path;
   - the Worker: validation, error mapping, rate limiting, and a test that no full postcode or token is ever logged;
   - every page: CSP compliance, encoding and metadata. The generated guide pages must match the data they were built from, and every page that quotes the backtest must match `evidence.json`.
-- **64 Playwright tests** on desktop and mobile: search, planner, quotes, errors, print, small screens under a wide-font stress test, results and plan summary in view on a phone, and **axe WCAG 2.1 AA** checks on 12 pages.
+- **72 Playwright tests** on desktop and mobile: search, planner, quotes, errors, print, small screens under a wide-font stress test, results, plan summary and tables in view on a phone, and **axe WCAG 2.1 AA** checks on 12 pages and on a long, filtered results list.
 - **50 pytest tests:** cross-language contract tests ensuring Python reads certificates exactly as the web app does, solar PV parsing, before/after pair detection, and the guide aggregates.
 - **Post-deploy smoke test:** `node web/scripts/smoke.mjs <url>`.
 - **Model backtest:** `web/scripts/backtest.ts` scores the production planner against 587 real before/after EPCs ([data report §5](docs/DATA_REPORT.md#5-backtest-does-the-planner-predict-the-next-epc)).

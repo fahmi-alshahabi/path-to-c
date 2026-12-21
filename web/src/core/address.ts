@@ -16,6 +16,27 @@ function titleCaseIfShouting(part: string): string {
     .join("");
 }
 
+const WORD_BREAK = /[\s,/-]+/;
+
+/**
+ * Whether an address matches what someone typed to narrow a long list. Every word typed must
+ * start a word of the address, and numbers must match whole: "12" finds "Flat 12" and "12A",
+ * not "Flat 120" or "112".
+ */
+export function addressMatches(address: string, query: string): boolean {
+  const words = address.toLowerCase().split(WORD_BREAK).filter(Boolean);
+  const tokens = query.toLowerCase().split(WORD_BREAK).filter(Boolean);
+  return tokens.every((token) =>
+    /^\d+$/.test(token)
+      ? words.some(
+          (w) =>
+            w === token ||
+            (w.length === token.length + 1 && /^\d+[a-z]$/.test(w) && w.startsWith(token)),
+        )
+      : words.some((w) => w.startsWith(token)),
+  );
+}
+
 export function formatAddressParts(parts: ReadonlyArray<string | null | undefined>): string {
   const clean = parts
     // Register lines sometimes carry their own commas ("3," or "3, Effingham Road"). We add

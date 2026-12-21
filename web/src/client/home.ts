@@ -1,4 +1,5 @@
 import "./site";
+import { addressMatches } from "../core/address";
 import { isBand } from "../core/bands";
 import { normalisePostcode } from "../core/postcode";
 import { ApiError, type SearchHit, searchPostcode } from "./api";
@@ -48,9 +49,57 @@ function link(text: string, href: string): HTMLAnchorElement {
   return a;
 }
 
+/** Lists this long get a filter box: blocks of flats can have dozens of certificates. */
+const FILTER_FROM = 12;
+
+function removeFilter(): void {
+  document.querySelector("#result-filter-field")?.remove();
+}
+
+function addFilter(list: HTMLUListElement, total: number): void {
+  const field = document.createElement("div");
+  field.className = "field result-filter";
+  field.id = "result-filter-field";
+
+  const label = document.createElement("label");
+  label.className = "label";
+  label.htmlFor = "result-filter";
+  label.textContent = "Filter by number or street";
+
+  const input = document.createElement("input");
+  input.className = "input";
+  input.id = "result-filter";
+  input.type = "search";
+  input.autocomplete = "off";
+  input.setAttribute("aria-controls", "search-results");
+  input.setAttribute("aria-describedby", "result-filter-count");
+
+  const count = document.createElement("p");
+  count.className = "hint";
+  count.id = "result-filter-count";
+  count.setAttribute("aria-live", "polite");
+
+  input.addEventListener("input", () => {
+    let shown = 0;
+    for (const li of list.querySelectorAll<HTMLLIElement>("li[data-address]")) {
+      const match = addressMatches(li.dataset.address ?? "", input.value);
+      li.hidden = !match;
+      if (match) shown += 1;
+    }
+    if (input.value.trim() === "") count.textContent = "";
+    else if (shown === 0)
+      count.textContent = `No addresses match. Clear the filter to see all ${total}.`;
+    else count.textContent = `Showing ${shown} of ${total} addresses.`;
+  });
+
+  field.append(label, input, count);
+  list.before(field);
+}
+
 function renderResults(hits: SearchHit[], postcode: string): void {
   if (!resultsEl) return;
   resultsEl.replaceChildren();
+  removeFilter();
   if (hits.length === 0) {
     resultsEl.hidden = true;
     const p = paragraph(
@@ -67,6 +116,7 @@ function renderResults(hits: SearchHit[], postcode: string): void {
   ]);
   for (const hit of hits) {
     const li = document.createElement("li");
+    li.dataset.address = hit.address;
     const a = document.createElement("a");
     a.className = "result";
     a.href = `/plan/?cert=${encodeURIComponent(hit.certificateNumber)}`;
@@ -98,6 +148,7 @@ function renderResults(hits: SearchHit[], postcode: string): void {
   );
   resultsEl.append(notice);
   resultsEl.hidden = false;
+  if (hits.length >= FILTER_FROM) addFilter(resultsEl, hits.length);
 }
 
 async function search(raw: string): Promise<void> {
@@ -113,6 +164,7 @@ async function search(raw: string): Promise<void> {
   controller = new AbortController();
   if (button) button.disabled = true;
   if (resultsEl) resultsEl.hidden = true;
+  removeFilter();
   setStatus([paragraph("Searching the EPC register…")]);
 
   const url = new URL(window.location.href);
