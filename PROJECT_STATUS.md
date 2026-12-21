@@ -123,4 +123,6 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
   - Added a filter box for long address lists (blocks of flats).
   - Ran Lighthouse on six live pages (all 100s on the content pages). It showed the sitemap listed the `noindex` plan page, which Search Console reports as an error; the sitemap now skips any `noindex` page (`web/scripts/sitemap.ts`), and the smoke test checks it.
   - Copy fixes: a locked-in C showed its expiry as a raw ISO date, and a home 1 point short read "1 SAP points"; a sweep test now checks every status message for both. Expired certificates are marked in the address list.
+  - Home FAQ gained three questions (free and the catch, Scotland and NI, old EPCs); the methodology page explains how a plan is judged against the cap.
+  - The plan's next steps named a GOV.UK service that now redirects ("Find energy grants for your home" is now "Get Home Energy Advice"). They now link to it, to the Boiler Upgrade Scheme and to "Get a new energy certificate". All 10 external links on the site returned 200 on 2026-12-21.
   - Refreshed the README screenshots from the live site, and corrected a stale README line: detached houses (31%), not bungalows (35%), are the hardest type to bring to C within the cap (DATA_REPORT §6).
