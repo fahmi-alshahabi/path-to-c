@@ -1,7 +1,7 @@
 # PROJECT_STATUS: Path to C
 
 > Living handover file. Read this first when resuming, and update it at every milestone.
-> Last updated: 2026-12-21 (session 3: redesign, usage counts, plan feedback)
+> Last updated: 2026-12-23 (session 3: gas boiler guide live, Property118 article published)
 
 ## One-line summary
 
@@ -23,15 +23,15 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 
 | Area | Status |
 |---|---|
-| Live site (Cloudflare Workers, free plan) | ✅ Deployed; smoke test passing (12 pages, the sitemap without the `noindex` plan page, the API, a real lookup, and the usage and feedback counts) |
+| Live site (Cloudflare Workers, free plan) | ✅ Deployed; smoke test passing (13 pages, the sitemap without the `noindex` plan page, the API, a real lookup, and the usage and feedback counts) |
 | Live EPC lookup | ✅ Token stored as a Worker secret |
 | GitHub repo, CI (web and pipeline jobs), Dependabot | ✅ |
-| Tests | ✅ 410 Vitest, 87 Playwright (desktop and mobile, axe WCAG 2.1 AA), 50 pytest |
+| Tests | ✅ 432 Vitest, 91 Playwright (desktop and mobile, axe WCAG 2.1 AA), 62 pytest |
 | Data study (1.1M certificates) | ✅ docs/DATA_REPORT.md, /insights/ page |
 | **Model backtest** (587 real before/after EPCs) | ✅ In-order median error 1 point; 94% inside the 90% range; Brier 0.096 against 0.195 (DATA_REPORT §5) |
 | **Out-of-order correction** | ✅ 0.25 × measured slope, chosen by backtest (ADR-011) |
 | **Solar PV evidence** | ✅ Median +14 points real against +6 on the certificate; shown on PV lines (the model is unchanged on purpose) |
-| **Guides** (6 property types) and `sitemap.xml` | ✅ Generated from the study by `web/scripts/build-guides.ts`; a test guards drift |
+| **Guides** (6 property types, and homes with a gas boiler) and `sitemap.xml` | ✅ Generated from the study by `web/scripts/build-guides.ts`; tests guard drift |
 | **Google Search Console** | ✅ Verified (HTML tag in `web/index.html`), sitemap submitted, live test passes. "Request indexing" pending (daily quota) |
 | **Link previews** | ✅ Branded 1200×630 images per page type (`web/public/og/`, made by `web/scripts/og-images.mjs` from the study data). A build step adds og:image, og:url and Twitter card tags to every page (`web/scripts/social-meta.ts`). |
 | **LinkedIn share links** | ✅ LinkedIn can't fetch `*.workers.dev`, so share pages are served from GitHub Pages (<https://fahmi-alshahabi.github.io/path-to-c/>; `gh-pages` branch, `scripts/publish-share-pages.ps1`). They were checked in LinkedIn's Post Inspector: full preview, no warnings. **Use these links on LinkedIn** (GROWTH.md). |
@@ -43,7 +43,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 | **Design** (ADR-014, ADR-015) | ✅ Calm, light and precise: the real plan as the hero, one deep green, Inter (self-hosted), soft surfaces instead of borders, grey elevations with only the relevant home in green, postcode search in every header, a running total beside the measures, a link to each official certificate on GOV.UK, build-time charts, and matching logo, link previews and post images |
 | **Usage counts** (ADR-013) | ✅ Cookie-free daily counts in a SQLite Durable Object: page views by page, where visitors came from (LinkedIn, share pages, Reddit, search engines), example-plan views, searches, empty searches, plans, errors, and Yes/No answers to "Was this plan useful?". No identifiers; honours Global Privacy Control and Do Not Track; explained on the privacy page. Read them with `npm run stats` in `web/` (token in `.secrets/stats_token.txt`, Worker secret `STATS_TOKEN`) |
 | **Post images** | ✅ `docs/launch/`: two 1080×1350 images (the live example plan on a phone; "Did homes reach C as often as the planner said?" from the backtest), with alt text in `docs/launch/README.md`. Made by `web/scripts/post-images.mjs` from the live site and the study's results |
-| Docs | ✅ README, ARCHITECTURE, DECISIONS (12 ADRs), REGULATIONS, DATA_REPORT, DEPLOYMENT, MAINTENANCE, GROWTH, INTERVIEW_GUIDE, WALKTHROUGH, CV |
+| Docs | ✅ README, ARCHITECTURE, DECISIONS (15 ADRs), REGULATIONS, DATA_REPORT, DEPLOYMENT, MAINTENANCE, GROWTH, INTERVIEW_GUIDE, WALKTHROUGH, CV |
 | Public repo | ✅ Public since 2026-12-20, with the live site as its homepage and topics set |
 
 ## Environment
@@ -59,10 +59,10 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 
 ## Remaining work (prioritised)
 
-1. **Owner:** post the launch drafts in [docs/GROWTH.md](docs/GROWTH.md): LinkedIn, then r/uklandlords. Then post the new "I tested my planner against reality" data post, the strongest CV story.
+1. **Launch, in progress.** Published on Property118 (22 December). Waiting on r/uklandlords' moderators, on Property118's editors (may the planner be named, and can they add the owner's four comment replies?), and on Landlord Today and LandlordZONE. LinkedIn is optional; the drafts are in [docs/GROWTH.md](docs/GROWTH.md).
 2. ~~Google Search Console~~ Done 2026-12-20: verified (HTML tag on the home page) and sitemap submitted; Google's live test says "Page can be indexed".
-   - **Follow-up, any later day:** in Search Console's URL Inspection, click "Request indexing" for `/`, `/guides/` and the new `/about/`. The first try hit Google's daily quota; a retry on 2026-12-21 couldn't run because Claude in Chrome wasn't connected.
-   - Check that the Sitemaps status changes from "Couldn't fetch" (normal right after submitting) to "Success". The sitemap changed on 2026-12-21: it now lists 15 pages, adding `/about/` and dropping the `noindex` plan page. Google re-reads it on its own, but you can resubmit it from the same screen.
+   - **Follow-up, any later day:** in Search Console's URL Inspection, click "Request indexing" for the new `/guides/gas-boiler/`, then `/guides/` and `/about/` (the home page is indexed). The first try hit Google's daily quota; a retry on 2026-12-21 couldn't run because Claude in Chrome wasn't connected.
+   - Check that the Sitemaps status changes from "Couldn't fetch" (normal right after submitting) to "Success". The sitemap lists 16 pages since 2026-12-23, when the gas boiler guide was added. Google re-reads it on its own, but you can resubmit it from the same screen.
    - Optional: import the site into Bing Webmaster Tools.
 3. ~~Create the Ko-fi page~~ Done 2026-12-20. Tips are live. Share the page in posts where it fits, and add a profile picture or cover on Ko-fi if you like.
 4. **Owner:** do the two guided changes in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md), so the CV claims include hands-on work.
@@ -151,6 +151,12 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
   - Checked other places to post (GROWTH.md, "Other places"). With the owner's go-ahead, Claude sent the data story as a press pitch on 21 December: by email from the owner's Gmail to Landlord Today, and through LandlordZONE's contact form to its newsroom. Gmail shows it sent with no bounce, and LandlordZONE confirmed receipt. Replies come to the owner's inbox.
   - **Property118 published the article** on 22 December: <https://www.property118.com/do-epc-upgrades-really-add-the-points-they-promise/>. The README, insights page and About page link to it. By the morning of 23 December it had four comments, one asking for the planner's name. Their rules don't allow that, so with the owner's go-ahead Claude emailed the editors on 23 December to ask. Claude can't post the four comment replies, because **Property118's terms ban automated use, including sending comments**. The owner chose to ask the editors to add them, so a second email went the same day; their answer comes to the inbox the editors already write to. Claude only read those terms on 23 December, after submitting the article through their form on 21 December. GROWTH.md has the details and a profile bio (a website is allowed there). The visit counter now recognises Property118, Landlord Today and LandlordZONE.
   - **Rules page updated for the government's two responses of 16 December 2026 on new-style EPCs** (the 20 December check missed them). It now covers the launch in the second half of 2027, today's rating staying on EPCs until at least 2030, no C for heating in a home heated only by gas, smart readiness as the other option, and wider EPC requirements (HMO rooms, short-term lets, listed buildings). REGULATIONS.md has the sources. The planner's messages, methodology page and home FAQ match.
-  - New study figure: of 116,934 private rentals with a mains gas boiler, **67.4%** are at C or above on today's rating (`gas_boiler_rentals` in `data/study/study-summary.json`). It answers a reader's question on Property118, and appears on the rules page and home FAQ. A test keeps the pages and the study in step, and another ties the rules page's check date to the planner's. Rerunning the study left every other published figure unchanged.
+  - New study figure: of 116,923 private rentals with a mains gas boiler (first published as 116,934, corrected the same day), **67.4%** are at C or above on today's rating (`gas_boiler_rentals` in `data/study/study-summary.json`). It answers a reader's question on Property118, and appears on the rules page and home FAQ. A test keeps the pages and the study in step, and another ties the rules page's check date to the planner's. Rerunning the study left every other published figure unchanged.
   - Press: no reply yet from Landlord Today or LandlordZONE (checked 23 December).
   - Live version `015f817b` is the web code of `main` at 750889e; CI green; smoke 8/8. The rules page, home FAQ, Property118 links and privacy page were checked on the live site.
+  - **New guide: "Can a rental with a gas boiler reach EPC C?"** at `/guides/gas-boiler/` (owner: "Yes, build it"). It answers a question a Property118 reader raised, is aimed at Google searches, and uses the study's own figures: 67% of gas-heated rentals are at C already, 59% of the rest have a likely route within the cap, and 93% of those plans keep the boiler (DATA_REPORT §7). The government's own example of a gas-heated home that meets the 2030 standard is on the page and in REGULATIONS.md.
+    - New data step `pathtoc.gas_boilers` and `data/study/gas-boilers.json`. Every other published figure stayed the same when the study and simulation were rerun.
+    - The count of rentals with a mains gas boiler was corrected (116,934 to 116,923): 11 homes had an electric boiler beside gas warm air.
+    - The labels under the insights page's chart now line up with the bar. The tables with bars, there and in the new guide, have row headings for screen readers, and the axe checks now include that rule.
+    - Search traffic takes weeks to show. Check Search Console → Performance for "gas boiler" queries from mid-January.
+  - Live version `6bee56e1` is the web code of `main` at df9b6e0; CI green; smoke 8/8; Lighthouse (mobile) 100 in all four on the new guide. Share pages republished.
