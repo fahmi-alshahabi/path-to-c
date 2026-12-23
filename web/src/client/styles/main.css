@@ -1296,13 +1296,14 @@
     text-align: left;
     vertical-align: top;
   }
-  th {
+  thead th {
     color: var(--muted);
     font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.35;
     vertical-align: bottom;
   }
+  tbody th,
   tbody td:first-child {
     color: var(--ink);
     font-weight: 500;
@@ -1371,6 +1372,7 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
+  .bars tbody th,
   .bars td {
     vertical-align: middle;
   }

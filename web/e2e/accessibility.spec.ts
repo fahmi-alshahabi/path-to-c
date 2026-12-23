@@ -17,11 +17,15 @@ const PAGES = [
   "/data-licence/",
 ];
 
+/** Off by default in axe, but Lighthouse reports it: every table cell needs a row or column heading. */
+const TABLE_HEADINGS = { rules: { "td-has-header": { enabled: true } } };
+
 for (const path of PAGES) {
   test(`no WCAG 2.1 AA violations on ${path}`, async ({ page }) => {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
     const results = await new AxeBuilder({ page })
+      .options(TABLE_HEADINGS)
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
     const summary = results.violations.map(

@@ -101,7 +101,7 @@ export function barTable(
     .map(({ name, share, also = [] }) => {
       const cells = [pct(share), ...also].map((c) => `<td class="num">${c}</td>`).join("");
       const bar = `<td class="bars__track"><!-- bar:${Math.round(share * 100)} --></td>`;
-      return `                <tr><td>${escapeHtml(name)}</td>${bar}${cells}</tr>`;
+      return `                <tr><th scope="row">${escapeHtml(name)}</th>${bar}${cells}</tr>`;
     })
     .join("\n");
   return `          <section class="table-wrap" tabindex="0" aria-label="${escapeHtml(label)}">

@@ -147,7 +147,7 @@ export function renderGasGuide(profile: GasBoilerProfile, sim: GasBoilerSimulati
 ${figure(atC, "of rentals with a gas boiler are already at C or above", `Against ${pct(profile.otherHeating.cOrAboveShare)} of rentals heated another way.`)}
 ${figure(pct(sim.shareWithinCap), `of the rest can likely reach C within the ${cap} cap`, "At least an 80% chance, at the EPCs' own indicative prices.")}
 ${figure(pct(sim.sharePlansKeepingBoiler), "of the cheapest plans leave the boiler alone", "They use insulation, solar panels or better controls instead.")}
-${figure(`${profile.medianPointsShort} points`, "is the typical gap for those below C", `${pct(profile.nearlyThereShare)} are within 5 points of band C.`)}
+${figure(`${profile.medianPointsShort} points`, "is the typical gap for those below C", `${pct(profile.nearlyThereShare)} are within 5 points.`)}
         </dl>
       </div>
       <div class="container article">
