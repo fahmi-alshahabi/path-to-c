@@ -61,7 +61,7 @@ Tips usually convert worse than a paid product, but they cost nothing to build a
 
 1. **Data posts on LinkedIn, weekly, about 20 minutes each.** Each one shares a real number from the study ("X% of private rentals below C could reach it within the cap"), a chart or screenshot, and the link. This also builds your profile with UK employers.
 2. **r/uklandlords and r/HousingUK.** Post value first: the insight, how it was worked out, and a request for feedback. Read each subreddit's self-promotion rules first.
-3. **Property118 forum and landlord Facebook groups.** These are the same people, slightly older. Answer existing "how do I get to EPC C?" threads with a genuinely useful reply and the link.
+3. **Property118 and landlord Facebook groups.** These are the same people, slightly older. Answer existing "how do I get to EPC C?" threads with a genuinely useful reply. In Facebook groups that allow it, add the link. On Property118, leave the link out of comments (their rules ban it) and put it in your profile bio, which they allow.
 4. **SEO.** The rules page targets "EPC C 2030 rules", "EPC C by 2029" and "does a new boiler count towards the £10,000 cap". Six **property-type guides** are live at `/guides/` (terraced, semi-detached, detached, flat, maisonette, bungalow), each with its own numbers by construction era. They are generated from the study by `web/scripts/build-guides.ts`. The build emits `sitemap.xml`, and `robots.txt` points to it.
    ✅ **Google Search Console, done 20 December 2026.** It is a URL-prefix property, verified with an HTML tag on the home page; don't remove that tag. The sitemap is submitted, and Google's live test says "Page can be indexed".
    - Follow-up: the first "Request indexing" hit Google's daily quota, so request indexing for `/` and `/guides/` from the URL Inspection bar on another day.
@@ -207,7 +207,13 @@ The group's rules (checked 21 December 2026): no spam, and no direct advertising
 
 ### Property118, readers' article
 
-**Published 22 December 2026:** <https://www.property118.com/do-epc-upgrades-really-add-the-points-they-promise/>. Replying to comments needs a free account, and the same rule applies there: no links to, or contact details for, a site you have an interest in, unless the editors agree.
+**Published 22 December 2026:** <https://www.property118.com/do-epc-upgrades-really-add-the-points-they-promise/>. Replying to comments needs a free account.
+
+- **The owner uses the site by hand; Claude doesn't.** Their [terms](https://app.termly.io/policy-viewer/policy.html?policyUUID=3de8926e-8e2e-4337-a36c-91a3e82dd138) ban automated use, including sending comments. Claude drafts the replies, and the owner pastes them in. (Claude submitted the article through their form on 21 December, at the owner's request, before reading those terms.) Email to the editors is fine.
+- **Naming the planner in comments:** not allowed unless the editors agree. On 23 December, with the owner's go-ahead, Claude emailed them from the owner's Gmail to ask, because a reader wanted the name.
+- **Profile bio:** their [membership page](https://www.property118.com/create-free-membership/) says a bio can promote your business and include a website, so the link belongs there. `npm run stats` counts visits from the site as "property118".
+
+> **Bio:** Software developer and data scientist. I run Path to C, a free tool for landlords in England and Wales. It reads your property's EPC and finds the cheapest upgrades likely to get it to band C: https://path-to-c.path-to-c-web.workers.dev
 
 Submitted through <https://www.property118.com/readers-questions-2/>; no account needed, and editors review it within two working days. Their rules ban links to, and contact details for, any site you have an interest in, so it declares the interest without a link or a name. It answers a question asked in their April 2026 thread on the cost of EPC C (68 comments).
 
@@ -266,6 +272,8 @@ Landlord news sites run data stories often, and an article links back to its sou
 > Fahmi Alshahabi
 
 ### Other places, checked 21 December 2026
+
+**Before Claude uses any site for you, it should read that site's terms on automated use.** Reddit blocks Claude and Property118's terms ban it, so you post on both yourself.
 
 - **OpenRent Community** (landlords and tenants): genuinely useful posts are fine, and links aren't banned. It needs an account. Best used by answering EPC questions.
 - **Hacker News, "Show HN"** (developers): free tools without a sign-up are welcome, and it's good for a CV. Post it only after doing the WALKTHROUGH.md changes, because readers ask the author detailed technical questions, and say openly that it was built with an AI coding agent.

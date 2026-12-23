@@ -119,7 +119,7 @@ Over-promising is the costly error in a compliance tool, so the unbiased setting
 
 **Decision.** Count events as plain numbers per UTC day in one SQLite-backed Durable Object (`UsageCounter`, `web/src/worker/counter.ts`). A Durable Object deploys with the Worker under the existing login and is included in the free plan.
 - The Worker counts what it already sees: `search`, `search:empty`, `plan` and `error:<status>` for the EPC API.
-- Each page sends one `navigator.sendBeacon` to `/api/visit` with its page key and the referring site's host name. The Worker reduces the host to a coarse label (`linkedin`, `reddit`, `share-page`, `google`, `other`, `direct`) before counting. A click within the site sends no source.
+- Each page sends one `navigator.sendBeacon` to `/api/visit` with its page key and the referring site's host name. The Worker reduces the host to a coarse label (such as `linkedin`, `reddit`, `property118`, `share-page`, `google`, `other` or `direct`) before counting. A click within the site sends no source.
 - Event names come only from fixed patterns (`web/src/worker/usage.ts`), so no postcode, address, certificate number, IP address or identifier can enter a count.
 - At the end of each plan, "Was this plan useful?" (Yes / No) is counted as `useful:yes` or `useful:no`, with the example plan kept apart (`/api/feedback`). After a No, a link to report what was wrong replaces the tip.
 - Counting runs in `waitUntil` after the response, and a failure is only logged.

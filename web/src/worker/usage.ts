@@ -34,6 +34,9 @@ const SOURCES: ReadonlyArray<readonly [RegExp, string]> = [
   [/(?:^|\.)bing\.com$/, "bing"],
   [/(?:^|\.)duckduckgo\.com$/, "duckduckgo"],
   [/(?:^|\.)ko-fi\.com$/, "ko-fi"],
+  [/(?:^|\.)property118\.com$/, "property118"],
+  [/(?:^|\.)landlordtoday\.co\.uk$/, "landlord-today"],
+  [/(?:^|\.)landlordzone\.co\.uk$/, "landlordzone"],
   [/(?:^|\.)(?:facebook\.com|x\.com|twitter\.com|bsky\.app)$|^t\.co$/, "social"],
 ];
 

@@ -104,7 +104,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\dev.ps1
 
 Then open <http://127.0.0.1:8787/plan/?example=terrace>. For live postcode lookups, save a GOV.UK EPC API token in `.secrets/epc_api_token.txt`, which is git-ignored.
 
-## Tests (551 automated)
+## Tests (555 automated)
 
 Run the web suites with:
 
@@ -118,7 +118,7 @@ Run the pipeline suite with:
 cd pipeline; pytest -q
 ```
 
-- **412 Vitest tests:**
+- **416 Vitest tests:**
   - domain logic, checked against the government's own sample certificates;
   - the optimiser, compared with brute force on 300 random cases (fast-check), plus a property test that the out-of-order correction never overshoots the certificate's own path;
   - the Worker: validation, error mapping, rate limiting, and a test that no full postcode or token is ever logged;
