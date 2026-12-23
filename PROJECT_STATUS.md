@@ -32,7 +32,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 | **Out-of-order correction** | ✅ 0.25 × measured slope, chosen by backtest (ADR-011) |
 | **Solar PV evidence** | ✅ Median +14 points real against +6 on the certificate; shown on PV lines (the model is unchanged on purpose) |
 | **Guides** (6 property types, and homes with a gas boiler) and `sitemap.xml` | ✅ Generated from the study by `web/scripts/build-guides.ts`; tests guard drift |
-| **Google Search Console** | ✅ Verified (HTML tag in `web/index.html`), sitemap submitted, live test passes. "Request indexing" pending (daily quota) |
+| **Google Search Console** | ✅ Verified (HTML tag in `web/index.html`), sitemap submitted, live test passes. Home page indexed; indexing requested for the gas boiler guide on 23 December |
 | **Link previews** | ✅ Branded 1200×630 images per page type (`web/public/og/`, made by `web/scripts/og-images.mjs` from the study data). A build step adds og:image, og:url and Twitter card tags to every page (`web/scripts/social-meta.ts`). |
 | **LinkedIn share links** | ✅ LinkedIn can't fetch `*.workers.dev`, so share pages are served from GitHub Pages (<https://fahmi-alshahabi.github.io/path-to-c/>; `gh-pages` branch, `scripts/publish-share-pages.ps1`). They were checked in LinkedIn's Post Inspector: full preview, no warnings. **Use these links on LinkedIn** (GROWTH.md). |
 | **Live robustness sweep** | ✅ 44 real certificates from 22 postcodes through the live API and the production planner: 0 problems (`web/scripts/live-sweep.ts`) |
@@ -61,7 +61,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 
 1. **Launch, in progress.** Published on Property118 (22 December). Waiting on r/uklandlords' moderators, on Property118's editors (may the planner be named, and can they add the owner's four comment replies?), and on Landlord Today and LandlordZONE. LinkedIn is optional; the drafts are in [docs/GROWTH.md](docs/GROWTH.md).
 2. ~~Google Search Console~~ Done 2026-12-20: verified (HTML tag on the home page) and sitemap submitted; Google's live test says "Page can be indexed".
-   - **Follow-up, any later day:** in Search Console's URL Inspection, click "Request indexing" for the new `/guides/gas-boiler/`, then `/guides/` and `/about/` (the home page is indexed). The first try hit Google's daily quota; a retry on 2026-12-21 couldn't run because Claude in Chrome wasn't connected.
+   - Indexing was requested for `/guides/gas-boiler/` on 23 December 2026 ("added to a priority crawl queue"). Asking again doesn't speed it up. The home page is already on Google; other pages come through the sitemap.
    - Check that the Sitemaps status changes from "Couldn't fetch" (normal right after submitting) to "Success". The sitemap lists 16 pages since 2026-12-23, when the gas boiler guide was added. Google re-reads it on its own, but you can resubmit it from the same screen.
    - Optional: import the site into Bing Webmaster Tools.
 3. ~~Create the Ko-fi page~~ Done 2026-12-20. Tips are live. Share the page in posts where it fits, and add a profile picture or cover on Ko-fi if you like.
@@ -158,5 +158,6 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
     - New data step `pathtoc.gas_boilers` and `data/study/gas-boilers.json`. Every other published figure stayed the same when the study and simulation were rerun.
     - The count of rentals with a mains gas boiler was corrected (116,934 to 116,923): 11 homes had an electric boiler beside gas warm air.
     - The labels under the insights page's chart now line up with the bar. The tables with bars, there and in the new guide, have row headings for screen readers, and the axe checks now include that rule.
+    - With the owner's go-ahead, Claude asked Google to index the page through the owner's Search Console the same day; Google confirmed the request.
     - Search traffic takes weeks to show. Check Search Console → Performance for "gas boiler" queries from mid-January.
   - Live version `6bee56e1` is the web code of `main` at df9b6e0; CI green; smoke 8/8; Lighthouse (mobile) 100 in all four on the new guide. Share pages republished.
