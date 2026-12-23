@@ -6,6 +6,7 @@
  *   node ../.cache/simulate.mjs ../data/study/rental-snapshots.json ../data/study/simulation.json
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import { MEASURES } from "../src/core/measures";
 import { buildPlan, type Route } from "../src/core/plan";
 import { type ExportedRecommendation, quantile, toSnapshot } from "./snapshot";
 
@@ -16,6 +17,8 @@ interface ExportedSnapshot {
   /** Guide grouping from the pipeline (guides.py), e.g. "terraced-house". */
   group?: string | null;
   era?: string | null;
+  /** Main heating includes a boiler on mains gas (gas_boilers.py). */
+  gasBoiler?: boolean;
   recommendations: ExportedRecommendation[];
 }
 
@@ -58,6 +61,9 @@ const measureCounts = new Map<string, number>();
 const byDwelling = new Map<string, { n: number; withinCap: number }>();
 const byGroup = new Map<string, Tally>();
 const byGroupEra = new Map<string, Tally>();
+const gasBoilers = newTally();
+/** Of the cheapest plans for homes with a gas boiler: no new main heating, and one job only. */
+const gasPlans = { keepBoiler: 0, oneMeasure: 0 };
 let started = performance.now();
 
 for (const e of exported) {
@@ -85,25 +91,37 @@ for (const e of exported) {
   if (plan.cheapest) {
     cheapestCosts.push(plan.cheapest.cost.mid);
     for (const m of cheapestMeasures) measureCounts.set(m, (measureCounts.get(m) ?? 0) + 1);
+    if (e.gasBoiler) {
+      const newHeating = cheapestMeasures.some(
+        (m) => MEASURES[m].exclusiveGroup === "main_heating",
+      );
+      if (!newHeating) gasPlans.keepBoiler += 1;
+      if (cheapestMeasures.length === 1) gasPlans.oneMeasure += 1;
+    }
   }
+  const tallies: Tally[] = e.gasBoiler ? [gasBoilers] : [];
   if (e.group) {
-    const keys: Array<[Map<string, Tally>, string]> = [[byGroup, e.group]];
-    if (e.era) keys.push([byGroupEra, `${e.group}|${e.era}`]);
-    for (const [map, key] of keys) {
-      const t = map.get(key) ?? newTally();
-      t.n += 1;
-      t.routes[plan.route] += 1;
-      t.pointsShort.push(69 - Math.round(e.sapCurrent));
-      if (plan.cheapest) {
-        t.cheapestCosts.push(plan.cheapest.cost.mid);
-        for (const m of cheapestMeasures) t.measures.set(m, (t.measures.get(m) ?? 0) + 1);
-      }
-      map.set(key, t);
+    tallies.push(tallyFor(byGroup, e.group));
+    if (e.era) tallies.push(tallyFor(byGroupEra, `${e.group}|${e.era}`));
+  }
+  for (const t of tallies) {
+    t.n += 1;
+    t.routes[plan.route] += 1;
+    t.pointsShort.push(69 - Math.round(e.sapCurrent));
+    if (plan.cheapest) {
+      t.cheapestCosts.push(plan.cheapest.cost.mid);
+      for (const m of cheapestMeasures) t.measures.set(m, (t.measures.get(m) ?? 0) + 1);
     }
   }
 }
 
-function summariseTally(t: Tally) {
+function tallyFor(map: Map<string, Tally>, key: string): Tally {
+  const tally = map.get(key) ?? newTally();
+  map.set(key, tally);
+  return tally;
+}
+
+function summariseTally(t: Tally, topMeasures = 6) {
   const costs = [...t.cheapestCosts].sort((a, b) => a - b);
   const short = [...t.pointsShort].sort((a, b) => a - b);
   return {
@@ -116,7 +134,7 @@ function summariseTally(t: Tally) {
     measuresInCheapestPlans: [...t.measures.entries()]
       .map(([measure, count]) => ({ measure, share: count / Math.max(1, costs.length) }))
       .sort((a, b) => b.share - a.share)
-      .slice(0, 6),
+      .slice(0, topMeasures),
   };
 }
 const elapsedMs = performance.now() - started;
@@ -146,6 +164,12 @@ const result = {
   byDwelling: [...byDwelling.entries()]
     .filter(([, v]) => v.n >= 50)
     .map(([dwelling, v]) => ({ dwelling, n: v.n, shareWithinCap: v.withinCap / v.n })),
+  // Homes with a mains gas boiler, for their own guide.
+  gasBoilers: {
+    ...summariseTally(gasBoilers, 8),
+    sharePlansKeepingBoiler: gasPlans.keepBoiler / Math.max(1, gasBoilers.cheapestCosts.length),
+    sharePlansWithOneMeasure: gasPlans.oneMeasure / Math.max(1, gasBoilers.cheapestCosts.length),
+  },
   // Guide groups (only published with at least 50 simulated homes).
   byGroup: [...byGroup.entries()]
     .filter(([, t]) => t.n >= 50)

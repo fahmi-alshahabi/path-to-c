@@ -10,8 +10,8 @@
   "private_rentals_current_methodology": 161499,
   "private_rentals_below_c_share": 0.36085672357104376,
   "gas_boiler_rentals": {
-    "count": 116934,
-    "share_c_or_above": 0.6743376605606581
+    "count": 116923,
+    "share_c_or_above": 0.6744011015796721
   },
   "reassessment": {
     "n_pairs": 404,

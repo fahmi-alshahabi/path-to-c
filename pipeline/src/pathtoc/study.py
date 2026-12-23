@@ -22,7 +22,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from pathtoc import guides
+from pathtoc import gas_boilers, guides
+from pathtoc.gas_boilers import has_gas_boiler
 from pathtoc.guides import dwelling_group, era
 
 FEATURES = [
@@ -207,7 +208,9 @@ def rental_snapshots(
         & (certs["n_steps"] > 0)
     ]
     pool = pool.sample(n=min(limit, len(pool)), random_state=seed)
-    by_cert = steps.groupby("certificate_number")
+    pool = pool.assign(gas_boiler=has_gas_boiler(pool["main_heating"]))
+    in_pool = steps["certificate_number"].isin(pool["certificate_number"])
+    by_cert = steps[in_pool].groupby("certificate_number")
     out: list[dict[str, Any]] = []
     for row in pool.to_dict("records"):
         recs = by_cert.get_group(row["certificate_number"]).sort_values("sequence")
@@ -218,6 +221,7 @@ def rental_snapshots(
                 "dwellingType": row["dwelling_type"],
                 "group": dwelling_group(row["dwelling_type"]),
                 "era": era(row.get("construction_age_band")),
+                "gasBoiler": bool(row["gas_boiler"]),
                 "recommendations": [_recommendation(r) for r in recs.to_dict("records")],
             }
         )
@@ -246,8 +250,7 @@ def gas_boiler_rentals(rentals: pd.DataFrame) -> dict[str, int | float | None]:
 
     Answers a common landlord question: can a home with a gas boiler reach C on today's rating?
     """
-    heating = rentals["main_heating"].fillna("").str.lower()
-    gas = rentals[heating.str.contains("boiler") & heating.str.contains("mains gas")]
+    gas = rentals[has_gas_boiler(rentals["main_heating"])]
     share = float((gas["sap_current"] >= 69).mean()) if len(gas) else None
     return {"count": len(gas), "share_c_or_above": share}
 
@@ -287,11 +290,14 @@ def run(
         "calibrated": same is not None and same.n_pairs >= MIN_PAIRS_TO_CALIBRATE,
     }
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "study-summary.json").write_text(json.dumps(summary, indent=2, default=float))
+    (out_dir / "study-summary.json").write_text(
+        json.dumps(summary, indent=2, default=float), newline="\n"
+    )
     uplifts.to_csv(out_dir / "measure-uplifts.csv", index=False)
     if slopes_path is not None:
         slopes_path.write_text(json.dumps(uplift_slopes(uplifts), indent=2) + "\n", newline="\n")
     summary["guide_groups"] = guides.run(certs, steps, out_dir / "guides-profile.json")
+    gas_boilers.run(certs, steps, out_dir / "gas-boilers.json")
     snapshots = rental_snapshots(certs, steps, snapshot_limit)
     (out_dir / "rental-snapshots.json").write_text(json.dumps(snapshots))
     summary["snapshots_exported"] = len(snapshots)

@@ -1,0 +1,223 @@
+{
+  "rentals": 116923,
+  "cOrAboveShare": 0.6744,
+  "shareOfRentals": 0.724,
+  "otherHeating": {
+    "rentals": 44576,
+    "cOrAboveShare": 0.5467
+  },
+  "otherBoilers": [
+    {
+      "fuel": "oil",
+      "rentals": 3424,
+      "cOrAboveShare": 0.1422
+    },
+    {
+      "fuel": "LPG",
+      "rentals": 788,
+      "cOrAboveShare": 0.0622
+    }
+  ],
+  "belowC": 38070,
+  "bandDShareOfBelowC": 0.9612,
+  "medianPointsShort": 4.0,
+  "nearlyThereShare": 0.6077,
+  "types": [
+    {
+      "group": "terraced-house",
+      "rentals": 47034,
+      "cOrAboveShare": 0.6409,
+      "otherHeating": {
+        "rentals": 3088,
+        "cOrAboveShare": 0.2746
+      }
+    },
+    {
+      "group": "semi-detached-house",
+      "rentals": 20077,
+      "cOrAboveShare": 0.58,
+      "otherHeating": {
+        "rentals": 2389,
+        "cOrAboveShare": 0.1976
+      }
+    },
+    {
+      "group": "detached-house",
+      "rentals": 5509,
+      "cOrAboveShare": 0.6048,
+      "otherHeating": {
+        "rentals": 2009,
+        "cOrAboveShare": 0.1887
+      }
+    },
+    {
+      "group": "flat",
+      "rentals": 36160,
+      "cOrAboveShare": 0.7894,
+      "otherHeating": {
+        "rentals": 33791,
+        "cOrAboveShare": 0.644
+      }
+    },
+    {
+      "group": "maisonette",
+      "rentals": 4629,
+      "cOrAboveShare": 0.7328,
+      "otherHeating": {
+        "rentals": 1365,
+        "cOrAboveShare": 0.359
+      }
+    },
+    {
+      "group": "bungalow",
+      "rentals": 3509,
+      "cOrAboveShare": 0.5104,
+      "otherHeating": {
+        "rentals": 1860,
+        "cOrAboveShare": 0.2231
+      }
+    }
+  ],
+  "eras": [
+    {
+      "era": "before-1900",
+      "rentals": 11478,
+      "cOrAboveShare": 0.5202
+    },
+    {
+      "era": "1900-1929",
+      "rentals": 33841,
+      "cOrAboveShare": 0.5763
+    },
+    {
+      "era": "1930-1949",
+      "rentals": 16621,
+      "cOrAboveShare": 0.566
+    },
+    {
+      "era": "1950-1975",
+      "rentals": 23851,
+      "cOrAboveShare": 0.6619
+    },
+    {
+      "era": "1976-1990",
+      "rentals": 9833,
+      "cOrAboveShare": 0.8374
+    },
+    {
+      "era": "1991-onwards",
+      "rentals": 20169,
+      "cOrAboveShare": 0.9582
+    }
+  ],
+  "recommendations": [
+    {
+      "measure": "solar_pv",
+      "shareOfBelowC": 0.7651,
+      "medianUplift": 5.0,
+      "medianCostMid": 9000.0
+    },
+    {
+      "measure": "floor_insulation",
+      "shareOfBelowC": 0.7471,
+      "medianUplift": 2.0,
+      "medianCostMid": 7500.0
+    },
+    {
+      "measure": "solid_wall_insulation",
+      "shareOfBelowC": 0.6093,
+      "medianUplift": 6.0,
+      "medianCostMid": 9250.0
+    },
+    {
+      "measure": "cavity_wall_insulation",
+      "shareOfBelowC": 0.2476,
+      "medianUplift": 4.0,
+      "medianCostMid": 1200.0
+    },
+    {
+      "measure": "heating_controls",
+      "shareOfBelowC": 0.1999,
+      "medianUplift": 1.0,
+      "medianCostMid": 235.0
+    },
+    {
+      "measure": "flat_roof_insulation",
+      "shareOfBelowC": 0.1497,
+      "medianUplift": 2.0,
+      "medianCostMid": 1050.0
+    },
+    {
+      "measure": "low_energy_lighting",
+      "shareOfBelowC": 0.1191,
+      "medianUplift": 1.0,
+      "medianCostMid": 227.5
+    },
+    {
+      "measure": "loft_insulation",
+      "shareOfBelowC": 0.1132,
+      "medianUplift": 2.0,
+      "medianCostMid": 1050.0
+    },
+    {
+      "measure": "double_glazing",
+      "shareOfBelowC": 0.0888,
+      "medianUplift": 2.0,
+      "medianCostMid": 5250.0
+    },
+    {
+      "measure": "condensing_boiler",
+      "shareOfBelowC": 0.0865,
+      "medianUplift": 4.0,
+      "medianCostMid": 2850.0
+    },
+    {
+      "measure": "draught_proofing",
+      "shareOfBelowC": 0.0699,
+      "medianUplift": 1.0,
+      "medianCostMid": 200.0
+    },
+    {
+      "measure": "hot_water_cylinder_insulation",
+      "shareOfBelowC": 0.0268,
+      "medianUplift": 1.0,
+      "medianCostMid": 30.0
+    },
+    {
+      "measure": "hot_water_cylinder_thermostat",
+      "shareOfBelowC": 0.0192,
+      "medianUplift": 2.0,
+      "medianCostMid": 155.0
+    },
+    {
+      "measure": "room_in_roof_insulation",
+      "shareOfBelowC": 0.0128,
+      "medianUplift": 4.0,
+      "medianCostMid": 1050.0
+    },
+    {
+      "measure": "solar_water_heating",
+      "shareOfBelowC": 0.0105,
+      "medianUplift": 2.0,
+      "medianCostMid": 5500.0
+    },
+    {
+      "measure": "insulated_doors",
+      "shareOfBelowC": 0.0063,
+      "medianUplift": 1.0,
+      "medianCostMid": 3150.0
+    },
+    {
+      "measure": "flue_gas_heat_recovery",
+      "shareOfBelowC": 0.0055,
+      "medianUplift": 1.0,
+      "medianCostMid": 1200.0
+    },
+    {
+      "measure": "wind_turbine",
+      "shareOfBelowC": 0.0048,
+      "medianUplift": 14.0,
+      "medianCostMid": 12500.0
+    }
+  ]
+}

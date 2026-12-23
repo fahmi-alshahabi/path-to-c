@@ -68,6 +68,28 @@ def _rating_stats(sap: pd.Series) -> dict[str, Any]:
     }
 
 
+def recommendation_stats(
+    recs: pd.DataFrame, n_below: int, min_homes: int = MIN_HOMES
+) -> list[dict[str, Any]]:
+    """Each measure recommended to the homes in ``recs`` (all below C), most common first."""
+    measures: list[dict[str, Any]] = []
+    for measure, g in recs.dropna(subset=["uplift"]).groupby("measure_id"):
+        homes_with = g["certificate_number"].nunique()
+        if measure == "other" or homes_with < min_homes:
+            continue
+        cost_mid = ((g["cost_low"] + g["cost_high"]) / 2).median()
+        measures.append(
+            {
+                "measure": str(measure),
+                "shareOfBelowC": round(homes_with / max(1, n_below), 4),
+                "medianUplift": float(np.median(g["uplift"])),
+                "medianCostMid": None if pd.isna(cost_mid) else float(cost_mid),
+            }
+        )
+    measures.sort(key=lambda m: -m["shareOfBelowC"])
+    return measures
+
+
 def profile(
     certs: pd.DataFrame, steps: pd.DataFrame, min_homes: int = MIN_HOMES
 ) -> list[dict[str, Any]]:
@@ -77,9 +99,7 @@ def profile(
     rentals["group"] = rentals["dwelling_type"].map(dwelling_group)
     rentals["era"] = rentals["construction_age_band"].map(era)
     below = rentals[rentals["sap_current"] < 69]
-    recs = steps.merge(
-        below[["certificate_number", "group"]], on="certificate_number", how="inner"
-    ).dropna(subset=["uplift"])
+    recs = steps.merge(below[["certificate_number", "group"]], on="certificate_number", how="inner")
 
     out: list[dict[str, Any]] = []
     for group in GROUP_ORDER:
@@ -91,30 +111,16 @@ def profile(
             in_era = homes[homes["era"] == name]
             if len(in_era) >= min_homes:
                 eras.append({"era": name, **_rating_stats(in_era["sap_current"])})
-        group_recs = recs[recs["group"] == group]
         n_below = int((below["group"] == group).sum())
-        measures: list[dict[str, Any]] = []
-        for measure, g in group_recs.groupby("measure_id"):
-            homes_with = g["certificate_number"].nunique()
-            if measure == "other" or homes_with < min_homes:
-                continue
-            cost_mid = ((g["cost_low"] + g["cost_high"]) / 2).median()
-            measures.append(
-                {
-                    "measure": str(measure),
-                    "shareOfBelowC": round(homes_with / max(1, n_below), 4),
-                    "medianUplift": float(np.median(g["uplift"])),
-                    "medianCostMid": None if pd.isna(cost_mid) else float(cost_mid),
-                }
-            )
-        measures.sort(key=lambda m: -m["shareOfBelowC"])
         out.append(
             {
                 "group": group,
                 **_rating_stats(homes["sap_current"]),
                 "belowC": n_below,
                 "eras": eras,
-                "recommendations": measures,
+                "recommendations": recommendation_stats(
+                    recs[recs["group"] == group], n_below, min_homes
+                ),
             }
         )
     return out
