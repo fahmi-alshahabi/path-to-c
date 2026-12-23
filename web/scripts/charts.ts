@@ -3,7 +3,8 @@
  * script. Pages place them with comments:
  *
  *   <!-- bar:43 -->            one horizontal bar, 43% long (the figure sits beside it as text)
- *   <!-- share:53,30,17 -->    one bar split into three parts of a whole
+ *   <!-- share:53,30,17 -->    one bar split into three or four parts of a whole
+ *   <!-- key:0,3 -->           the colour key for the first of a bar's three parts
  *   <!-- ring:85 -->           a ring filled to 85%, with the figure inside
  *   <!-- cap:1715,10000 -->    how much of the cost cap a plan uses
  *   <!-- dots:127 -->          every combination tried, with the chosen one picked out
@@ -41,8 +42,21 @@ const ACCENT = "#0b7350";
 /** Two shades of one green, checked for colour-blind separation; both carry labels. */
 const PREDICTED = "#5cc68c";
 const ACTUAL = "#0f7a4a";
-/** Within the cap, over the cap, out of reach. */
-export const SHARE_COLOURS = ["#0b7350", "#e5b53c", "#cf6f63"] as const;
+/**
+ * Three parts: within the cap, over the cap, out of reach. Four parts put "at C already"
+ * first, so "within the cap" takes a lighter green. Neighbours are checked for colour-blind
+ * separation, and every part has its figure beside its key.
+ */
+export const SHARE_COLOURS: Readonly<Record<number, readonly string[]>> = {
+  3: ["#0b7350", "#e0ad2e", "#cf6f63"],
+  4: ["#0b7350", "#66c795", "#e0ad2e", "#cf6f63"],
+};
+
+function shareColour(index: number, parts: number): string {
+  const colour = SHARE_COLOURS[parts]?.[index];
+  if (!colour) throw new Error(`No colour for part ${index + 1} of ${parts}`);
+  return colour;
+}
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
@@ -57,7 +71,7 @@ export function share(parts: readonly number[]): string {
   const rects = parts.map((part, i) => {
     const width = (100 * part) / total;
     // A thin gap of page colour keeps neighbouring parts apart.
-    const rect = `<rect x="${x.toFixed(2)}" width="${(width - (i < parts.length - 1 ? 0.5 : 0)).toFixed(2)}" height="10" fill="${SHARE_COLOURS[i % SHARE_COLOURS.length]}"/>`;
+    const rect = `<rect x="${x.toFixed(2)}" width="${(width - (i < parts.length - 1 ? 0.5 : 0)).toFixed(2)}" height="10" fill="${shareColour(i, parts.length)}"/>`;
     x += width;
     return rect;
   });
@@ -65,8 +79,8 @@ export function share(parts: readonly number[]): string {
 }
 
 /** The small colour key beside each part's text. */
-export function key(index: number): string {
-  return `<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect width="10" height="10" fill="${SHARE_COLOURS[index % SHARE_COLOURS.length]}"/></svg>`;
+export function key(index: number, parts: number): string {
+  return `<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect width="10" height="10" fill="${shareColour(index, parts)}"/></svg>`;
 }
 
 /** A ring that fills clockwise from the top. The figure inside is real text in the image. */
@@ -145,7 +159,9 @@ export function calibrationChart(bins: readonly CalibrationBin[]): string {
 export function addCharts(html: string, study: Study): string {
   return html
     .replace(/<!--\s*bar:([\d.]+)\s*-->/g, (_match, value: string) => bar(Number(value)))
-    .replace(/<!--\s*key:(\d)\s*-->/g, (_match, index: string) => key(Number(index)))
+    .replace(/<!--\s*key:(\d),(\d)\s*-->/g, (_match, index: string, parts: string) =>
+      key(Number(index), Number(parts)),
+    )
     .replace(/<!--\s*share:([\d.,]+)\s*-->/g, (_match, list: string) =>
       share(list.split(",").map(Number)),
     )

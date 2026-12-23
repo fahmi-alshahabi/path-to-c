@@ -50,6 +50,7 @@ await check("static pages", async () => {
     "/guides/",
     "/guides/terraced-house/",
     "/guides/flat/",
+    "/guides/gas-boiler/",
     "/methodology/",
     "/about/",
     "/privacy/",
@@ -70,7 +71,9 @@ await check("sitemap", async () => {
   assert(res.status === 200, `sitemap.xml → ${res.status}`);
   const xml = await res.text();
   const urls = xml.match(/<loc>/g)?.length ?? 0;
-  assert(xml.includes("/guides/terraced-house/"), "sitemap is missing the guides");
+  for (const guide of ["terraced-house", "gas-boiler"]) {
+    assert(xml.includes(`/guides/${guide}/`), `sitemap is missing the ${guide} guide`);
+  }
   assert(!xml.includes("/plan/"), "sitemap lists the noindex plan page");
   return `${urls} URLs`;
 });

@@ -6,7 +6,7 @@ Path to C is built to need very little attention. Expect about **1 hour a month*
 
 | Task | How |
 |---|---|
-| Check the rules haven't changed | Search GOV.UK for "minimum energy efficiency standard private rented" and "MEES regulations 2030". If the regulations have been laid or changed, update `docs/REGULATIONS.md`, then `web/src/core/rules.ts` and its tests, and the "last checked" date. |
+| Check the rules haven't changed | Search GOV.UK for "minimum energy efficiency standard private rented" and "MEES regulations 2030". If the regulations have been laid or changed, update `docs/REGULATIONS.md`, then `web/src/core/rules.ts` and its tests (including the `lastChecked` date), the rules page, and the wording in `web/scripts/gas-guide.ts` (then run `build-guides`). |
 | Merge dependency updates | Dependabot opens pull requests. Merge them when CI is green. |
 | Check external links | GOV.UK pages get renamed and redirected. Open the links on the rules page, the methodology page, the plan's "Next steps" and a real plan's "Check it on GOV.UK" (`web/src/client/plan/App.tsx`), and update any that redirect or fail. All returned 200 on 21 December 2026. |
 | Glance at usage | From the project root, run `. .\scripts\env.ps1`, then `cd web` and `npm run stats -- 31` for daily page views, searches, plans, errors and where visitors came from (ADR-013). Cloudflare dashboard → Workers & Pages → path-to-c → Metrics shows requests, errors and CPU; Observability keeps individual log lines for 3 days. |

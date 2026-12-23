@@ -98,8 +98,8 @@ Selection: post-works EPCs are often grant-scheme jobs, sometimes lodged by the 
 ### Quality, security and operations
 
 **How is it tested?**
-- About 410 Vitest tests: unit, property-based, worker and page tests. One checks that the generated guide pages still match the data, another that every page quoting the backtest matches its results file;
-- 87 Playwright tests on desktop and mobile;
+- About 430 Vitest tests: unit, property-based, worker and page tests. One checks that the generated guide pages still match the data, another that every page quoting the backtest matches its results file;
+- 91 Playwright tests on desktop and mobile;
 - axe WCAG 2.1 AA checks on every page type;
 - 50 pytest tests, plus strict mypy;
 - a post-deploy smoke test, including the sitemap.

@@ -14,6 +14,7 @@ const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 const profiles = json("../data/study/guides-profile.json");
 const simulation = json("../data/study/simulation.json");
 const summary = json("../data/study/study-summary.json");
+const gas = json("../data/study/gas-boilers.json");
 const evidence = json("src/core/evidence.json");
 
 const pct = (x) => `${Math.round(x * 100)}%`;
@@ -65,12 +66,21 @@ const images = [
       ],
     };
   }),
+  {
+    name: "guide-gas-boiler",
+    title: "Can a rental with a gas boiler reach EPC C?",
+    chips: [
+      `Yes: ${pct(gas.cOrAboveShare)} already have`,
+      `${pct(simulation.gasBoilers.shareWithinCap)} of the rest can within the cap`,
+      "No need to replace a working boiler",
+    ],
+  },
 ];
 
 const escapeHtml = (s) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
-/** Guides show their property type; every other page shows the street. */
+/** Guides show their own drawing; every other page shows the street. */
 function html({ name, title, chips }) {
   const type = name.startsWith("guide-") ? name.slice("guide-".length) : null;
   return `<!doctype html><html><head><meta charset="utf-8"><style>

@@ -42,7 +42,12 @@ Sources:
 | Who needs an EPC | A room let in an HMO, lodgings or a short-term let triggers an EPC for the building or unit; short-term/seasonal and protected (listed) buildings lose their exemptions; no 24-month transition for HMOs | EPB §15–25 |
 | When | Before an existing building is marketed. No replacement needed when an EPC expires during a tenancy | EPB §22, §27 |
 
-A home with a mains gas boiler can therefore reach C on today's rating (67% of such rentals in the study already are; `docs/DATA_REPORT.md` §1), but not on the new heating system rating.
+### What this means for gas boilers
+
+- **Today's rating:** a home with a mains gas boiler can reach C. In the study, 67% of such rentals already have (`docs/DATA_REPORT.md` §7).
+- **New-style EPCs:** a home heated only by gas can't get a C for heating, but it can still meet the standard through fabric and smart readiness. The government's own Example Home 2 has a gas boiler, an insulated loft, cavity walls and floor, electricity and gas smart meters, and a large battery. It is rated C for fabric, **F for heating** and C for smart readiness, and it meets the planned 2030 standard for private rentals without an exemption (HEM, illustrative examples; "subject to change").
+- **No forced heat pumps:** landlords are "in no circumstances" required to replace a working heating system with a heat pump. If no smart readiness measure can be installed within the cap, the heating measures aren't required instead (rental response, summary and "EPC metrics").
+- **The cap:** installing fossil fuel heating doesn't count towards it (below).
 
 ## Cost cap
 

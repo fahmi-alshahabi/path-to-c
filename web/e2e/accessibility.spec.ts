@@ -9,6 +9,7 @@ const PAGES = [
   "/guides/",
   "/guides/terraced-house/",
   "/guides/flat/",
+  "/guides/gas-boiler/",
   "/methodology/",
   "/about/",
   "/privacy/",

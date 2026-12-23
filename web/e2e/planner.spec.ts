@@ -248,6 +248,7 @@ test.describe("planner", () => {
       "/insights/",
       "/guides/",
       "/guides/detached-house/",
+      "/guides/gas-boiler/",
       "/methodology/",
       "/about/",
     ];

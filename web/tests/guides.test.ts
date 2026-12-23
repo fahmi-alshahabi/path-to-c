@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import type { GasBoilerProfile, GasBoilerSimulation } from "../scripts/gas-guide";
 import {
   GROUP_COPY,
   type GroupProfile,
@@ -9,15 +10,19 @@ import {
   renderIndex,
 } from "../scripts/guides";
 
-const root = join(import.meta.dirname, "..", "..");
-const profiles = JSON.parse(
-  readFileSync(join(root, "data", "study", "guides-profile.json"), "utf8"),
-) as GroupProfile[];
-const sims = (
-  JSON.parse(readFileSync(join(root, "data", "study", "simulation.json"), "utf8")) as {
-    byGroup: GroupSimulation[];
-  }
-).byGroup;
+const study = <T>(name: string) =>
+  JSON.parse(
+    readFileSync(join(import.meta.dirname, "..", "..", "data", "study", name), "utf8"),
+  ) as T;
+const profiles = study<GroupProfile[]>("guides-profile.json");
+const { byGroup: sims, gasBoilers } = study<{
+  byGroup: GroupSimulation[];
+  gasBoilers: GasBoilerSimulation;
+}>("simulation.json");
+const gas = {
+  cOrAboveShare: study<GasBoilerProfile>("gas-boilers.json").cOrAboveShare,
+  shareWithinCap: gasBoilers.shareWithinCap,
+};
 const guidesDir = join(import.meta.dirname, "..", "guides");
 const read = (...parts: string[]) => readFileSync(join(guidesDir, ...parts), "utf8");
 
@@ -46,7 +51,7 @@ describe("property-type guides", () => {
   });
 
   it("the committed guides index matches the data", () => {
-    expect(read("index.html")).toBe(renderIndex(profiles, sims));
+    expect(read("index.html")).toBe(renderIndex(profiles, sims, gas));
   });
 
   it("says plainly which type is hardest to get to C within the cap", () => {

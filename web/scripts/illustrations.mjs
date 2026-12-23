@@ -3,7 +3,8 @@
  * model, with only the home that matters in colour:
  *   - src/partials/street.html: a terrace climbing a hill, one house per EPC band from G up
  *     to A. C, the goal, is the green one with its lights on and its door open;
- *   - public/img/types/*.svg: one drawing per property type, for the guides.
+ *   - public/img/types/*.svg: one drawing per property type, and one of a gas boiler, for
+ *     the guides.
  * Attributes only, with no styles or scripts, so they pass the strict CSP.
  *
  *   node scripts/illustrations.mjs            (from web/)
@@ -475,6 +476,80 @@ const types = {
     ].join("");
   },
 };
+/** A room rather than a street: a gas boiler over a worktop, its radiator and thermostat. */
+function gasBoiler() {
+  const floor = 346;
+  const worktop = 262;
+  const boiler = { x: 262, y: 58, w: 116, h: 156 };
+  const pipes = [282, 300, 320, 340, 358];
+  const fins = Array.from({ length: 7 }, (_, k) => 484 + (108 * (k + 1)) / 8 - 1.5);
+  const cupboards = [186, 276, 366];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${TW} ${TH}">
+  <title>A gas boiler on a kitchen wall, with a radiator and a thermostat</title>
+  ${rect(0, 0, TW, TH, "#f4f6f6")}
+  ${[
+    // The window: a pale sky over the far terrace.
+    rect(54, 74, 104, 138, FRAME),
+    rect(62, 82, 88, 122, "#e3eaec"),
+    `<g transform="translate(62 164) scale(0.72)">${terrace([0, 26, 24, 5], "#d3dcde", "#c3ced1", LIT)}</g>`,
+    rect(62, 204, 88, 40, "#f4f6f6"),
+    rect(54, 204, 104, 8, FRAME),
+    rect(104, 82, 4, 122, FRAME),
+    rect(62, 136, 88, 4, FRAME),
+    rect(46, 212, 120, 7, FRAME),
+    rect(46, 219, 120, 3, INK, ' opacity="0.07"'),
+    // The flue, up from the boiler and out through the wall.
+    rect(309, 0, 22, 58, "#dce1e2"),
+    rect(309, 0, 6, 58, "#cbd3d5"),
+    rect(304, 47, 32, 11, "#cbd3d5"),
+    // The pipes, down behind the worktop.
+    ...pipes.map((x) =>
+      rect(x - 2.5, boiler.y + boiler.h, 5, worktop - boiler.y - boiler.h, "#bcc5c8"),
+    ),
+    ...pipes.map((x) => rect(x - 5, boiler.y + boiler.h, 10, 7, "#a7b1b5")),
+    // The boiler.
+    `<rect x="${boiler.x}" y="${boiler.y}" width="${boiler.w}" height="${boiler.h}" rx="9" fill="${GREEN}"/>`,
+    `<path d="M${boiler.x + 9} ${boiler.y}a9 9 0 0 0-9 9v${boiler.h - 18}a9 9 0 0 0 9 9z" fill="${INK}" opacity="0.12"/>`,
+    rect(boiler.x, boiler.y + 112, boiler.w, 3, GREEN_TRIM),
+    `<rect x="${boiler.x + 40}" y="${boiler.y + 124}" width="36" height="19" rx="4" fill="${LIT}"/>`,
+    `<circle cx="${boiler.x + 22}" cy="${boiler.y + 133.5}" r="7.5" fill="${TRIM}"/>`,
+    `<circle cx="${boiler.x + 94}" cy="${boiler.y + 133.5}" r="7.5" fill="${TRIM}"/>`,
+    rect(boiler.x + 21, boiler.y + 127, 2, 7, GREEN),
+    rect(boiler.x + 93, boiler.y + 127, 2, 7, GREEN),
+    // The flame on its badge.
+    `<path d="M${boiler.x + 58} ${boiler.y + 36}c3 11 15 17 15 31a15 15 0 0 1-30 0c0-7 4-11 7-16 1 4 3 6 5 7 0-9 0-15 3-22z" fill="${LIT}"/>`,
+    // The worktop and cupboards.
+    rect(178, worktop, 284, 9, "#c3cbcd"),
+    rect(186, worktop + 9, 268, floor - worktop - 9, WALLS[1]),
+    rect(186, worktop + 9, 268, 5, INK, ' opacity="0.07"'),
+    ...cupboards.map((x) => rect(x + 4, worktop + 19, 80, floor - worktop - 29, "#e6eaea")),
+    ...cupboards.map((x) => rect(x + 34, worktop + 25, 20, 3.5, "#a7b1b5")),
+    // The thermostat.
+    `<circle cx="538" cy="142" r="27" fill="${FRAME}"/>`,
+    `<path d="M525.3 154.7a18 18 0 1 1 25.4 0" fill="none" stroke="#dce1e2" stroke-width="5" stroke-linecap="round"/>`,
+    `<path d="M525.3 154.7a18 18 0 0 1 19.6-29.3" fill="none" stroke="${GREEN}" stroke-width="5" stroke-linecap="round"/>`,
+    `<circle cx="538" cy="142" r="6.5" fill="${LIT}"/>`,
+  ].join("")}
+  ${rect(0, floor, TW, TH - floor, GROUND_FILL)}
+  ${rect(0, floor - 9, 186, 9, FRAME)}
+  ${rect(454, floor - 9, TW - 454, 9, FRAME)}
+  ${[
+    // The radiator, on its feet, with a valve at one end.
+    rect(484, 232, 108, 88, FRAME),
+    ...fins.map((x) => rect(x, 242, 3, 68, "#dce1e2")),
+    rect(484, 232, 108, 4, "#eef1f1"),
+    rect(484, 316, 108, 4, "#cbd3d5"),
+    rect(494, 320, 5, floor - 320, "#bcc5c8"),
+    rect(577, 320, 5, floor - 320, "#bcc5c8"),
+    rect(470, 306, 14, 5, "#bcc5c8"),
+    rect(470, 306, 5, floor - 306, "#bcc5c8"),
+    `<rect x="465" y="290" width="15" height="17" rx="4" fill="#a7b1b5"/>`,
+  ].join("")}
+  ${rect(0, floor, TW, 5, KERB)}
+</svg>
+`;
+}
+
 const TITLES = {
   "terraced-house": "A terrace with the middle house picked out in green",
   "semi-detached-house": "A pair of semi-detached houses, one with its lights on",
@@ -486,4 +561,5 @@ const TITLES = {
 for (const [name, draw] of Object.entries(types)) {
   writeFileSync(`public/img/types/${name}.svg`, scene(TITLES[name], draw()));
 }
-console.log(`Drew the street and ${Object.keys(types).length} property types`);
+writeFileSync("public/img/types/gas-boiler.svg", gasBoiler());
+console.log(`Drew the street, ${Object.keys(types).length} property types and a gas boiler`);

@@ -8,6 +8,7 @@ const PAGES: Array<[string, string]> = [
   ["/insights/", "insights"],
   ["/guides/", "guides"],
   ["/guides/terraced-house/", "guide-terraced-house"],
+  ["/guides/gas-boiler/", "guide-gas-boiler"],
 ];
 
 for (const [path, image] of PAGES) {

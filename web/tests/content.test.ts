@@ -33,6 +33,7 @@ describe("static pages", () => {
       "guides/bungalow/index.html",
       "guides/detached-house/index.html",
       "guides/flat/index.html",
+      "guides/gas-boiler/index.html",
       "guides/index.html",
       "guides/maisonette/index.html",
       "guides/semi-detached-house/index.html",

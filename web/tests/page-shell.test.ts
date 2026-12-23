@@ -6,6 +6,7 @@ import {
   bar,
   calibrationChart,
   dots,
+  key,
   ladderChart,
   loadStudy,
   share,
@@ -59,6 +60,30 @@ describe("charts", () => {
     expect(widths).toEqual([49.5, 29.5, 20]);
   });
 
+  it("gives each part of a split bar the same colour as its key", () => {
+    for (const parts of [
+      [53, 30, 17],
+      [67, 19, 10, 3],
+    ]) {
+      const colours = [...share(parts).matchAll(/fill="(#[0-9a-f]{6})"/g)].map((m) => m[1]);
+      expect(new Set(colours).size).toBe(parts.length);
+      colours.forEach((colour, i) => {
+        expect(key(i, parts.length)).toContain(`fill="${colour}"`);
+      });
+    }
+    expect(() => share([50, 50])).toThrow("No colour for part 1 of 2");
+  });
+
+  it("gives every part on a page its key", () => {
+    for (const page of ["insights/index.html", "guides/gas-boiler/index.html"]) {
+      const html = readFileSync(join(web, page), "utf8");
+      const parts = /<!-- share:([\d,]+) -->/.exec(html)?.[1]?.split(",") ?? [];
+      expect(parts.length, page).toBeGreaterThan(2);
+      const keys = [...html.matchAll(/<!-- key:(\d,\d) -->/g)].map((m) => m[1]);
+      expect(keys, page).toEqual(parts.map((_, i) => `${i},${parts.length}`));
+    }
+  });
+
   it("plots every calibration group and describes them for screen readers", () => {
     const svg = calibrationChart(study.calibration);
     for (const b of study.calibration) expect(svg).toContain(`${b.n} homes`);
@@ -84,7 +109,7 @@ describe("charts", () => {
   it("fails the build on a chart it doesn't know, and uses no inline styles", () => {
     expect(() => addCharts("<!-- chart:nope -->", study)).toThrow(/Unknown chart/);
     const html = addCharts(
-      "<!-- bar:5 --><!-- key:1 --><!-- share:1,1 --><!-- ring:85 --><!-- cap:1,2 --><!-- dots:9 --><!-- ladder:58,72 --><!-- chart:calibration -->",
+      "<!-- bar:5 --><!-- key:1,3 --><!-- share:1,1,1 --><!-- ring:85 --><!-- cap:1,2 --><!-- dots:9 --><!-- ladder:58,72 --><!-- chart:calibration -->",
       study,
     );
     expect(html).not.toContain("<!--");
