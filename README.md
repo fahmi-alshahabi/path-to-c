@@ -30,6 +30,8 @@ From 1,126,300 certificates lodged in 2025–26, and the production planner run 
 - **Backtested on real before/after EPCs.** For 143 homes that did their certificate's first steps, the planner's forecast of the next EPC had a median error of **1 point**, and 94% of outcomes fell inside its 90% range. All 25 homes it gave an 80–95% chance of C reached C.
 - **Solar PV beats its certificate estimate:** +14 points (median) on the next EPC against +6 on the certificate's step, across 252 homes where PV was the only recorded change.
 
+These findings were published as an article on [Property118](https://www.property118.com/do-epc-upgrades-really-add-the-points-they-promise/), a UK landlord news and discussion site, in December 2026.
+
 ## How it works
 
 ```
@@ -102,7 +104,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\dev.ps1
 
 Then open <http://127.0.0.1:8787/plan/?example=terrace>. For live postcode lookups, save a GOV.UK EPC API token in `.secrets/epc_api_token.txt`, which is git-ignored.
 
-## Tests (547 automated)
+## Tests (551 automated)
 
 Run the web suites with:
 
@@ -116,14 +118,14 @@ Run the pipeline suite with:
 cd pipeline; pytest -q
 ```
 
-- **410 Vitest tests:**
+- **412 Vitest tests:**
   - domain logic, checked against the government's own sample certificates;
   - the optimiser, compared with brute force on 300 random cases (fast-check), plus a property test that the out-of-order correction never overshoots the certificate's own path;
   - the Worker: validation, error mapping, rate limiting, and a test that no full postcode or token is ever logged;
   - the usage counter: event names built only from fixed patterns, the beacon's validation and rate limit, the locked stats route, and the Durable Object's SQL run against Node's built-in SQLite;
-  - every page: CSP compliance, encoding and metadata. The generated guide pages must match the data they were built from, and every page that quotes the backtest must match `evidence.json`. The home page's sample plan must equal the planner's real output, and every chart bar must match the figure beside it.
+  - every page: CSP compliance, encoding and metadata. The generated guide pages must match the data they were built from, every page that quotes the backtest must match `evidence.json`, the gas boiler figure must match the study, and the rules page's check date must match the planner's. The home page's sample plan must equal the planner's real output, and every chart bar must match the figure beside it.
 - **87 Playwright tests** on desktop and mobile: search, planner, quotes, plan feedback, errors, print, small screens under a wide-font stress test, results, plan summary (within the cap, over it, or out of reach) and tables in view on a phone, and **axe WCAG 2.1 AA** checks on 12 pages, the open phone menu and a long, filtered results list.
-- **50 pytest tests:** cross-language contract tests ensuring Python reads certificates exactly as the web app does, solar PV parsing, before/after pair detection, and the guide aggregates.
+- **52 pytest tests:** cross-language contract tests ensuring Python reads certificates exactly as the web app does, solar PV parsing, before/after pair detection, the guide aggregates and the gas boiler share.
 - **Post-deploy smoke test:** `node web/scripts/smoke.mjs <url>`.
 - **Lighthouse** (mobile, live site, 21 December 2026): 100 for performance, accessibility, best practices and SEO on the home, rules, insights, guide and About pages. The plan page scores 100 on the first three; it's deliberately `noindex`, because plans are per certificate.
 - **Model backtest:** `web/scripts/backtest.ts` scores the production planner against 587 real before/after EPCs ([data report §5](docs/DATA_REPORT.md#5-backtest-does-the-planner-predict-the-next-epc)).

@@ -6,6 +6,7 @@ import { normaliseCertificate } from "../src/core/epc";
 import { EVIDENCE } from "../src/core/evidence";
 import { formatGbp, formatRange } from "../src/core/money";
 import { buildPlan } from "../src/core/plan";
+import { formatLongDate, RULES } from "../src/core/rules";
 
 const webRoot = join(import.meta.dirname, "..");
 const SKIP = new Set(["node_modules", "dist", "coverage", "tests", "e2e", ".wrangler", "public"]);
@@ -61,6 +62,22 @@ describe("static pages", () => {
       expect(html, page).toContain(String(inSequence.n));
       expect(html, page).toContain(`${Math.round(inSequence.within90 * 100)}%`);
       expect(html, page).toContain(`${inSequence.medianAbsError} point`);
+    }
+  });
+
+  it("keeps the rules page's check date in step with the planner's", () => {
+    const rules = readFileSync(join(webRoot, "rules/index.html"), "utf8");
+    expect(rules).toContain(`Last checked ${formatLongDate(RULES.lastChecked)}`);
+  });
+
+  it("quotes the study's share of gas-heated rentals already at C", () => {
+    const summary = JSON.parse(
+      readFileSync(join(webRoot, "../data/study/study-summary.json"), "utf8"),
+    );
+    const share = Math.round(summary.gas_boiler_rentals.share_c_or_above * 100);
+    for (const page of ["index.html", "rules/index.html"]) {
+      const text = readFileSync(join(webRoot, page), "utf8").replace(/\s+/g, " ");
+      expect(text, page).toContain(`${share}% of private rentals with a mains gas boiler`);
     }
   });
 

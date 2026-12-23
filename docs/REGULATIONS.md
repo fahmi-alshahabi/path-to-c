@@ -1,6 +1,6 @@
 # The rules Path to C implements
 
-*Source: DESNZ, "Improving the energy performance of privately rented homes: government response" (January 2026). Last checked 20 December 2026. The changes still need Parliamentary approval. The statutory instrument is expected to come into force in 2027.*
+*Main source: DESNZ, "Improving the energy performance of privately rented homes: government response" (January 2026), page references below. Reformed EPCs: two responses published on 16 December 2026 (see [Reformed EPCs](#reformed-epcs-confirmed-16-december-2026)). Last checked 23 December 2026. The changes still need Parliamentary approval. The rental regulations are expected to come into force in 2027.*
 
 Every rule in the app's code lives in `web/src/core/rules.ts` and cites this file. When regulations change, update this file first, then the code and its tests.
 
@@ -17,7 +17,7 @@ Every rule in the app's code lives in `web/src/core/rules.ts` and cites this fil
 
 **Route 1: "legacy EER" (what Path to C optimises for).** A property rated **C or above on the Energy Efficiency Rating (EER)** before **1 October 2029** counts as compliant with the higher standard until that EPC expires or is replaced. EPC validity stays at 10 years, so an EPC lodged in September 2029 could cover the property into 2039. Landlords have **up to and including 30 September 2029** to use this route (p.7–8, p.53).
 
-The EER is today's headline 1–100 SAP-based rating. Band C means **69–80**.
+The EER is today's headline 1–100 SAP-based rating. Band C means **69–80**. Reformed EPCs will keep showing it until at least 2030, and the rental response counts a C on the EER shown on "existing or new EPCs" lodged before 1 October 2029, so this route also works on a reformed EPC.
 
 **Route 2: new metrics.** Properties not at EER C by 1 October 2029 must meet:
 
@@ -25,6 +25,24 @@ The EER is today's headline 1–100 SAP-based rating. Band C means **69–80**.
 - a secondary standard on *either* the smart readiness *or* the heating system metric, at the landlord's choice.
 
 These metrics come from the Home Energy Model (HEM), which isn't live yet. Under this route, landlords must commission a reformed EPC before works and another after them, and both EPC costs count towards the cap (p.7–8, p.54). Path to C explains this route but can't model it until HEM-based EPCs exist.
+
+## Reformed EPCs (confirmed 16 December 2026)
+
+Sources:
+- HEM: "[Home Energy Model: Energy Performance Certificates, government response](https://www.gov.uk/government/consultations/home-energy-model-energy-performance-certificates/outcome/home-energy-model-energy-performance-certificates-consultation-government-response)"
+- EPB: "[Reforms to the Energy Performance of Buildings regime, full government response](https://www.gov.uk/government/consultations/reforms-to-the-energy-performance-of-buildings-regime/outcome/reforms-to-the-energy-performance-of-buildings-regime-full-government-response)"
+
+| Topic | What was confirmed | Source |
+|---|---|---|
+| Timing | Launch in the **second half of 2027**, subject to readiness; legislation in the first half of 2027 | HEM; EPB §67 |
+| Ratings | Four: fabric performance, heating system, smart readiness (each A–G) and energy cost (£). The EER stays on reformed EPCs until **at least 2030** | EPB §8, §11 |
+| Fabric performance | Aims for a C to be broadly equivalent to today's EER C | HEM |
+| Heating system | No A–C for a home that only uses fossil fuels for space or water heating. Heat pumps can generally reach A–C; some electric heating with storage can reach C; hybrids undecided | HEM |
+| Smart readiness | C needs a smart electricity meter (and a smart gas meter where there's gas). Threshold: the bill savings of a smart meter plus a common-size solar array, or a smaller array with a battery; flats get their own threshold. Exemption planned where a tenant refuses a smart meter | HEM |
+| Who needs an EPC | A room let in an HMO, lodgings or a short-term let triggers an EPC for the building or unit; short-term/seasonal and protected (listed) buildings lose their exemptions; no 24-month transition for HMOs | EPB §15–25 |
+| When | Before an existing building is marketed. No replacement needed when an EPC expires during a tenancy | EPB §22, §27 |
+
+A home with a mains gas boiler can therefore reach C on today's rating (67% of such rentals in the study already are; `docs/DATA_REPORT.md` §1), but not on the new heating system rating.
 
 ## Cost cap
 

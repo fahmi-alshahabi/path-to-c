@@ -241,6 +241,17 @@ def _recommendation(r: dict[Any, Any]) -> dict[str, Any]:
     }
 
 
+def gas_boiler_rentals(rentals: pd.DataFrame) -> dict[str, int | float | None]:
+    """Rentals with a mains gas boiler: how many, and the share already at C (69 or more).
+
+    Answers a common landlord question: can a home with a gas boiler reach C on today's rating?
+    """
+    heating = rentals["main_heating"].fillna("").str.lower()
+    gas = rentals[heating.str.contains("boiler") & heating.str.contains("mains gas")]
+    share = float((gas["sap_current"] >= 69).mean()) if len(gas) else None
+    return {"count": len(gas), "share_c_or_above": share}
+
+
 def run(
     data_dir: Path,
     years: list[int],
@@ -269,6 +280,7 @@ def run(
         "private_rentals_below_c_share": float((rentals_current["sap_current"] < 69).mean())
         if len(rentals_current)
         else None,
+        "gas_boiler_rentals": gas_boiler_rentals(rentals_current),
         "reassessment": None if same is None else same.__dict__,
         "reassessment_features_only": None if loose is None else loose.__dict__,
         "methodology_shift": None if shift is None else shift.__dict__,

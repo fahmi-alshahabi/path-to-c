@@ -1,6 +1,6 @@
 # Data report: what the EPC register tells us
 
-*Generated 20 December 2026 from the Energy Performance of Buildings Register (OGL v3.0). Reproduce it with the commands at the end. No addresses, UPRNs or full postcodes appear in any published output.*
+*Generated 20 December 2026 from the Energy Performance of Buildings Register (OGL v3.0); gas boiler figure added 23 December 2026. Reproduce it with the commands at the end. No addresses, UPRNs or full postcodes appear in any published output.*
 
 ## Data
 
@@ -25,6 +25,8 @@
 ## 1. How many private rentals are below C?
 
 **36.1%** of private rentals assessed under RdSAP 10 in the sample are below band C (rating under 69).
+
+**Homes with a gas boiler aren't shut out of C.** Of the 116,934 rentals with a mains gas boiler, **67.4%** are already at C or above on today's rating. (New-style EPCs, due in the second half of 2027, won't give a C for heating to a home heated only by gas; see [REGULATIONS.md](REGULATIONS.md).)
 
 ## 2. Reassessment variability: how reliable is one EPC?
 

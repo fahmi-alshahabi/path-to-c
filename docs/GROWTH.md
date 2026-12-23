@@ -207,6 +207,8 @@ The group's rules (checked 21 December 2026): no spam, and no direct advertising
 
 ### Property118, readers' article
 
+**Published 22 December 2026:** <https://www.property118.com/do-epc-upgrades-really-add-the-points-they-promise/>. Replying to comments needs a free account, and the same rule applies there: no links to, or contact details for, a site you have an interest in, unless the editors agree.
+
 Submitted through <https://www.property118.com/readers-questions-2/>; no account needed, and editors review it within two working days. Their rules ban links to, and contact details for, any site you have an interest in, so it declares the interest without a link or a name. It answers a question asked in their April 2026 thread on the cost of EPC C (68 comments).
 
 > **Title:** Do EPC upgrades really add the points they promise? I checked

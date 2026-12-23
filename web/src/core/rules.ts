@@ -7,7 +7,7 @@ import type { PropertySnapshot } from "./epc";
  * docs/REGULATIONS.md; change that file first when the rules change.
  */
 export const RULES = {
-  lastChecked: "2026-12-20",
+  lastChecked: "2026-12-23",
   source: {
     title:
       "Improving the energy performance of privately rented homes: government response (Jan 2026)",
@@ -166,7 +166,7 @@ export function assessCompliance(snapshot: PropertySnapshot, today: string): Com
       headline: "This EPC has expired",
       detail: legacyOpen
         ? "You need a valid EPC to let the property. If a new EPC shows C before 1 October 2029, it counts as compliant until it expires."
-        : "You need a valid EPC to let the property. New EPCs use the reformed metrics.",
+        : "You need a valid EPC to let the property. Compliance is now judged on the new EPC ratings.",
     };
   }
 
@@ -179,7 +179,7 @@ export function assessCompliance(snapshot: PropertySnapshot, today: string): Com
         status: "locked-in",
         urgent: false,
         headline: "Already band C: compliant until this EPC expires",
-        detail: `An EPC showing C on today's rating, lodged before 1 October 2029, counts as meeting the higher standard until it expires on ${formatLongDate(expires)}. After that, a new EPC will use the reformed metrics.`,
+        detail: `An EPC showing C on today's rating, lodged before 1 October 2029, counts as meeting the higher standard until it expires on ${formatLongDate(expires)}. After that, the home must meet the standard on the new EPC ratings.`,
       };
     }
     return {
@@ -199,7 +199,7 @@ export function assessCompliance(snapshot: PropertySnapshot, today: string): Com
       urgent: true,
       headline: "Below C after the 2029 cut-off",
       detail:
-        "The route of locking in C on today's rating closed on 30 September 2029. Compliance is now judged on the reformed EPC metrics; use this plan as a guide only and commission a new EPC before starting works.",
+        "The route of locking in C on today's rating closed on 30 September 2029. Compliance is now judged on the new EPC ratings; use this plan as a guide only and commission a new EPC before starting works.",
     };
   }
 

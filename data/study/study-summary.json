@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-12-20",
+  "generated_on": "2026-12-23",
   "years": [
     2025,
     2026
@@ -9,6 +9,10 @@
   "private_rentals": 212579,
   "private_rentals_current_methodology": 161499,
   "private_rentals_below_c_share": 0.36085672357104376,
+  "gas_boiler_rentals": {
+    "count": 116934,
+    "share_c_or_above": 0.6743376605606581
+  },
   "reassessment": {
     "n_pairs": 404,
     "mean_diff": 1.136138613861386,
