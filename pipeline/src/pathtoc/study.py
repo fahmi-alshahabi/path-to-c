@@ -22,7 +22,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from pathtoc import gas_boilers, guides
+from pathtoc import areas, gas_boilers, guides
 from pathtoc.gas_boilers import has_gas_boiler
 from pathtoc.guides import dwelling_group, era
 
@@ -208,24 +208,43 @@ def rental_snapshots(
         & (certs["n_steps"] > 0)
     ]
     pool = pool.sample(n=min(limit, len(pool)), random_state=seed)
-    pool = pool.assign(gas_boiler=has_gas_boiler(pool["main_heating"]))
-    in_pool = steps["certificate_number"].isin(pool["certificate_number"])
-    by_cert = steps[in_pool].groupby("certificate_number")
-    out: list[dict[str, Any]] = []
-    for row in pool.to_dict("records"):
-        recs = by_cert.get_group(row["certificate_number"]).sort_values("sequence")
-        out.append(
-            {
-                "sapCurrent": float(row["sap_current"]),
-                "lodgedOn": pd.Timestamp(row["lodged_on"]).strftime("%Y-%m-%d"),
-                "dwellingType": row["dwelling_type"],
-                "group": dwelling_group(row["dwelling_type"]),
-                "era": era(row.get("construction_age_band")),
-                "gasBoiler": bool(row["gas_boiler"]),
-                "recommendations": [_recommendation(r) for r in recs.to_dict("records")],
-            }
-        )
-    return out
+    return planner_inputs(pool, steps)
+
+
+def planner_inputs(pool: pd.DataFrame, steps: pd.DataFrame) -> list[dict[str, Any]]:
+    """What the planner needs to know about each home in ``pool``: no address or identifier."""
+    in_pool = steps[steps["certificate_number"].isin(pool["certificate_number"])]
+    recommendations: dict[str, list[dict[str, Any]]] = {}
+    for r in in_pool.sort_values(["certificate_number", "sequence"]).to_dict("records"):
+        recommendations.setdefault(r["certificate_number"], []).append(_recommendation(r))
+    gas_boiler = has_gas_boiler(pool["main_heating"])
+    return [
+        {
+            "sapCurrent": float(row["sap_current"]),
+            "lodgedOn": pd.Timestamp(row["lodged_on"]).strftime("%Y-%m-%d"),
+            "dwellingType": row["dwelling_type"],
+            "group": dwelling_group(row["dwelling_type"]),
+            "era": era(row.get("construction_age_band")),
+            "gasBoiler": bool(gas),
+            "recommendations": recommendations.get(row["certificate_number"], []),
+        }
+        for row, gas in zip(pool.to_dict("records"), gas_boiler, strict=True)
+    ]
+
+
+def area_planner_inputs(
+    homes: pd.DataFrame, steps: pd.DataFrame, codes: list[str]
+) -> dict[str, list[dict[str, Any]]]:
+    """Planner inputs for every below-C rental in the areas with published figures.
+
+    The few homes with no recommendations are included, because they count as unlikely to
+    reach C within the cap.
+    """
+    pool = homes[homes["below"] & homes["area"].isin(codes)]
+    inputs: dict[str, list[dict[str, Any]]] = {code: [] for code in codes}
+    for code, home in zip(pool["area"], planner_inputs(pool, steps), strict=True):
+        inputs[code].append(home)
+    return inputs
 
 
 def _opt(value: Any) -> float | None:
@@ -300,5 +319,9 @@ def run(
     gas_boilers.run(certs, steps, out_dir / "gas-boilers.json")
     snapshots = rental_snapshots(certs, steps, snapshot_limit)
     (out_dir / "rental-snapshots.json").write_text(json.dumps(snapshots))
+    local = areas.local_rentals(certs)
+    codes = areas.run(local, out_dir / "areas.json")
+    by_area = area_planner_inputs(local, steps, codes)
+    (out_dir / "area-snapshots.json").write_text(json.dumps(by_area))
     summary["snapshots_exported"] = len(snapshots)
     return summary

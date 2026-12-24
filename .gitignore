@@ -44,4 +44,5 @@ Thumbs.db
 
 # Large study intermediates (aggregate results in data/study are committed as evidence)
 /data/study/rental-snapshots.json
+/data/study/area-snapshots.json
 /data/study/backtest-pairs.json

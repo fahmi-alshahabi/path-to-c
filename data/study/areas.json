@@ -1,0 +1,876 @@
+{
+  "from": "2025-06-15",
+  "to": "2026-11-30",
+  "minRentals": 300,
+  "national": {
+    "rentals": 157213,
+    "belowCShare": 0.3577,
+    "flatShare": 0.4717,
+    "olderShare": 0.3617,
+    "gasBoilerShare": 0.7225,
+    "margin": 0.0031
+  },
+  "highest": {
+    "areas": [
+      "CA",
+      "TR",
+      "LL",
+      "HR",
+      "LA",
+      "DT",
+      "SY",
+      "SA",
+      "DE",
+      "IP"
+    ],
+    "rentals": 9286,
+    "belowCShare": 0.5065,
+    "flatShare": 0.2828,
+    "olderShare": 0.4465,
+    "gasBoilerShare": 0.6402
+  },
+  "lowest": {
+    "areas": [
+      "W",
+      "DH",
+      "N",
+      "TF",
+      "L",
+      "SW",
+      "SE",
+      "E",
+      "NE",
+      "SL"
+    ],
+    "rentals": 31242,
+    "belowCShare": 0.2577,
+    "flatShare": 0.723,
+    "olderShare": 0.3884,
+    "gasBoilerShare": 0.6895
+  },
+  "explainedByMix": 0.639,
+  "areas": [
+    {
+      "area": "AL",
+      "rentals": 454,
+      "belowC": 158,
+      "belowCShare": 0.348,
+      "margin": 0.0467,
+      "expectedShare": 0.3085
+    },
+    {
+      "area": "B",
+      "rentals": 5107,
+      "belowC": 2389,
+      "belowCShare": 0.4678,
+      "margin": 0.0169,
+      "expectedShare": 0.3801
+    },
+    {
+      "area": "BA",
+      "rentals": 1223,
+      "belowC": 463,
+      "belowCShare": 0.3786,
+      "margin": 0.0355,
+      "expectedShare": 0.3985
+    },
+    {
+      "area": "BB",
+      "rentals": 1478,
+      "belowC": 568,
+      "belowCShare": 0.3843,
+      "margin": 0.0265,
+      "expectedShare": 0.433
+    },
+    {
+      "area": "BD",
+      "rentals": 1602,
+      "belowC": 603,
+      "belowCShare": 0.3764,
+      "margin": 0.0294,
+      "expectedShare": 0.413
+    },
+    {
+      "area": "BH",
+      "rentals": 1309,
+      "belowC": 503,
+      "belowCShare": 0.3843,
+      "margin": 0.0323,
+      "expectedShare": 0.3472
+    },
+    {
+      "area": "BL",
+      "rentals": 960,
+      "belowC": 317,
+      "belowCShare": 0.3302,
+      "margin": 0.0331,
+      "expectedShare": 0.3941
+    },
+    {
+      "area": "BN",
+      "rentals": 1892,
+      "belowC": 725,
+      "belowCShare": 0.3832,
+      "margin": 0.025,
+      "expectedShare": 0.3708
+    },
+    {
+      "area": "BR",
+      "rentals": 604,
+      "belowC": 201,
+      "belowCShare": 0.3328,
+      "margin": 0.0503,
+      "expectedShare": 0.2858
+    },
+    {
+      "area": "BS",
+      "rentals": 2868,
+      "belowC": 906,
+      "belowCShare": 0.3159,
+      "margin": 0.0192,
+      "expectedShare": 0.3285
+    },
+    {
+      "area": "CA",
+      "rentals": 384,
+      "belowC": 215,
+      "belowCShare": 0.5599,
+      "margin": 0.0559,
+      "expectedShare": 0.4941
+    },
+    {
+      "area": "CB",
+      "rentals": 1260,
+      "belowC": 458,
+      "belowCShare": 0.3635,
+      "margin": 0.0313,
+      "expectedShare": 0.3377
+    },
+    {
+      "area": "CF",
+      "rentals": 2151,
+      "belowC": 835,
+      "belowCShare": 0.3882,
+      "margin": 0.0233,
+      "expectedShare": 0.3494
+    },
+    {
+      "area": "CH",
+      "rentals": 1697,
+      "belowC": 667,
+      "belowCShare": 0.393,
+      "margin": 0.0322,
+      "expectedShare": 0.382
+    },
+    {
+      "area": "CM",
+      "rentals": 1109,
+      "belowC": 440,
+      "belowCShare": 0.3968,
+      "margin": 0.0339,
+      "expectedShare": 0.3334
+    },
+    {
+      "area": "CO",
+      "rentals": 900,
+      "belowC": 428,
+      "belowCShare": 0.4756,
+      "margin": 0.0371,
+      "expectedShare": 0.406
+    },
+    {
+      "area": "CR",
+      "rentals": 1567,
+      "belowC": 498,
+      "belowCShare": 0.3178,
+      "margin": 0.0253,
+      "expectedShare": 0.32
+    },
+    {
+      "area": "CT",
+      "rentals": 1273,
+      "belowC": 473,
+      "belowCShare": 0.3716,
+      "margin": 0.0432,
+      "expectedShare": 0.3596
+    },
+    {
+      "area": "CV",
+      "rentals": 1876,
+      "belowC": 772,
+      "belowCShare": 0.4115,
+      "margin": 0.0299,
+      "expectedShare": 0.3597
+    },
+    {
+      "area": "CW",
+      "rentals": 630,
+      "belowC": 282,
+      "belowCShare": 0.4476,
+      "margin": 0.0425,
+      "expectedShare": 0.3968
+    },
+    {
+      "area": "DA",
+      "rentals": 1049,
+      "belowC": 388,
+      "belowCShare": 0.3699,
+      "margin": 0.0325,
+      "expectedShare": 0.328
+    },
+    {
+      "area": "DE",
+      "rentals": 1534,
+      "belowC": 742,
+      "belowCShare": 0.4837,
+      "margin": 0.0287,
+      "expectedShare": 0.3965
+    },
+    {
+      "area": "DH",
+      "rentals": 760,
+      "belowC": 209,
+      "belowCShare": 0.275,
+      "margin": 0.0341,
+      "expectedShare": 0.38
+    },
+    {
+      "area": "DL",
+      "rentals": 874,
+      "belowC": 313,
+      "belowCShare": 0.3581,
+      "margin": 0.0394,
+      "expectedShare": 0.4156
+    },
+    {
+      "area": "DN",
+      "rentals": 2395,
+      "belowC": 952,
+      "belowCShare": 0.3975,
+      "margin": 0.0217,
+      "expectedShare": 0.4017
+    },
+    {
+      "area": "DT",
+      "rentals": 388,
+      "belowC": 198,
+      "belowCShare": 0.5103,
+      "margin": 0.0548,
+      "expectedShare": 0.4394
+    },
+    {
+      "area": "DY",
+      "rentals": 747,
+      "belowC": 335,
+      "belowCShare": 0.4485,
+      "margin": 0.0397,
+      "expectedShare": 0.3671
+    },
+    {
+      "area": "E",
+      "rentals": 6162,
+      "belowC": 1529,
+      "belowCShare": 0.2481,
+      "margin": 0.0154,
+      "expectedShare": 0.2727
+    },
+    {
+      "area": "EN",
+      "rentals": 1280,
+      "belowC": 389,
+      "belowCShare": 0.3039,
+      "margin": 0.0293,
+      "expectedShare": 0.3109
+    },
+    {
+      "area": "EX",
+      "rentals": 1631,
+      "belowC": 687,
+      "belowCShare": 0.4212,
+      "margin": 0.029,
+      "expectedShare": 0.4227
+    },
+    {
+      "area": "FY",
+      "rentals": 1453,
+      "belowC": 518,
+      "belowCShare": 0.3565,
+      "margin": 0.0293,
+      "expectedShare": 0.4176
+    },
+    {
+      "area": "GL",
+      "rentals": 1365,
+      "belowC": 591,
+      "belowCShare": 0.433,
+      "margin": 0.0295,
+      "expectedShare": 0.3766
+    },
+    {
+      "area": "GU",
+      "rentals": 1274,
+      "belowC": 395,
+      "belowCShare": 0.31,
+      "margin": 0.0318,
+      "expectedShare": 0.3192
+    },
+    {
+      "area": "HA",
+      "rentals": 2200,
+      "belowC": 727,
+      "belowCShare": 0.3305,
+      "margin": 0.0234,
+      "expectedShare": 0.3256
+    },
+    {
+      "area": "HD",
+      "rentals": 668,
+      "belowC": 302,
+      "belowCShare": 0.4521,
+      "margin": 0.0457,
+      "expectedShare": 0.425
+    },
+    {
+      "area": "HP",
+      "rentals": 868,
+      "belowC": 309,
+      "belowCShare": 0.356,
+      "margin": 0.0398,
+      "expectedShare": 0.324
+    },
+    {
+      "area": "HR",
+      "rentals": 409,
+      "belowC": 211,
+      "belowCShare": 0.5159,
+      "margin": 0.0588,
+      "expectedShare": 0.4801
+    },
+    {
+      "area": "HU",
+      "rentals": 1045,
+      "belowC": 342,
+      "belowCShare": 0.3273,
+      "margin": 0.0306,
+      "expectedShare": 0.3481
+    },
+    {
+      "area": "HX",
+      "rentals": 380,
+      "belowC": 166,
+      "belowCShare": 0.4368,
+      "margin": 0.0535,
+      "expectedShare": 0.4271
+    },
+    {
+      "area": "IG",
+      "rentals": 1546,
+      "belowC": 547,
+      "belowCShare": 0.3538,
+      "margin": 0.026,
+      "expectedShare": 0.3215
+    },
+    {
+      "area": "IP",
+      "rentals": 1269,
+      "belowC": 607,
+      "belowCShare": 0.4783,
+      "margin": 0.0327,
+      "expectedShare": 0.4506
+    },
+    {
+      "area": "KT",
+      "rentals": 1004,
+      "belowC": 335,
+      "belowCShare": 0.3337,
+      "margin": 0.0333,
+      "expectedShare": 0.3272
+    },
+    {
+      "area": "L",
+      "rentals": 2897,
+      "belowC": 759,
+      "belowCShare": 0.262,
+      "margin": 0.0254,
+      "expectedShare": 0.3435
+    },
+    {
+      "area": "LA",
+      "rentals": 988,
+      "belowC": 508,
+      "belowCShare": 0.5142,
+      "margin": 0.0467,
+      "expectedShare": 0.4298
+    },
+    {
+      "area": "LE",
+      "rentals": 2295,
+      "belowC": 1003,
+      "belowCShare": 0.437,
+      "margin": 0.034,
+      "expectedShare": 0.3622
+    },
+    {
+      "area": "LL",
+      "rentals": 1141,
+      "belowC": 600,
+      "belowCShare": 0.5259,
+      "margin": 0.0339,
+      "expectedShare": 0.4889
+    },
+    {
+      "area": "LN",
+      "rentals": 811,
+      "belowC": 336,
+      "belowCShare": 0.4143,
+      "margin": 0.0385,
+      "expectedShare": 0.3958
+    },
+    {
+      "area": "LS",
+      "rentals": 2986,
+      "belowC": 921,
+      "belowCShare": 0.3084,
+      "margin": 0.0231,
+      "expectedShare": 0.3638
+    },
+    {
+      "area": "LU",
+      "rentals": 1323,
+      "belowC": 460,
+      "belowCShare": 0.3477,
+      "margin": 0.0288,
+      "expectedShare": 0.3632
+    },
+    {
+      "area": "M",
+      "rentals": 4206,
+      "belowC": 1260,
+      "belowCShare": 0.2996,
+      "margin": 0.0251,
+      "expectedShare": 0.332
+    },
+    {
+      "area": "ME",
+      "rentals": 1513,
+      "belowC": 546,
+      "belowCShare": 0.3609,
+      "margin": 0.0281,
+      "expectedShare": 0.3604
+    },
+    {
+      "area": "MK",
+      "rentals": 1191,
+      "belowC": 356,
+      "belowCShare": 0.2989,
+      "margin": 0.0326,
+      "expectedShare": 0.2859
+    },
+    {
+      "area": "N",
+      "rentals": 4693,
+      "belowC": 1289,
+      "belowCShare": 0.2747,
+      "margin": 0.0145,
+      "expectedShare": 0.3165
+    },
+    {
+      "area": "NE",
+      "rentals": 2951,
+      "belowC": 721,
+      "belowCShare": 0.2443,
+      "margin": 0.0175,
+      "expectedShare": 0.3293
+    },
+    {
+      "area": "NG",
+      "rentals": 2794,
+      "belowC": 1187,
+      "belowCShare": 0.4248,
+      "margin": 0.0221,
+      "expectedShare": 0.379
+    },
+    {
+      "area": "NN",
+      "rentals": 1563,
+      "belowC": 560,
+      "belowCShare": 0.3583,
+      "margin": 0.0249,
+      "expectedShare": 0.3369
+    },
+    {
+      "area": "NP",
+      "rentals": 484,
+      "belowC": 228,
+      "belowCShare": 0.4711,
+      "margin": 0.0488,
+      "expectedShare": 0.3973
+    },
+    {
+      "area": "NR",
+      "rentals": 1688,
+      "belowC": 779,
+      "belowCShare": 0.4615,
+      "margin": 0.0253,
+      "expectedShare": 0.4481
+    },
+    {
+      "area": "NW",
+      "rentals": 3566,
+      "belowC": 1028,
+      "belowCShare": 0.2883,
+      "margin": 0.0185,
+      "expectedShare": 0.3309
+    },
+    {
+      "area": "OL",
+      "rentals": 1049,
+      "belowC": 339,
+      "belowCShare": 0.3232,
+      "margin": 0.0292,
+      "expectedShare": 0.3956
+    },
+    {
+      "area": "OX",
+      "rentals": 1467,
+      "belowC": 581,
+      "belowCShare": 0.396,
+      "margin": 0.0313,
+      "expectedShare": 0.3793
+    },
+    {
+      "area": "PE",
+      "rentals": 2363,
+      "belowC": 974,
+      "belowCShare": 0.4122,
+      "margin": 0.0234,
+      "expectedShare": 0.3883
+    },
+    {
+      "area": "PL",
+      "rentals": 1700,
+      "belowC": 724,
+      "belowCShare": 0.4259,
+      "margin": 0.0273,
+      "expectedShare": 0.4146
+    },
+    {
+      "area": "PO",
+      "rentals": 1888,
+      "belowC": 621,
+      "belowCShare": 0.3289,
+      "margin": 0.0247,
+      "expectedShare": 0.3461
+    },
+    {
+      "area": "PR",
+      "rentals": 1177,
+      "belowC": 459,
+      "belowCShare": 0.39,
+      "margin": 0.0344,
+      "expectedShare": 0.3877
+    },
+    {
+      "area": "RG",
+      "rentals": 1594,
+      "belowC": 586,
+      "belowCShare": 0.3676,
+      "margin": 0.0309,
+      "expectedShare": 0.3507
+    },
+    {
+      "area": "RH",
+      "rentals": 902,
+      "belowC": 309,
+      "belowCShare": 0.3426,
+      "margin": 0.0425,
+      "expectedShare": 0.3166
+    },
+    {
+      "area": "RM",
+      "rentals": 2010,
+      "belowC": 722,
+      "belowCShare": 0.3592,
+      "margin": 0.0238,
+      "expectedShare": 0.3167
+    },
+    {
+      "area": "S",
+      "rentals": 3186,
+      "belowC": 1234,
+      "belowCShare": 0.3873,
+      "margin": 0.0238,
+      "expectedShare": 0.3789
+    },
+    {
+      "area": "SA",
+      "rentals": 1513,
+      "belowC": 746,
+      "belowCShare": 0.4931,
+      "margin": 0.0292,
+      "expectedShare": 0.4605
+    },
+    {
+      "area": "SE",
+      "rentals": 4473,
+      "belowC": 1127,
+      "belowCShare": 0.252,
+      "margin": 0.0189,
+      "expectedShare": 0.2782
+    },
+    {
+      "area": "SG",
+      "rentals": 949,
+      "belowC": 277,
+      "belowCShare": 0.2919,
+      "margin": 0.0323,
+      "expectedShare": 0.3254
+    },
+    {
+      "area": "SK",
+      "rentals": 963,
+      "belowC": 344,
+      "belowCShare": 0.3572,
+      "margin": 0.0345,
+      "expectedShare": 0.3763
+    },
+    {
+      "area": "SL",
+      "rentals": 1250,
+      "belowC": 292,
+      "belowCShare": 0.2336,
+      "margin": 0.0315,
+      "expectedShare": 0.3035
+    },
+    {
+      "area": "SM",
+      "rentals": 473,
+      "belowC": 153,
+      "belowCShare": 0.3235,
+      "margin": 0.0479,
+      "expectedShare": 0.2917
+    },
+    {
+      "area": "SN",
+      "rentals": 1093,
+      "belowC": 387,
+      "belowCShare": 0.3541,
+      "margin": 0.0354,
+      "expectedShare": 0.3513
+    },
+    {
+      "area": "SO",
+      "rentals": 1622,
+      "belowC": 533,
+      "belowCShare": 0.3286,
+      "margin": 0.0273,
+      "expectedShare": 0.3417
+    },
+    {
+      "area": "SP",
+      "rentals": 622,
+      "belowC": 194,
+      "belowCShare": 0.3119,
+      "margin": 0.0525,
+      "expectedShare": 0.3177
+    },
+    {
+      "area": "SR",
+      "rentals": 846,
+      "belowC": 246,
+      "belowCShare": 0.2908,
+      "margin": 0.0413,
+      "expectedShare": 0.3653
+    },
+    {
+      "area": "SS",
+      "rentals": 1236,
+      "belowC": 506,
+      "belowCShare": 0.4094,
+      "margin": 0.032,
+      "expectedShare": 0.3101
+    },
+    {
+      "area": "ST",
+      "rentals": 1352,
+      "belowC": 537,
+      "belowCShare": 0.3972,
+      "margin": 0.0377,
+      "expectedShare": 0.3985
+    },
+    {
+      "area": "SW",
+      "rentals": 4545,
+      "belowC": 1161,
+      "belowCShare": 0.2554,
+      "margin": 0.0146,
+      "expectedShare": 0.3062
+    },
+    {
+      "area": "SY",
+      "rentals": 761,
+      "belowC": 385,
+      "belowCShare": 0.5059,
+      "margin": 0.0397,
+      "expectedShare": 0.5072
+    },
+    {
+      "area": "TA",
+      "rentals": 866,
+      "belowC": 312,
+      "belowCShare": 0.3603,
+      "margin": 0.0361,
+      "expectedShare": 0.3866
+    },
+    {
+      "area": "TF",
+      "rentals": 675,
+      "belowC": 180,
+      "belowCShare": 0.2667,
+      "margin": 0.0362,
+      "expectedShare": 0.2919
+    },
+    {
+      "area": "TN",
+      "rentals": 1318,
+      "belowC": 477,
+      "belowCShare": 0.3619,
+      "margin": 0.0338,
+      "expectedShare": 0.3721
+    },
+    {
+      "area": "TQ",
+      "rentals": 906,
+      "belowC": 419,
+      "belowCShare": 0.4625,
+      "margin": 0.0374,
+      "expectedShare": 0.4125
+    },
+    {
+      "area": "TR",
+      "rentals": 899,
+      "belowC": 491,
+      "belowCShare": 0.5462,
+      "margin": 0.0375,
+      "expectedShare": 0.4949
+    },
+    {
+      "area": "TS",
+      "rentals": 2026,
+      "belowC": 704,
+      "belowCShare": 0.3475,
+      "margin": 0.0237,
+      "expectedShare": 0.3725
+    },
+    {
+      "area": "TW",
+      "rentals": 1383,
+      "belowC": 426,
+      "belowCShare": 0.308,
+      "margin": 0.028,
+      "expectedShare": 0.3226
+    },
+    {
+      "area": "UB",
+      "rentals": 1335,
+      "belowC": 454,
+      "belowCShare": 0.3401,
+      "margin": 0.029,
+      "expectedShare": 0.327
+    },
+    {
+      "area": "W",
+      "rentals": 2836,
+      "belowC": 785,
+      "belowCShare": 0.2768,
+      "margin": 0.0199,
+      "expectedShare": 0.3473
+    },
+    {
+      "area": "WA",
+      "rentals": 1113,
+      "belowC": 367,
+      "belowCShare": 0.3297,
+      "margin": 0.0309,
+      "expectedShare": 0.3534
+    },
+    {
+      "area": "WD",
+      "rentals": 623,
+      "belowC": 251,
+      "belowCShare": 0.4029,
+      "margin": 0.0465,
+      "expectedShare": 0.3384
+    },
+    {
+      "area": "WF",
+      "rentals": 1084,
+      "belowC": 463,
+      "belowCShare": 0.4271,
+      "margin": 0.0357,
+      "expectedShare": 0.367
+    },
+    {
+      "area": "WN",
+      "rentals": 644,
+      "belowC": 214,
+      "belowCShare": 0.3323,
+      "margin": 0.0525,
+      "expectedShare": 0.3846
+    },
+    {
+      "area": "WR",
+      "rentals": 579,
+      "belowC": 231,
+      "belowCShare": 0.399,
+      "margin": 0.041,
+      "expectedShare": 0.3682
+    },
+    {
+      "area": "WS",
+      "rentals": 861,
+      "belowC": 361,
+      "belowCShare": 0.4193,
+      "margin": 0.0375,
+      "expectedShare": 0.3638
+    },
+    {
+      "area": "WV",
+      "rentals": 1092,
+      "belowC": 476,
+      "belowCShare": 0.4359,
+      "margin": 0.0328,
+      "expectedShare": 0.3872
+    },
+    {
+      "area": "YO",
+      "rentals": 1350,
+      "belowC": 639,
+      "belowCShare": 0.4733,
+      "margin": 0.0298,
+      "expectedShare": 0.4188
+    }
+  ],
+  "tooFew": [
+    {
+      "area": "EC",
+      "rentals": 279
+    },
+    {
+      "area": "HG",
+      "rentals": 222
+    },
+    {
+      "area": "LD",
+      "rentals": 111
+    },
+    {
+      "area": "TD",
+      "rentals": 17
+    },
+    {
+      "area": "WC",
+      "rentals": 225
+    }
+  ]
+}
