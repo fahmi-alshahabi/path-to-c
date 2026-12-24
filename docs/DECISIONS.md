@@ -172,3 +172,19 @@ The aim was a standard, not a likeness: no other brand's typeface, artwork, icon
 - The rating ladder is defined once (`web/src/client/ladder.ts`) and drawn by both the planner and the build.
 - The home page's sample figures (cost, odds, cap, combinations, ladder) are all checked against the planner's real output by a test.
 - The link to GOV.UK depends on that service's address format, so it's on the monthly link check.
+
+## ADR-016: Local figures by postcode area, on one page with a tile map
+
+**Context.** The site had good answers but few visitors. Local papers and landlords ask "what about here?", and the government's figures by council cover all homes, not rentals alone. The study's tables hold only the first half of each postcode (BS6), by design.
+
+**Decision.** Publish the share of private rentals below C for each postcode area with 300 or more homes, on one page (`/insights/areas/`).
+- **Postcode areas, not councils:** the data supports them without adding any location detail to the tables. The page says that an area is wider than the town it's named after, and links to the council figures.
+- **One page, not 100:** a page per area would be nearly identical copies, which readers and search engines both dislike. A link such as `#BS` opens one area, so an article can still point at its own.
+- **Tiles, not a map of boundaries:** real boundaries would hide London and need Ordnance Survey mapping. Equal tiles make every area as easy to find and tap. The layout was found by a small optimiser, then adjusted by hand.
+- **Stricter counting than the national study** (DATA_REPORT §8): one bulk survey was enough to move Redhill by 18 points. Every figure comes with its margin.
+- **The table is the only copy of the numbers.** The search, card and map read it, so they can't disagree, and the page still works without scripts.
+
+**Consequences.**
+- The search runs in the browser, so a typed postcode, town or county is never sent anywhere.
+- Place names are hand-written. Over 1,000 were checked against the register's own addresses, and tests check that each one finds its area.
+- Figures quoted in print won't change when the study is refreshed, but the page will. The page shows its dates, and MAINTENANCE.md says to check quoted figures.

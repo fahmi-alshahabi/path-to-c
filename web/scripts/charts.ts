@@ -4,6 +4,7 @@
  *
  *   <!-- bar:43 -->            one horizontal bar, 43% long (the figure sits beside it as text)
  *   <!-- share:53,30,17 -->    one bar split into three or four parts of a whole
+ *   <!-- area-bar:64,19,17 --> an area's rentals: at C, likely within the cap, unlikely to
  *   <!-- key:0,3 -->           the colour key for the first of a bar's three parts
  *   <!-- ring:85 -->           a ring filled to 85%, with the figure inside
  *   <!-- cap:1715,10000 -->    how much of the cost cap a plan uses
@@ -65,13 +66,13 @@ export function bar(percent: number): string {
   return `<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="100" height="10" fill="${TRACK}"/><rect width="${width}" height="10" fill="${ACCENT}"/></svg>`;
 }
 
-export function share(parts: readonly number[]): string {
+export function share(parts: readonly number[], outOf = parts.length): string {
   const total = parts.reduce((a, b) => a + b, 0);
   let x = 0;
   const rects = parts.map((part, i) => {
     const width = (100 * part) / total;
     // A thin gap of page colour keeps neighbouring parts apart.
-    const rect = `<rect x="${x.toFixed(2)}" width="${(width - (i < parts.length - 1 ? 0.5 : 0)).toFixed(2)}" height="10" fill="${shareColour(i, parts.length)}"/>`;
+    const rect = `<rect x="${x.toFixed(2)}" width="${(width - (i < parts.length - 1 ? 0.5 : 0)).toFixed(2)}" height="10" fill="${shareColour(i, outOf)}"/>`;
     x += width;
     return rect;
   });
@@ -157,24 +158,30 @@ export function calibrationChart(bins: readonly CalibrationBin[]): string {
 
 /** Fills in every chart comment on a page. An unknown one fails the build. */
 export function addCharts(html: string, study: Study): string {
-  return html
-    .replace(/<!--\s*bar:([\d.]+)\s*-->/g, (_match, value: string) => bar(Number(value)))
-    .replace(/<!--\s*key:(\d),(\d)\s*-->/g, (_match, index: string, parts: string) =>
-      key(Number(index), Number(parts)),
-    )
-    .replace(/<!--\s*share:([\d.,]+)\s*-->/g, (_match, list: string) =>
-      share(list.split(",").map(Number)),
-    )
-    .replace(/<!--\s*ring:(\d+)\s*-->/g, (_match, percent: string) => ring(Number(percent)))
-    .replace(/<!--\s*cap:(\d+),(\d+)\s*-->/g, (_match, used: string, cap: string) =>
-      capBar(Number(used), Number(cap)),
-    )
-    .replace(/<!--\s*dots:(\d+)\s*-->/g, (_match, total: string) => dots(Number(total)))
-    .replace(/<!--\s*ladder:(\d+),(\d+)\s*-->/g, (_match, now: string, plan: string) =>
-      ladderChart(Number(now), Number(plan)),
-    )
-    .replace(/<!--\s*chart:([\w-]+)\s*-->/g, (_match, name: string) => {
-      if (name !== "calibration") throw new Error(`Unknown chart: ${name}`);
-      return calibrationChart(study.calibration);
-    });
+  return (
+    html
+      .replace(/<!--\s*bar:([\d.]+)\s*-->/g, (_match, value: string) => bar(Number(value)))
+      .replace(/<!--\s*key:(\d),(\d)\s*-->/g, (_match, index: string, parts: string) =>
+        key(Number(index), Number(parts)),
+      )
+      .replace(/<!--\s*share:([\d.,]+)\s*-->/g, (_match, list: string) =>
+        share(list.split(",").map(Number)),
+      )
+      // The first three of the four-part colours, so "at C already" is the same green everywhere.
+      .replace(/<!--\s*area-bar:([\d,]+)\s*-->/g, (_match, list: string) =>
+        share(list.split(",").map(Number), 4),
+      )
+      .replace(/<!--\s*ring:(\d+)\s*-->/g, (_match, percent: string) => ring(Number(percent)))
+      .replace(/<!--\s*cap:(\d+),(\d+)\s*-->/g, (_match, used: string, cap: string) =>
+        capBar(Number(used), Number(cap)),
+      )
+      .replace(/<!--\s*dots:(\d+)\s*-->/g, (_match, total: string) => dots(Number(total)))
+      .replace(/<!--\s*ladder:(\d+),(\d+)\s*-->/g, (_match, now: string, plan: string) =>
+        ladderChart(Number(now), Number(plan)),
+      )
+      .replace(/<!--\s*chart:([\w-]+)\s*-->/g, (_match, name: string) => {
+        if (name !== "calibration") throw new Error(`Unknown chart: ${name}`);
+        return calibrationChart(study.calibration);
+      })
+  );
 }

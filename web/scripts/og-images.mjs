@@ -7,7 +7,8 @@
  */
 import { mkdirSync, readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
-import { ACCENT, BASE_CSS, drawing, logo, render, street } from "./brand.mjs";
+import { AREAS } from "./area-names.ts";
+import { ACCENT, BASE_CSS, drawing, INK, logo, MUTED, render, street } from "./brand.mjs";
 
 const out = process.argv[2] ?? "public/og";
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -16,6 +17,7 @@ const simulation = json("../data/study/simulation.json");
 const summary = json("../data/study/study-summary.json");
 const gas = json("../data/study/gas-boilers.json");
 const evidence = json("src/core/evidence.json");
+const areas = json("../data/study/areas.json");
 
 const pct = (x) => `${Math.round(x * 100)}%`;
 const gbp = (x) => `£${(Math.round(x / 10) * 10).toLocaleString("en-GB")}`;
@@ -27,6 +29,11 @@ const NAMES = {
   maisonette: ["maisonette", "Maisonettes"],
   bungalow: ["bungalow", "Bungalows"],
 };
+
+function localFigure(code) {
+  const { belowCShare } = areas.areas.find((a) => a.area === code);
+  return `${pct(belowCShare)} around ${AREAS[code][0]}`;
+}
 
 const images = [
   {
@@ -46,6 +53,15 @@ const images = [
       `${pct(summary.private_rentals_below_c_share)} of private rentals are below C`,
       `${pct(simulation.shareWithinCap)} of those can reach C within the cap`,
       `Backtested on ${evidence.backtest.pairs} real before/after EPCs`,
+    ],
+  },
+  {
+    name: "areas",
+    title: "How many rentals near you are below EPC C?",
+    chips: [
+      `${pct(areas.national.belowCShare)} across England and Wales`,
+      localFigure(areas.highest.areas[0]),
+      localFigure(areas.lowest.areas.at(-1)),
     ],
   },
   {
@@ -80,24 +96,45 @@ const images = [
 const escapeHtml = (s) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
-/** Guides show their own drawing; every other page shows the street. */
+/** The map from the local figures page, in the stylesheet's own shades. */
+function areaMap() {
+  const page = readFileSync("insights/areas/index.html", "utf8");
+  const shades = readFileSync("src/client/styles/main.css", "utf8").match(/\.shade-\d \{[^}]*\}/g);
+  const [svg] = /<svg class="map__tiles"[\s\S]*?<\/svg>/.exec(page);
+  return `<style>
+    :root { --ink: ${INK}; --muted: ${MUTED}; --surface-strong: #e9edee; }
+    ${shades.join("\n")}
+    .map__tiles { position: absolute; right: 60px; top: 39px; width: 414px; height: 552px; }
+    .map__tiles rect { fill: var(--shade); stroke: rgb(117 59 21 / 35%); stroke-width: 0.2; }
+    .map__tiles text { fill: var(--on-shade); font-size: 4px; font-weight: 600; letter-spacing: 0; text-anchor: middle; }
+    .map__ring { display: none; }
+  </style>${svg}`;
+}
+
+/** Guides show their own drawing, and the local figures their map; other pages show the street. */
+function picture(name, type) {
+  if (type) return `<div class="art">${drawing(type)}</div>`;
+  return name === "areas" ? areaMap() : street;
+}
+
 function html({ name, title, chips }) {
   const type = name.startsWith("guide-") ? name.slice("guide-".length) : null;
+  const plain = type || name === "areas";
   return `<!doctype html><html><head><meta charset="utf-8"><style>
     ${BASE_CSS}
-    body { width: 1200px; height: 630px; ${type ? "background: #ffffff;" : ""} }
+    body { width: 1200px; height: 630px; ${plain ? "background: #ffffff;" : ""} }
     .street { position: absolute; right: 0; bottom: 0; width: 1200px; }
-    .copy { position: absolute; inset: 54px auto auto 64px; width: ${type ? 540 : 720}px; }
+    .copy { position: absolute; inset: 54px auto auto 64px; width: ${name === "areas" ? 620 : type ? 540 : 720}px; }
     .logo { font-size: 32px; }
-    h1 { margin-top: ${type ? 74 : 42}px; font-size: ${type ? 58 : 66}px; }
-    ul { margin-top: 26px; width: 520px; list-style: none; font-size: ${type ? 26 : 24}px; line-height: 32px; }
+    h1 { margin-top: ${plain ? 74 : 42}px; font-size: ${plain ? 58 : 66}px; }
+    ul { margin-top: 26px; width: 520px; list-style: none; font-size: ${plain ? 26 : 24}px; line-height: 32px; }
     li { position: relative; padding: 6px 0 6px 36px; }
     li::before { content: ""; position: absolute; left: 4px; top: 11px; width: 9px; height: 17px;
       border: solid ${ACCENT}; border-width: 0 3px 3px 0; transform: rotate(45deg); }
     .art { position: absolute; right: 56px; top: 132px; width: 512px; height: 366px; border-radius: 32px; overflow: hidden; }
     .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
   </style></head><body>
-    ${type ? `<div class="art">${drawing(type)}</div>` : street}
+    ${picture(name, type)}
     <div class="copy">
       ${logo(42)}
       <h1>${escapeHtml(title).replaceAll("-", "\u2011")}</h1>

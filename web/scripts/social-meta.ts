@@ -8,6 +8,7 @@ const IMAGE_RULES: ReadonlyArray<[RegExp, string]> = [
   [/^\/guides\/([\w-]+)\/$/, "guide-$1"],
   [/^\/guides\/$/, "guides"],
   [/^\/insights\/$/, "insights"],
+  [/^\/insights\/areas\/$/, "areas"],
   [/^\/rules\/$/, "rules"],
 ];
 

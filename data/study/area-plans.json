@@ -1,0 +1,610 @@
+{
+  "generatedOn": "2026-12-24",
+  "national": {
+    "homes": 55921,
+    "withinCapShare": 0.5274,
+    "medianCost": 9340
+  },
+  "areas": [
+    {
+      "area": "AL",
+      "homes": 158,
+      "withinCapShare": 0.4747,
+      "medianCost": 9340
+    },
+    {
+      "area": "B",
+      "homes": 2389,
+      "withinCapShare": 0.5471,
+      "medianCost": 9340
+    },
+    {
+      "area": "BA",
+      "homes": 463,
+      "withinCapShare": 0.4298,
+      "medianCost": 9540
+    },
+    {
+      "area": "BB",
+      "homes": 568,
+      "withinCapShare": 0.5211,
+      "medianCost": 9340
+    },
+    {
+      "area": "BD",
+      "homes": 603,
+      "withinCapShare": 0.6053,
+      "medianCost": 9187.5
+    },
+    {
+      "area": "BH",
+      "homes": 503,
+      "withinCapShare": 0.503,
+      "medianCost": 8790
+    },
+    {
+      "area": "BL",
+      "homes": 317,
+      "withinCapShare": 0.5678,
+      "medianCost": 9090
+    },
+    {
+      "area": "BN",
+      "homes": 725,
+      "withinCapShare": 0.5517,
+      "medianCost": 9245
+    },
+    {
+      "area": "BR",
+      "homes": 201,
+      "withinCapShare": 0.597,
+      "medianCost": 9292.5
+    },
+    {
+      "area": "BS",
+      "homes": 906,
+      "withinCapShare": 0.564,
+      "medianCost": 9340
+    },
+    {
+      "area": "CA",
+      "homes": 215,
+      "withinCapShare": 0.3721,
+      "medianCost": 10332.5
+    },
+    {
+      "area": "CB",
+      "homes": 458,
+      "withinCapShare": 0.441,
+      "medianCost": 10140
+    },
+    {
+      "area": "CF",
+      "homes": 835,
+      "withinCapShare": 0.5629,
+      "medianCost": 9340
+    },
+    {
+      "area": "CH",
+      "homes": 667,
+      "withinCapShare": 0.5217,
+      "medianCost": 9340
+    },
+    {
+      "area": "CM",
+      "homes": 440,
+      "withinCapShare": 0.5318,
+      "medianCost": 9090
+    },
+    {
+      "area": "CO",
+      "homes": 428,
+      "withinCapShare": 0.4159,
+      "medianCost": 9340
+    },
+    {
+      "area": "CR",
+      "homes": 498,
+      "withinCapShare": 0.6908,
+      "medianCost": 9275
+    },
+    {
+      "area": "CT",
+      "homes": 473,
+      "withinCapShare": 0.5011,
+      "medianCost": 9340
+    },
+    {
+      "area": "CV",
+      "homes": 772,
+      "withinCapShare": 0.5259,
+      "medianCost": 9340
+    },
+    {
+      "area": "CW",
+      "homes": 282,
+      "withinCapShare": 0.4681,
+      "medianCost": 10290
+    },
+    {
+      "area": "DA",
+      "homes": 388,
+      "withinCapShare": 0.5902,
+      "medianCost": 9340
+    },
+    {
+      "area": "DE",
+      "homes": 742,
+      "withinCapShare": 0.5,
+      "medianCost": 9340
+    },
+    {
+      "area": "DH",
+      "homes": 209,
+      "withinCapShare": 0.5024,
+      "medianCost": 9340
+    },
+    {
+      "area": "DL",
+      "homes": 313,
+      "withinCapShare": 0.4792,
+      "medianCost": 10140
+    },
+    {
+      "area": "DN",
+      "homes": 952,
+      "withinCapShare": 0.5389,
+      "medianCost": 9340
+    },
+    {
+      "area": "DT",
+      "homes": 198,
+      "withinCapShare": 0.3384,
+      "medianCost": 10650
+    },
+    {
+      "area": "DY",
+      "homes": 335,
+      "withinCapShare": 0.4806,
+      "medianCost": 9340
+    },
+    {
+      "area": "E",
+      "homes": 1529,
+      "withinCapShare": 0.6599,
+      "medianCost": 9340
+    },
+    {
+      "area": "EN",
+      "homes": 389,
+      "withinCapShare": 0.6684,
+      "medianCost": 9090
+    },
+    {
+      "area": "EX",
+      "homes": 687,
+      "withinCapShare": 0.3755,
+      "medianCost": 10290
+    },
+    {
+      "area": "FY",
+      "homes": 518,
+      "withinCapShare": 0.5869,
+      "medianCost": 9090
+    },
+    {
+      "area": "GL",
+      "homes": 591,
+      "withinCapShare": 0.4095,
+      "medianCost": 9990
+    },
+    {
+      "area": "GU",
+      "homes": 395,
+      "withinCapShare": 0.4886,
+      "medianCost": 9325
+    },
+    {
+      "area": "HA",
+      "homes": 727,
+      "withinCapShare": 0.6768,
+      "medianCost": 9340
+    },
+    {
+      "area": "HD",
+      "homes": 302,
+      "withinCapShare": 0.5298,
+      "medianCost": 9340
+    },
+    {
+      "area": "HP",
+      "homes": 309,
+      "withinCapShare": 0.5146,
+      "medianCost": 9090
+    },
+    {
+      "area": "HR",
+      "homes": 211,
+      "withinCapShare": 0.2607,
+      "medianCost": 12590
+    },
+    {
+      "area": "HU",
+      "homes": 342,
+      "withinCapShare": 0.4912,
+      "medianCost": 9340
+    },
+    {
+      "area": "HX",
+      "homes": 166,
+      "withinCapShare": 0.5783,
+      "medianCost": 9340
+    },
+    {
+      "area": "IG",
+      "homes": 547,
+      "withinCapShare": 0.713,
+      "medianCost": 9090
+    },
+    {
+      "area": "IP",
+      "homes": 607,
+      "withinCapShare": 0.3114,
+      "medianCost": 12065
+    },
+    {
+      "area": "KT",
+      "homes": 335,
+      "withinCapShare": 0.6239,
+      "medianCost": 9325
+    },
+    {
+      "area": "L",
+      "homes": 759,
+      "withinCapShare": 0.5837,
+      "medianCost": 9325
+    },
+    {
+      "area": "LA",
+      "homes": 508,
+      "withinCapShare": 0.4331,
+      "medianCost": 9340
+    },
+    {
+      "area": "LE",
+      "homes": 1003,
+      "withinCapShare": 0.5055,
+      "medianCost": 9340
+    },
+    {
+      "area": "LL",
+      "homes": 600,
+      "withinCapShare": 0.4133,
+      "medianCost": 10140
+    },
+    {
+      "area": "LN",
+      "homes": 336,
+      "withinCapShare": 0.3839,
+      "medianCost": 10590
+    },
+    {
+      "area": "LS",
+      "homes": 921,
+      "withinCapShare": 0.5744,
+      "medianCost": 9090
+    },
+    {
+      "area": "LU",
+      "homes": 460,
+      "withinCapShare": 0.7196,
+      "medianCost": 9090
+    },
+    {
+      "area": "M",
+      "homes": 1260,
+      "withinCapShare": 0.6111,
+      "medianCost": 9090
+    },
+    {
+      "area": "ME",
+      "homes": 546,
+      "withinCapShare": 0.5385,
+      "medianCost": 9340
+    },
+    {
+      "area": "MK",
+      "homes": 356,
+      "withinCapShare": 0.5927,
+      "medianCost": 9090
+    },
+    {
+      "area": "N",
+      "homes": 1289,
+      "withinCapShare": 0.6486,
+      "medianCost": 9340
+    },
+    {
+      "area": "NE",
+      "homes": 721,
+      "withinCapShare": 0.5229,
+      "medianCost": 9340
+    },
+    {
+      "area": "NG",
+      "homes": 1187,
+      "withinCapShare": 0.5055,
+      "medianCost": 9340
+    },
+    {
+      "area": "NN",
+      "homes": 560,
+      "withinCapShare": 0.5857,
+      "medianCost": 9340
+    },
+    {
+      "area": "NP",
+      "homes": 228,
+      "withinCapShare": 0.5263,
+      "medianCost": 9340
+    },
+    {
+      "area": "NR",
+      "homes": 779,
+      "withinCapShare": 0.3864,
+      "medianCost": 10440
+    },
+    {
+      "area": "NW",
+      "homes": 1028,
+      "withinCapShare": 0.6138,
+      "medianCost": 9340
+    },
+    {
+      "area": "OL",
+      "homes": 339,
+      "withinCapShare": 0.587,
+      "medianCost": 9090
+    },
+    {
+      "area": "OX",
+      "homes": 581,
+      "withinCapShare": 0.3907,
+      "medianCost": 10290
+    },
+    {
+      "area": "PE",
+      "homes": 974,
+      "withinCapShare": 0.423,
+      "medianCost": 9575
+    },
+    {
+      "area": "PL",
+      "homes": 724,
+      "withinCapShare": 0.3715,
+      "medianCost": 10290
+    },
+    {
+      "area": "PO",
+      "homes": 621,
+      "withinCapShare": 0.5862,
+      "medianCost": 9090
+    },
+    {
+      "area": "PR",
+      "homes": 459,
+      "withinCapShare": 0.5599,
+      "medianCost": 9090
+    },
+    {
+      "area": "RG",
+      "homes": 586,
+      "withinCapShare": 0.4778,
+      "medianCost": 9325
+    },
+    {
+      "area": "RH",
+      "homes": 309,
+      "withinCapShare": 0.4725,
+      "medianCost": 9090
+    },
+    {
+      "area": "RM",
+      "homes": 722,
+      "withinCapShare": 0.6814,
+      "medianCost": 9090
+    },
+    {
+      "area": "S",
+      "homes": 1234,
+      "withinCapShare": 0.4943,
+      "medianCost": 9340
+    },
+    {
+      "area": "SA",
+      "homes": 746,
+      "withinCapShare": 0.4397,
+      "medianCost": 9340
+    },
+    {
+      "area": "SE",
+      "homes": 1127,
+      "withinCapShare": 0.6646,
+      "medianCost": 9340
+    },
+    {
+      "area": "SG",
+      "homes": 277,
+      "withinCapShare": 0.4874,
+      "medianCost": 9090
+    },
+    {
+      "area": "SK",
+      "homes": 344,
+      "withinCapShare": 0.5262,
+      "medianCost": 9090
+    },
+    {
+      "area": "SL",
+      "homes": 292,
+      "withinCapShare": 0.6267,
+      "medianCost": 9090
+    },
+    {
+      "area": "SM",
+      "homes": 153,
+      "withinCapShare": 0.7451,
+      "medianCost": 9090
+    },
+    {
+      "area": "SN",
+      "homes": 387,
+      "withinCapShare": 0.4083,
+      "medianCost": 9707.5
+    },
+    {
+      "area": "SO",
+      "homes": 533,
+      "withinCapShare": 0.4484,
+      "medianCost": 9090
+    },
+    {
+      "area": "SP",
+      "homes": 194,
+      "withinCapShare": 0.3093,
+      "medianCost": 10355
+    },
+    {
+      "area": "SR",
+      "homes": 246,
+      "withinCapShare": 0.561,
+      "medianCost": 9090
+    },
+    {
+      "area": "SS",
+      "homes": 506,
+      "withinCapShare": 0.5672,
+      "medianCost": 9340
+    },
+    {
+      "area": "ST",
+      "homes": 537,
+      "withinCapShare": 0.5009,
+      "medianCost": 9340
+    },
+    {
+      "area": "SW",
+      "homes": 1161,
+      "withinCapShare": 0.5771,
+      "medianCost": 9340
+    },
+    {
+      "area": "SY",
+      "homes": 385,
+      "withinCapShare": 0.2909,
+      "medianCost": 12360
+    },
+    {
+      "area": "TA",
+      "homes": 312,
+      "withinCapShare": 0.3429,
+      "medianCost": 10540
+    },
+    {
+      "area": "TF",
+      "homes": 180,
+      "withinCapShare": 0.5167,
+      "medianCost": 9105
+    },
+    {
+      "area": "TN",
+      "homes": 477,
+      "withinCapShare": 0.4172,
+      "medianCost": 9940
+    },
+    {
+      "area": "TQ",
+      "homes": 419,
+      "withinCapShare": 0.3962,
+      "medianCost": 9840
+    },
+    {
+      "area": "TR",
+      "homes": 491,
+      "withinCapShare": 0.3259,
+      "medianCost": 12030
+    },
+    {
+      "area": "TS",
+      "homes": 704,
+      "withinCapShare": 0.5526,
+      "medianCost": 9325
+    },
+    {
+      "area": "TW",
+      "homes": 426,
+      "withinCapShare": 0.6221,
+      "medianCost": 9340
+    },
+    {
+      "area": "UB",
+      "homes": 454,
+      "withinCapShare": 0.6498,
+      "medianCost": 9090
+    },
+    {
+      "area": "W",
+      "homes": 785,
+      "withinCapShare": 0.5452,
+      "medianCost": 9340
+    },
+    {
+      "area": "WA",
+      "homes": 367,
+      "withinCapShare": 0.5967,
+      "medianCost": 9090
+    },
+    {
+      "area": "WD",
+      "homes": 251,
+      "withinCapShare": 0.6056,
+      "medianCost": 9090
+    },
+    {
+      "area": "WF",
+      "homes": 463,
+      "withinCapShare": 0.5724,
+      "medianCost": 9340
+    },
+    {
+      "area": "WN",
+      "homes": 214,
+      "withinCapShare": 0.5561,
+      "medianCost": 9090
+    },
+    {
+      "area": "WR",
+      "homes": 231,
+      "withinCapShare": 0.3723,
+      "medianCost": 10390
+    },
+    {
+      "area": "WS",
+      "homes": 361,
+      "withinCapShare": 0.4903,
+      "medianCost": 9340
+    },
+    {
+      "area": "WV",
+      "homes": 476,
+      "withinCapShare": 0.521,
+      "medianCost": 9340
+    },
+    {
+      "area": "YO",
+      "homes": 639,
+      "withinCapShare": 0.4006,
+      "medianCost": 10290
+    }
+  ]
+}

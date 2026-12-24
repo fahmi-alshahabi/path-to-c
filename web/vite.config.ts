@@ -55,6 +55,7 @@ const pages: Record<string, string> = {
   rules: "rules/index.html",
   methodology: "methodology/index.html",
   insights: "insights/index.html",
+  areas: "insights/areas/index.html",
   ...(existsSync(resolve(guideDir, "index.html")) ? { guides: "guides/index.html" } : {}),
   ...Object.fromEntries(guides),
   about: "about/index.html",

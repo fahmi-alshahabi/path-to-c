@@ -67,7 +67,21 @@ Tips usually convert worse than a paid product, but they cost nothing to build a
    ✅ **Google Search Console, done 20 December 2026.** It is a URL-prefix property, verified with an HTML tag on the home page; don't remove that tag. The sitemap is submitted, and Google's live test says "Page can be indexed".
    - The home page is on Google, and indexing was requested for the gas boiler guide on 23 December 2026. For any new page, use "Request indexing" in the URL Inspection bar once (there's a daily quota).
    - Optional: [Bing Webmaster Tools](https://www.bing.com/webmasters) can import the verified site from Search Console in one step. It needs you to sign in there.
-5. **Local press and newsletters.** "X% of rentals in Bristol are below C" is a local story. Pitch it to the Bristol Post or Bristol24/7, and to landlord association newsletters. A pitch costs only an email.
+   - **Local figures** are live at `/insights/areas/` (24 December 2026): the share of private rentals below C in 100 postcode areas, with a map. It targets "EPC C rentals in <town>". An address such as `/insights/areas/#BS` opens one area.
+5. **Local papers, January 2027.** Every area has its own figure now, so each paper gets its own story. Send one short email per paper, with the figure, what's behind it, and the link to its area. **The owner approves each email before it goes.** Start with the areas that have the most to say:
+
+   | Area | Below C | The story |
+   |---|---|---|
+   | Carlisle (CA) | 56% | The highest in England and Wales |
+   | Truro (TR) | 55% | Second highest, and only a third of those could get there within the cap |
+   | North Wales (LL) | 53% | The highest in Wales |
+   | Birmingham (B) | 47% | Homes like these would usually be at 38%. The data can't say why |
+   | Bristol (BS) | 32% | Better than average, and where the planner was made |
+   | Liverpool (L) | 26% | One of the lowest, when homes like these would usually be at 34% |
+   | Newcastle (NE) | 24% | The second lowest anywhere |
+
+   - Always give the margin, and say that these are rentals assessed since June 2025, not every rental.
+   - Check each paper's own rules and contact page first. If there's no reply after a week, leave it there.
 6. **Letting agents.** Email ten local agents with an offer: a free tool their landlords can use, with no catch.
 
 ## 90-day plan (owner time: about 1 hour a week)

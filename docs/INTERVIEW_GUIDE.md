@@ -68,6 +68,9 @@ From repeat certificates of the *same unchanged home*: same UPRN, identical reco
 
 If each rating is the truth plus independent noise of SD σ, the difference between two ratings has SD σ√2. So σ = SD(diff)/√2. I used a robust SD (1.4826 × MAD) because a few certificates have data-entry errors, and bootstrapped a 95% confidence interval. See [DATA_REPORT.md](DATA_REPORT.md) for the numbers.
 
+**You published figures for 100 areas. Why should anyone trust them?**
+Small samples are easy to knock off course, so I looked at the odd ones first. Redhill came out at 52% below C, far above its neighbours. The cause was one landlord's survey: 492 homes assessed in a single week. Without bulk surveys it's 34%. So they're left out everywhere, each home counts once, and an area needs 300 homes to get a figure. Homes assessed together tend to be alike, so the margins treat each week in each district as one group instead of assuming every home is independent. Then I compared each area with what its mix of homes would suggest. Type, age and heating explain 64% of the differences, and the page says plainly that the data can't explain the rest. See [DATA_REPORT.md](DATA_REPORT.md) section 8.
+
 **What are the assumptions, and where could they break?**
 - Noise independent of the true rating. It may be larger for unusual homes.
 - Identical descriptions meaning an unchanged home. Assessors may describe the same wall differently, which *inflates* σ, so the estimate is conservative.
@@ -98,10 +101,10 @@ Selection: post-works EPCs are often grant-scheme jobs, sometimes lodged by the 
 ### Quality, security and operations
 
 **How is it tested?**
-- About 430 Vitest tests: unit, property-based, worker and page tests. One checks that the generated guide pages still match the data, another that every page quoting the backtest matches its results file;
-- 91 Playwright tests on desktop and mobile;
+- About 590 Vitest tests: unit, property-based, worker and page tests. One checks that the generated guide pages still match the data, another that every page quoting the backtest matches its results file;
+- 115 Playwright tests on desktop and mobile;
 - axe WCAG 2.1 AA checks on every page type;
-- 50 pytest tests, plus strict mypy;
+- 79 pytest tests, plus strict mypy;
 - a post-deploy smoke test, including the sitemap.
 
 **What did CI catch?**

@@ -6,6 +6,7 @@ const PAGES: Array<[string, string]> = [
   ["/plan/?example=terrace", "home"],
   ["/rules/", "rules"],
   ["/insights/", "insights"],
+  ["/insights/areas/", "areas"],
   ["/guides/", "guides"],
   ["/guides/terraced-house/", "guide-terraced-house"],
   ["/guides/gas-boiler/", "guide-gas-boiler"],

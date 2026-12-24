@@ -6,6 +6,8 @@ const PAGES = [
   "/plan/?example=terrace",
   "/rules/",
   "/insights/",
+  "/insights/areas/",
+  "/insights/areas/#BS",
   "/guides/",
   "/guides/terraced-house/",
   "/guides/flat/",

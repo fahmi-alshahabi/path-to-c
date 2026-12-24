@@ -39,6 +39,7 @@ describe("static pages", () => {
       "guides/semi-detached-house/index.html",
       "guides/terraced-house/index.html",
       "index.html",
+      "insights/areas/index.html",
       "insights/index.html",
       "methodology/index.html",
       "plan/index.html",

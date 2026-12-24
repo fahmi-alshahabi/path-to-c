@@ -26,6 +26,7 @@ const pages = [
   ["example/", "plan/index.html", "/plan/?example=terrace"],
   ["rules/", "rules/index.html", "/rules/"],
   ["insights/", "insights/index.html", "/insights/"],
+  ["insights/areas/", "insights/areas/index.html", "/insights/areas/"],
   ["guides/", "guides/index.html", "/guides/"],
   ...readdirSync(join(distDir, "guides"), { withFileTypes: true })
     .filter((d) => d.isDirectory())

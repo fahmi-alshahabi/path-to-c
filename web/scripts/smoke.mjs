@@ -47,6 +47,7 @@ await check("static pages", async () => {
     "/plan/",
     "/rules/",
     "/insights/",
+    "/insights/areas/",
     "/guides/",
     "/guides/terraced-house/",
     "/guides/flat/",

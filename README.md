@@ -4,7 +4,7 @@
 
 **The cheapest realistic route to EPC band C for a rental home in England or Wales.** Free and independent, with no sign-up.
 
-**Live: <https://path-to-c.path-to-c-web.workers.dev>** · [Example plan](https://path-to-c.path-to-c-web.workers.dev/plan/?example=terrace) · [Data insights](https://path-to-c.path-to-c-web.workers.dev/insights/) · [Guides by property type](https://path-to-c.path-to-c-web.workers.dev/guides/) · [About](https://path-to-c.path-to-c-web.workers.dev/about/) · [Support it on Ko-fi](https://ko-fi.com/fahmi_alshahabi)
+**Live: <https://path-to-c.path-to-c-web.workers.dev>** · [Example plan](https://path-to-c.path-to-c-web.workers.dev/plan/?example=terrace) · [Data insights](https://path-to-c.path-to-c-web.workers.dev/insights/) · [Rentals by area](https://path-to-c.path-to-c-web.workers.dev/insights/areas/) · [Guides by property type](https://path-to-c.path-to-c-web.workers.dev/guides/) · [About](https://path-to-c.path-to-c-web.workers.dev/about/) · [Support it on Ko-fi](https://ko-fi.com/fahmi_alshahabi)
 
 From 1 October 2030, every private tenancy must meet a higher energy-efficiency standard. A home rated **C on today's EPC rating, on an EPC lodged by 30 September 2029,** counts as compliant until that EPC expires. Path to C reads the property's own EPC from the government register, tests every combination of the measures the assessor recommended, and shows the **cheapest plan that is likely to reach C**. It also covers:
 
@@ -24,6 +24,7 @@ From 1 October 2030, every private tenancy must meet a higher energy-efficiency 
 From 1,126,300 certificates lodged in 2025–26, and the production planner run over 20,000 real private rentals ([full report](docs/DATA_REPORT.md)):
 
 - **36%** of private rentals assessed under today's method (RdSAP 10) are below band C.
+- **Where you are matters:** it runs from 23% around Slough to 56% around Carlisle. Where more rentals are below C, fewer can get there within the cap. See [the map and figures for 100 postcode areas](https://path-to-c.path-to-c-web.workers.dev/insights/areas/).
 - **53%** of those can likely reach C within the £10,000 cap. Detached houses are hardest at 31%, then bungalows at 35%; terraced houses do best at 58%.
 - **1 in 6** homes assessed twice with no recorded change landed in a different band. Hence plans aim above the line. Reassessment noise is about 3 SAP points, checked against 404 repeat EPCs.
 - Heating upgrades show clear **diminishing returns**: about −0.5 points of uplift per point the home already scores.
@@ -65,7 +66,7 @@ These findings were published as an article on [Property118](https://www.propert
 | Document | What it covers |
 |---|---|
 | [Architecture](docs/ARCHITECTURE.md) | How the system fits together |
-| [Decision records](docs/DECISIONS.md) | 15 design decisions and their trade-offs |
+| [Decision records](docs/DECISIONS.md) | 16 design decisions and their trade-offs |
 | [Regulations](docs/REGULATIONS.md) | The rules the planner implements |
 | [Data report](docs/DATA_REPORT.md) | The study's method, numbers and limitations |
 | [Deployment](docs/DEPLOYMENT.md) | Deploying, rolling back and free-plan limits |
@@ -104,7 +105,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\dev.ps1
 
 Then open <http://127.0.0.1:8787/plan/?example=terrace>. For live postcode lookups, save a GOV.UK EPC API token in `.secrets/epc_api_token.txt`, which is git-ignored.
 
-## Tests (585 automated)
+## Tests (783 automated)
 
 Run the web suites with:
 
@@ -118,14 +119,15 @@ Run the pipeline suite with:
 cd pipeline; pytest -q
 ```
 
-- **432 Vitest tests:**
+- **589 Vitest tests:**
   - domain logic, checked against the government's own sample certificates;
   - the optimiser, compared with brute force on 300 random cases (fast-check), plus a property test that the out-of-order correction never overshoots the certificate's own path;
   - the Worker: validation, error mapping, rate limiting, and a test that no full postcode or token is ever logged;
   - the usage counter: event names built only from fixed patterns, the beacon's validation and rate limit, the locked stats route, and the Durable Object's SQL run against Node's built-in SQLite;
-  - every page: CSP compliance, encoding and metadata. The generated guide pages must match the data they were built from, every page that quotes the backtest must match `evidence.json`, the gas boiler figures must match the study, claims made in words ("two in three") must still hold, and the rules page's check date must match the planner's. The home page's sample plan must equal the planner's real output, and every chart bar must match the figure beside it.
-- **91 Playwright tests** on desktop and mobile: search, planner, quotes, plan feedback, errors, print, small screens under a wide-font stress test, results, plan summary (within the cap, over it, or out of reach) and tables in view on a phone, and **axe WCAG 2.1 AA** checks on 13 pages, the open phone menu and a long, filtered results list.
-- **62 pytest tests:** cross-language contract tests ensuring Python reads certificates exactly as the web app does, solar PV parsing, before/after pair detection, and the aggregates behind the guides, including homes with a gas boiler.
+  - every page: CSP compliance, encoding and metadata. The generated guide pages must match the data they were built from, every page that quotes the backtest must match `evidence.json`, the gas boiler figures must match the study, claims made in words ("two in three") must still hold, and the rules page's check date must match the planner's. The home page's sample plan must equal the planner's real output, and every chart bar must match the figure beside it;
+  - the local figures: all 105 postcode areas are found by postcode, by name, by county and by every place listed for them, each one is on the map in the right shade, and every number and claim on the page matches the data.
+- **115 Playwright tests** on desktop and mobile: search, planner, local figures (search, map, deep links, no scripts), quotes, plan feedback, errors, print, small screens under a wide-font stress test, results, plan summary (within the cap, over it, or out of reach) and tables in view on a phone, and **axe WCAG 2.1 AA** checks on 14 pages, the open phone menu and a long, filtered results list.
+- **79 pytest tests:** cross-language contract tests ensuring Python reads certificates exactly as the web app does, solar PV parsing, before/after pair detection, and the aggregates behind the guides and local figures.
 - **Post-deploy smoke test:** `node web/scripts/smoke.mjs <url>`.
 - **Lighthouse** (mobile, live site, 21 December 2026): 100 for performance, accessibility, best practices and SEO on the home, rules, insights, guide and About pages. The plan page scores 100 on the first three; it's deliberately `noindex`, because plans are per certificate.
 - **Model backtest:** `web/scripts/backtest.ts` scores the production planner against 587 real before/after EPCs ([data report §5](docs/DATA_REPORT.md#5-backtest-does-the-planner-predict-the-next-epc)).
