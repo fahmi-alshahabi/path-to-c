@@ -1,7 +1,7 @@
 # PROJECT_STATUS: Path to C
 
 > Living handover file. Read this first when resuming, and update it at every milestone.
-> Last updated: 2026-12-24 (local figures page built; no replies from the press yet)
+> Last updated: 2026-12-24 (local figures page live; no replies from the press yet)
 
 ## One-line summary
 
@@ -61,7 +61,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 ## Remaining work (prioritised)
 
 1. **Launch, in progress.** Published on Property118 (22 December). Waiting on r/uklandlords' moderators, on Property118's editors (may the planner be named, and can they add the owner's four comment replies?), and on Landlord Today and LandlordZONE. LinkedIn is optional; the drafts are in [docs/GROWTH.md](docs/GROWTH.md).
-   - **Local papers, January 2027.** The local figures page is built (24 December), so each paper can have its own area's figure and link. Write one short email per paper, starting with the areas in GROWTH.md, item 5. **The owner approves each email before it goes.**
+   - **Local papers, January 2027.** The local figures page went live on 24 December, so each paper can have its own area's figure and link. Write one short email per paper, starting with the areas in GROWTH.md, item 5. **The owner approves each email before it goes.**
 2. ~~Google Search Console~~ Done 2026-12-20: verified (HTML tag on the home page) and sitemap submitted; Google's live test says "Page can be indexed".
    - Indexing was requested for `/guides/gas-boiler/` on 23 December 2026 ("added to a priority crawl queue"). Asking again doesn't speed it up. The home page is already on Google; other pages come through the sitemap.
    - Check that the Sitemaps status changes from "Couldn't fetch" (normal right after submitting) to "Success". The sitemap lists 17 pages since 2026-12-24, when the local figures page was added. Google re-reads it on its own, but you can resubmit it from the same screen.
@@ -173,3 +173,5 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
   - New data step `pathtoc.areas` and `data/study/areas.json`; the production planner was run over all 55,921 below-C rentals in the published areas (`area-plans.json`). Every other published figure stayed the same when the study was rerun.
   - Looking at the odd figures first paid off. Redhill's was driven by one landlord's survey of 492 homes in a single week, so bulk surveys are left out of the local figures. Truro is 55%, not the 54% first quoted to the owner, now that new-build certificates from before 15 June 2025 are left out too.
   - The search takes counties as well as towns and postcodes. Before that, "Kent" opened North West London, because it matched Kentish Town.
+  - Live version `472caf41` is the web code of `main` at 4d12586; CI green; smoke 8/8. A headless visit to the live page passed on desktop and phone: searches, `#BS` links, the map, all 18 links, the CSV and the link preview. Lighthouse (mobile): 99 for performance, 100 for the other three. Share pages republished.
+  - Next: ask Google to index the page, if the owner agrees.
