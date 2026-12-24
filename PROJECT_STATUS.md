@@ -1,7 +1,7 @@
 # PROJECT_STATUS: Path to C
 
 > Living handover file. Read this first when resuming, and update it at every milestone.
-> Last updated: 2026-12-23 (session 3: gas boiler guide live, Property118 article published)
+> Last updated: 2026-12-24 (check-in: no replies yet, almost no visitors, local figures proposed)
 
 ## One-line summary
 
@@ -60,6 +60,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
 ## Remaining work (prioritised)
 
 1. **Launch, in progress.** Published on Property118 (22 December). Waiting on r/uklandlords' moderators, on Property118's editors (may the planner be named, and can they add the owner's four comment replies?), and on Landlord Today and LandlordZONE. LinkedIn is optional; the drafts are in [docs/GROWTH.md](docs/GROWTH.md).
+   - **Proposed 24 December, waiting for the owner's answer:** figures by postcode area. The sample has 300 or more private rentals in 100 of the 105 postcode areas, and the share below C varies widely: Birmingham (B) 47%, Bristol (BS) 32%, Liverpool (L) 26%, Truro (TR) 54%, Carlisle (CA) 56%. A page on the site first, then one short email per local paper in January, each with its own figure. The emails need the owner's go-ahead.
 2. ~~Google Search Console~~ Done 2026-12-20: verified (HTML tag on the home page) and sitemap submitted; Google's live test says "Page can be indexed".
    - Indexing was requested for `/guides/gas-boiler/` on 23 December 2026 ("added to a priority crawl queue"). Asking again doesn't speed it up. The home page is already on Google; other pages come through the sitemap.
    - Check that the Sitemaps status changes from "Couldn't fetch" (normal right after submitting) to "Success". The sitemap lists 16 pages since 2026-12-23, when the gas boiler guide was added. Google re-reads it on its own, but you can resubmit it from the same screen.
@@ -147,7 +148,7 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
   - Live version `5f1b0403` is the web code of `main` at 32a2187; CI green; smoke 8/8; Lighthouse (mobile) 100 in all four on the home page, and 99/100/100/100 on insights, with no layout shift. Share pages republished and their images confirmed.
   - Launch plan changed: Reddit first, LinkedIn optional (owner would rather not use their own profile). The Reddit draft now has one link and suits a new account; GROWTH.md has the account name, bio and picture (`docs/launch/avatar.png`). The drafts no longer state the 2030 rules as settled law. Reddit is closed to Claude in Chrome, so the owner signs up and posts.
   - **Launch started.** The owner posted the data post to r/uklandlords on 21 December; it's in the moderators' queue (new accounts need 90 days and 30 karma to skip review), with an answer due in 24 to 48 hours. A readers' article for Property118 was submitted the same day with the owner's go-ahead (the site confirmed it; GROWTH.md has the text). Their editors decide within two working days. The editor acknowledged it that evening and asked how best to get in touch; with the owner's go-ahead, Claude replied from the owner's Gmail that email is best.
-  - Search Console: the home page is **on Google**, and the sitemap was read successfully (15 pages). "Request indexing" hit the daily quota again; optional, since Google already has every page.
+  - Search Console: the home page is **on Google**, and the sitemap was read successfully (15 pages). "Request indexing" hit the daily quota again. (Corrected 24 December: Google had *found* all 15 pages, but its report for 21 December showed only the home page indexed.)
   - Checked other places to post (GROWTH.md, "Other places"). With the owner's go-ahead, Claude sent the data story as a press pitch on 21 December: by email from the owner's Gmail to Landlord Today, and through LandlordZONE's contact form to its newsroom. Gmail shows it sent with no bounce, and LandlordZONE confirmed receipt. Replies come to the owner's inbox.
   - **Property118 published the article** on 22 December: <https://www.property118.com/do-epc-upgrades-really-add-the-points-they-promise/>. The README, insights page and About page link to it. By the morning of 23 December it had four comments, one asking for the planner's name. Their rules don't allow that, so with the owner's go-ahead Claude emailed the editors on 23 December to ask. Claude can't post the four comment replies, because **Property118's terms ban automated use, including sending comments**. The owner chose to ask the editors to add them, so a second email went the same day; their answer comes to the inbox the editors already write to. Claude only read those terms on 23 December, after submitting the article through their form on 21 December. GROWTH.md has the details and a profile bio (a website is allowed there). The visit counter now recognises Property118, Landlord Today and LandlordZONE.
   - **Rules page updated for the government's two responses of 16 December 2026 on new-style EPCs** (the 20 December check missed them). It now covers the launch in the second half of 2027, today's rating staying on EPCs until at least 2030, no C for heating in a home heated only by gas, smart readiness as the other option, and wider EPC requirements (HMO rooms, short-term lets, listed buildings). REGULATIONS.md has the sources. The planner's messages, methodology page and home FAQ match.
@@ -161,3 +162,8 @@ Why this idea: [docs/IDEA_EVALUATION.md](docs/IDEA_EVALUATION.md). Rules: [docs/
     - With the owner's go-ahead, Claude asked Google to index the page through the owner's Search Console the same day; Google confirmed the request.
     - Search traffic takes weeks to show. Check Search Console → Performance for "gas boiler" queries from mid-January.
   - Live version `6bee56e1` is the web code of `main` at df9b6e0; CI green; smoke 8/8; Lighthouse (mobile) 100 in all four on the new guide. Share pages republished.
+- **2026-12-24, check-in** (owner: "what can we do now"):
+  - No reply from Property118's editors, Landlord Today or LandlordZONE, and no email from Reddit about the r/uklandlords post. Newsrooms are likely to be quiet until January.
+  - Visitors: 2 page views on 23 December and 1 on 24 December by 14:15. The Property118 article has sent none, because it can't name or link to the planner.
+  - Google: no clicks or impressions yet. Its latest page report (21 December) shows one page indexed, the home page. The gas boiler guide hasn't been crawled.
+  - Smoke test 8/8. No open issues or pull requests on GitHub.
