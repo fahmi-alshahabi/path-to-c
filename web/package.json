@@ -25,7 +25,7 @@
     "stats": "node scripts/stats.mjs"
   },
   "dependencies": {
-    "hono": "^5.0.3",
+    "hono": "^5.0.6",
     "preact": "^11.3.0"
   },
   "devDependencies": {
